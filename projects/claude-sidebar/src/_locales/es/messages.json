@@ -1,0 +1,66 @@
+{
+  "extName": {
+    "message": "Sidebar for Claude"
+  },
+  "panelTitle": {
+    "message": "Claude",
+    "description": "Title of the Firefox sidebar header; kept short because Firefox shows it above the panel"
+  },
+  "extDescription": {
+    "message": "claude.ai en la barra lateral del navegador: chatea sin cambiar de pestaña. Sin script de fondo permanente y con acceso solo a claude.ai."
+  },
+  "actionTitle": {
+    "message": "Abrir o cerrar Claude en la barra lateral"
+  },
+  "newChat": {
+    "message": "Chat nuevo"
+  },
+  "reload": {
+    "message": "Recargar"
+  },
+  "openTab": {
+    "message": "Abrir en una pestaña"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "restore": {
+    "message": "Volver al último chat al abrir el panel"
+  },
+  "menu": {
+    "message": "«Preguntar a Claude» en el menú contextual"
+  },
+  "menuAsk": {
+    "message": "Preguntar a Claude sobre «%s»"
+  },
+  "shortcut": {
+    "message": "Atajo de teclado"
+  },
+  "shortcutNone": {
+    "message": "Sin asignar"
+  },
+  "shortcutHintFirefox": {
+    "message": "Para cambiarlo: Complementos y temas › rueda dentada › Gestionar atajos de extensiones."
+  },
+  "shortcutHintChrome": {
+    "message": "Para cambiarlo: chrome://extensions/shortcuts."
+  },
+  "permissionMissing": {
+    "message": "La extensión necesita acceso a claude.ai para mostrarlo en el panel."
+  },
+  "permissionGrant": {
+    "message": "Conceder acceso"
+  },
+  "signIn": {
+    "message": "Inicia sesión en claude.ai en una pestaña y después recarga el panel."
+  },
+  "signInTab": {
+    "message": "Iniciar sesión"
+  },
+  "blocked": {
+    "message": "claude.ai no ha respondido dentro del panel. Puede ser una comprobación de seguridad o un fallo de red."
+  },
+  "retry": {
+    "message": "Reintentar"
+  }
+}

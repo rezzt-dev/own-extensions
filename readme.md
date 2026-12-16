@@ -8,7 +8,7 @@ Colección de extensiones propias para navegador (Firefox como objetivo principa
 
 ### Estado
 
-Fase inicial. `zreader` (versión `0.2.1`), `linkedin-fullwidth` (versión `0.1.0`, pendiente de comprobar en LinkedIn) y `github-suite` (versión `0.1.0`, pendiente de probar en el navegador) están implementadas para Chrome y Firefox y en desarrollo; el resto de extensiones está planificado. No hay versiones publicadas.
+Fase inicial. `zreader` (versión `0.2.1`), `linkedin-fullwidth` (versión `0.1.0`, pendiente de comprobar en LinkedIn) `github-suite` y `claude-sidebar` (versión `0.1.0`, pendientes de probar en el navegador) están implementadas para Chrome y Firefox y en desarrollo. No hay versiones publicadas.
 
 ### Extensiones
 
@@ -17,7 +17,7 @@ Fase inicial. `zreader` (versión `0.2.1`), `linkedin-fullwidth` (versión `0.1.
 | `projects/zreader` | Implementada | Tema oscuro para cualquier web (colores, fuente, contraste) | Dark Reader |
 | `projects/github-suite` | Implementada | GitHub a ancho completo, iconos Material de ficheros y carpetas, y tamaño, descarga y copia de cada fichero | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
 | `projects/linkedin-fullwidth` | Implementada | Todo LinkedIn a ancho completo (mensajes, inicio, perfiles, empleos…), CSS estático con ajustes por sección | Fullwidth messaging for LinkedIn |
-| `projects/claude-sidebar` | Planificada | Barra lateral con claude.ai | Claude in Sidebar |
+| `projects/claude-sidebar` | Implementada | claude.ai en la barra lateral, con barra propia, último chat, menú contextual «Preguntar a Claude» y atajo de teclado | Claude in Sidebar |
 
 ### Principios
 
@@ -32,6 +32,7 @@ Fase inicial. `zreader` (versión `0.2.1`), `linkedin-fullwidth` (versión `0.1.
 - [`projects/zreader/README.md`](projects/zreader/README.md): compilación y funcionamiento de `zreader`.
 - [`projects/linkedin-fullwidth/README.md`](projects/linkedin-fullwidth/README.md): compilación, permisos y funcionamiento de `linkedin-fullwidth`.
 - [`projects/github-suite/README.md`](projects/github-suite/README.md): compilación, permisos, iconos de terceros y funcionamiento de `github-suite`.
+- [`projects/claude-sidebar/README.md`](projects/claude-sidebar/README.md): compilación, permisos y funcionamiento de `claude-sidebar`, y cómo evita el bloqueo del iframe.
 - [`changelog.md`](changelog.md): historial de cambios.
 - [`security.md`](security.md): política de seguridad.
 - [`license.md`](license.md): licencia MIT.
@@ -53,7 +54,7 @@ A collection of own browser extensions (Firefox as the main target): lightweight
 
 ### Status
 
-Initial phase. `zreader` (version `0.2.1`), `linkedin-fullwidth` (version `0.1.0`, pending a check on LinkedIn) and `github-suite` (version `0.1.0`, pending a browser test) are implemented for Chrome and Firefox and under development; the other extensions are planned. No versions have been published.
+Initial phase. `zreader` (version `0.2.1`), `linkedin-fullwidth` (version `0.1.0`, pending a check on LinkedIn) `github-suite` and `claude-sidebar` (version `0.1.0`, pending a browser test) are implemented for Chrome and Firefox and under development. No versions have been published.
 
 ### Extensions
 
@@ -62,7 +63,7 @@ Initial phase. `zreader` (version `0.2.1`), `linkedin-fullwidth` (version `0.1.0
 | `projects/zreader` | Implemented | Dark theme for any website (colors, font, contrast) | Dark Reader |
 | `projects/github-suite` | Implemented | Full-width GitHub, Material icons for files and folders, and size, download and copy for each file | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
 | `projects/linkedin-fullwidth` | Implemented | All of LinkedIn at full width (messaging, feed, profiles, jobs…), static CSS with per-section settings | Fullwidth messaging for LinkedIn |
-| `projects/claude-sidebar` | Planned | Sidebar with claude.ai | Claude in Sidebar |
+| `projects/claude-sidebar` | Implemented | claude.ai in the sidebar, with its own toolbar, last chat, “Ask Claude” context menu and keyboard shortcut | Claude in Sidebar |
 
 ### Principles
 
@@ -77,6 +78,7 @@ Initial phase. `zreader` (version `0.2.1`), `linkedin-fullwidth` (version `0.1.0
 - [`projects/zreader/README.md`](projects/zreader/README.md): build and internals of `zreader`.
 - [`projects/linkedin-fullwidth/README.md`](projects/linkedin-fullwidth/README.md): build, permissions and internals of `linkedin-fullwidth`.
 - [`projects/github-suite/README.md`](projects/github-suite/README.md): build, permissions, third-party icons and internals of `github-suite`.
+- [`projects/claude-sidebar/README.md`](projects/claude-sidebar/README.md): build, permissions and internals of `claude-sidebar`, and how it gets around the iframe block.
 - [`changelog.md`](changelog.md): change history.
 - [`security.md`](security.md): security policy.
 - [`license.md`](license.md): MIT license.

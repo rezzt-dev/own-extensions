@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <title>Claude</title>
+    <link rel="stylesheet" href="sidebar.css" />
+  </head>
+  <body class="is-loading">
+    <header class="bar">
+      <button type="button" class="new-btn" id="new">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        <span data-i18n="newChat"></span>
+      </button>
+      <nav class="tools">
+        <button type="button" class="icon-btn" id="reload" data-i18n-title="reload">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4.5H15" /></svg>
+        </button>
+        <button type="button" class="icon-btn" id="tab" data-i18n-title="openTab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M17 14v5.5H4.5V7H10" /></svg>
+        </button>
+        <button type="button" class="icon-btn" id="gear" aria-expanded="false" aria-controls="sheet" data-i18n-title="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+            <path d="M15 5v4M9 15v4" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <div class="notice" id="notice" role="alert" hidden>
+      <p id="notice-text"></p>
+      <div class="notice-actions">
+        <button type="button" class="pill pill-primary" id="notice-main"></button>
+        <button type="button" class="pill" id="notice-alt" hidden></button>
+      </div>
+    </div>
+
+    <section class="sheet" id="sheet" hidden>
+      <div class="section">
+        <h2 class="section-title" data-i18n="settings"></h2>
+        <div class="row">
+          <span class="label" id="restore-label" data-i18n="restore"></span>
+          <button type="button" class="switch" id="restore" role="switch" aria-checked="false" aria-labelledby="restore-label">
+            <span class="knob"></span>
+          </button>
+        </div>
+        <div class="row">
+          <span class="label" id="menu-label" data-i18n="menu"></span>
+          <button type="button" class="switch" id="menu" role="switch" aria-checked="false" aria-labelledby="menu-label">
+            <span class="knob"></span>
+          </button>
+        </div>
+      </div>
+      <div class="section">
+        <h2 class="section-title" data-i18n="shortcut"></h2>
+        <p class="kbd mono" id="shortcut"></p>
+        <p class="hint" id="shortcut-hint"></p>
+      </div>
+      <p class="foot mono" id="version"></p>
+    </section>
+
+    <div class="stage">
+      <iframe
+        id="frame"
+        title="claude.ai"
+        allow="clipboard-read https://claude.ai; clipboard-write https://claude.ai; microphone https://claude.ai"
+      ></iframe>
+    </div>
+    <script src="sidebar.js"></script>
+  </body>
+</html>

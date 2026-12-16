@@ -1,0 +1,66 @@
+{
+  "extName": {
+    "message": "Sidebar for Claude"
+  },
+  "panelTitle": {
+    "message": "Claude",
+    "description": "Title of the Firefox sidebar header; kept short because Firefox shows it above the panel"
+  },
+  "extDescription": {
+    "message": "claude.ai in the browser sidebar: chat without switching tabs. No persistent background script and access to claude.ai only."
+  },
+  "actionTitle": {
+    "message": "Open or close Claude in the sidebar"
+  },
+  "newChat": {
+    "message": "New chat"
+  },
+  "reload": {
+    "message": "Reload"
+  },
+  "openTab": {
+    "message": "Open in a tab"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "restore": {
+    "message": "Return to the last chat when opening the panel"
+  },
+  "menu": {
+    "message": "“Ask Claude” in the context menu"
+  },
+  "menuAsk": {
+    "message": "Ask Claude about “%s”"
+  },
+  "shortcut": {
+    "message": "Keyboard shortcut"
+  },
+  "shortcutNone": {
+    "message": "Not set"
+  },
+  "shortcutHintFirefox": {
+    "message": "To change it: Add-ons and themes › gear › Manage Extension Shortcuts."
+  },
+  "shortcutHintChrome": {
+    "message": "To change it: chrome://extensions/shortcuts."
+  },
+  "permissionMissing": {
+    "message": "The extension needs access to claude.ai to show it in the panel."
+  },
+  "permissionGrant": {
+    "message": "Grant access"
+  },
+  "signIn": {
+    "message": "Sign in to claude.ai in a tab, then reload the panel."
+  },
+  "signInTab": {
+    "message": "Sign in"
+  },
+  "blocked": {
+    "message": "claude.ai did not respond inside the panel. It may be a security check or a network error."
+  },
+  "retry": {
+    "message": "Retry"
+  }
+}

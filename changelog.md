@@ -15,6 +15,11 @@
 - añadir a `github-suite` las funciones de enhanced github en el listado: tamaño de cada fichero (api de contenidos de github, con token opcional desde el popup), descarga y copia del contenido al portapapeles
 - añadir a `github-suite` un ajuste, activado por defecto, que oculta el menu comercial de la cabecera de github sin sesion (`products`, `developers`, `businesses`, `resources` y `pricing`)
 - añadir `scripts/github-suite/` con los scripts de linux y windows (`setup`, `build`, `dev`, `run`, `package`, `sign-firefox` y `clean`) apuntando a `projects/github-suite`
+- añadir `projects/claude-sidebar`, la extension que muestra claude.ai en la barra lateral de firefox (`sidebar_action`) y chrome (`side_panel`), sin script de fondo permanente y con acceso solo a `https://claude.ai/*`
+- añadir a `claude-sidebar` una regla de sesion de `declarativeNetRequest` que quita `x-frame-options` y la csp solo en el iframe del panel, para que claude.ai se pueda mostrar dentro
+- añadir a `claude-sidebar` una barra con el estilo de `zreader` (chat nuevo, recargar, abrir en pestaña y ajustes), volver al ultimo chat, menu contextual «preguntar a claude» sobre la seleccion y el atajo `alt+shift+c`
+- añadir `scripts/claude-sidebar/` con los mismos scripts de linux y windows que `zreader` (`setup`, `build`, `dev`, `run`, `package`, `release`, `sign-firefox` y `clean`) apuntando a `projects/claude-sidebar`
+- añadir `scripts/claude-sidebar/{linux,windows}/firefox-hide-header.{sh,bat}`, opcional, que oculta la cabecera nativa de la barra lateral de firefox con `userChrome.css` en el perfil del usuario y se deshace con `--remove`
 - añadir `.gitignore`, `license.md`, `readme.md` temporal y `security.md`
 - añadir `agents.md` y las instrucciones de contexto del proyecto para agentes
 - añadir las guias de gestion, el procedimiento de auditoria y la guia de diseño visual en `.docs/`
@@ -28,6 +33,7 @@
 - usar `projects/.env` como unico `.env` de firma de firefox para todos los proyectos: los scripts `sign-firefox` de `zreader` y `linkedin-fullwidth` leen ahi las claves y `.env.example` pasa a `projects/.env.example`
 - documentar el `.env` compartido en `agents.md`, en el fichero de instrucciones de la herramienta y en los readme de `zreader` y `linkedin-fullwidth`
 - actualizar `readme.md`, `agents.md`, el fichero de instrucciones de la herramienta y `security.md` para listar `github-suite` como implementada
+- actualizar `readme.md`, `agents.md`, el fichero de instrucciones de la herramienta y `security.md` para listar `claude-sidebar` como implementada
 - mover la salida de `package` y `sign:firefox` de las tres extensiones a `releases/<nombre>/v-<version>/` en la raiz del repositorio
 - dejar de borrar `releases/` en `clean` (`npm run clean` y los scripts `clean`), porque guarda los `.xpi` firmados que no se pueden regenerar
 - corregir los scripts de `scripts/zreader/` para que apunten a `projects/zreader` en lugar de la ruta antigua `extension/`
@@ -46,6 +52,11 @@
 - add the Enhanced GitHub features to the `github-suite` listing: size of each file (GitHub contents API, with an optional token from the popup), download and copy of the contents to the clipboard
 - add a `github-suite` setting, on by default, that hides the GitHub signed-out header marketing menu (`products`, `developers`, `businesses`, `resources` and `pricing`)
 - add `scripts/github-suite/` with the Linux and Windows scripts (`setup`, `build`, `dev`, `run`, `package`, `sign-firefox` and `clean`) pointing to `projects/github-suite`
+- add `projects/claude-sidebar`, the extension that shows claude.ai in the Firefox (`sidebar_action`) and Chrome (`side_panel`) sidebar, with no persistent background script and access only to `https://claude.ai/*`
+- add to `claude-sidebar` a `declarativeNetRequest` session rule that removes `x-frame-options` and the CSP only in the panel iframe, so claude.ai can be shown inside it
+- add to `claude-sidebar` a `zreader`-style toolbar (new chat, reload, open in tab and settings), return to the last chat, an “ask Claude” context menu on the selection and the `alt+shift+c` shortcut
+- add `scripts/claude-sidebar/` with the same Linux and Windows scripts as `zreader` (`setup`, `build`, `dev`, `run`, `package`, `release`, `sign-firefox` and `clean`) pointing to `projects/claude-sidebar`
+- add `scripts/claude-sidebar/{linux,windows}/firefox-hide-header.{sh,bat}`, optional, which hides the native Firefox sidebar header through `userChrome.css` in the user profile and is undone with `--remove`
 - add `.gitignore`, `license.md`, a temporary `readme.md` and `security.md`
 - add `agents.md` and the project context instructions for agents
 - add the management guides, the audit procedure and the visual design guide under `.docs/`
@@ -59,6 +70,7 @@
 - use `projects/.env` as the single Firefox signing `.env` for all projects: the `sign-firefox` scripts of `zreader` and `linkedin-fullwidth` read the keys from there and `.env.example` moves to `projects/.env.example`
 - document the shared `.env` in `agents.md`, in the tool instructions file and in the `zreader` and `linkedin-fullwidth` readmes
 - update `readme.md`, `agents.md`, the tool instructions file and `security.md` to list `github-suite` as implemented
+- update `readme.md`, `agents.md`, the tool instructions file and `security.md` to list `claude-sidebar` as implemented
 - move the `package` and `sign:firefox` output of the three extensions to `releases/<name>/v-<version>/` at the repository root
 - stop `clean` (`npm run clean` and the `clean` scripts) from deleting `releases/`, since it holds the signed `.xpi` files that cannot be regenerated
 - fix the `scripts/zreader/` scripts so they point to `projects/zreader` instead of the old `extension/` path

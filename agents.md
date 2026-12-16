@@ -22,8 +22,8 @@ coleccion de extensiones propias para navegador, ligeras y con permisos minimos,
 | --- | --- |
 | remoto | `origin` → `https://github.com/rezzt-dev/own-extensions` |
 | rama por defecto | `main` (aun sin commits) |
-| estado a 2026-12-16 | tres extensiones con codigo (`zreader`, migrada desde otro repositorio, `linkedin-fullwidth` y `github-suite`); una extension solo planificada |
-| navegadores | firefox (128 o superior) como objetivo principal; chrome (120 o superior) en `zreader`, `linkedin-fullwidth` y `github-suite` |
+| estado a 2026-12-16 | cuatro extensiones con codigo (`zreader`, migrada desde otro repositorio, `linkedin-fullwidth`, `github-suite` y `claude-sidebar`) |
+| navegadores | firefox (128 o superior) como objetivo principal; chrome (120 o superior) en `zreader`, `linkedin-fullwidth`, `github-suite` y `claude-sidebar` |
 | licencia | mit, ver `license.md` |
 | contacto publico | `contacto@rezzt.dev` |
 
@@ -36,9 +36,9 @@ coleccion de extensiones propias para navegador, ligeras y con permisos minimos,
 | `projects/zreader` | implementada, version `0.2.1` en `package.json` y manifiesto | tema oscuro para cualquier web (colores, fuente, contraste) para chrome y firefox | dark reader |
 | `projects/github-suite` | implementada, version `0.1.0`, sin probar en el navegador | github a ancho completo, iconos material de ficheros y carpetas, y tamaño, descarga y copia de cada fichero del listado | wide github, material icons for github, github folders, enhanced github |
 | `projects/linkedin-fullwidth` | implementada, version `0.1.0`, comprobada en feed y mensajes | todo linkedin a ancho completo (mensajes, inicio, perfiles, empleos...), css estatico con ajustes por seccion | fullwidth messaging for linkedin |
-| `projects/claude-sidebar` | planificada, sin codigo | barra lateral con el sitio web del asistente (`sidebar_action`) | claude in sidebar |
+| `projects/claude-sidebar` | implementada, version `0.1.0`, sin probar en el navegador | el sitio web del asistente en la barra lateral (`sidebar_action` en firefox, `side_panel` en chrome), con barra propia, ultimo chat, menu contextual y atajo | claude in sidebar |
 
-las carpetas previstas de las extensiones planificadas ya existen vacias en `scripts/` y en `.docs/resources/<nombre>-src/`; `projects/<nombre>/` se creara con cada una. git no versiona directorios vacios.
+las extensiones nuevas que se planifiquen tendran su carpeta en `projects/<nombre>/`, `scripts/<nombre>/` y `.docs/resources/<nombre>-src/`. git no versiona directorios vacios.
 
 fuera de alcance, por decision de viabilidad: adblock plus (sustituir por ublock origin), i still don't care about cookies (usar las listas de avisos de cookies de ublock origin), 7tv, betterttv y plasma integration (necesita el *native host* de kde).
 
@@ -76,13 +76,24 @@ fuera de alcance, por decision de viabilidad: adblock plus (sustituir por ublock
 - permisos: `storage` y `https://github.com/*`. `data_collection_permissions` declara `none` para firefox.
 - pendiente: instalar dependencias, compilar, pasar `lint:firefox` y probar en un perfil temporal (arbol lateral, modo claro, con y sin `zreader`, ancho en issues y pull requests, descarga y copia en repositorios publicos y privados) (`TODO(owner)`); `package-lock.json` se creara con el primer `setup`.
 
+### 2.4. CLAUDE-SIDEBAR (LO VERIFICADO EN EL CODIGO)
+
+- el bloqueo del iframe (`x-frame-options: sameorigin` y `content-security-policy`, comprobados el 2026-12-16 sin sesion) se evita con una regla de sesion de `declarativeNetRequest` (`src/shared/frame-rule.ts`) que quita las dos cabeceras solo en `sub_frame` de `claude.ai` con `tabIds: [-1]` (el iframe del panel); las pestañas normales no cambian. la registra el panel antes de cargar el marco.
+- se quita la csp entera porque la api no puede editar solo `frame-ancestors`; pendiente comprobar si hace falta (`TODO(owner)`).
+- firefox: `sidebar_action` y pagina de evento (`background.scripts`); chrome: `side_panel` y *service worker* con `setPanelBehavior`. el fondo no tiene estado y solo despierta al instalar, al pulsar el boton en firefox y con el menu contextual.
+- `src/sidebar/` es el panel en typescript sin dependencias (barra con chat nuevo, recargar, abrir en pestaña y ajustes; avisos de permiso, sesion y bloqueo) con la paleta y los componentes del popup de `zreader`.
+- `src/content/frame.ts` se inyecta en `https://claude.ai/*` con `all_frames`, sale si no es el hijo directo del panel y envia la url actual por `postMessage` al origen exacto del panel (api `navigation` u observador de `<head>`).
+- `src/shared/claude.ts` es el unico modulo con datos de claude.ai. el menu contextual pasa la seleccion por `storage.session` y carga `https://claude.ai/new?q=` (sin probar).
+- permisos: `storage`, `contextMenus`, `declarativeNetRequestWithHostAccess`, `sidePanel` (solo chrome) y `https://claude.ai/*`. `data_collection_permissions` declara `none` para firefox.
+- comprobado el 2026-12-16 sin navegador: `tsc --noEmit` y `web-ext lint` (0 errores, 2 avisos de `data_collection_permissions`) con dependencias de otro proyecto. pendiente: instalar dependencias y probar en un perfil temporal (sesion en el marco, cloudflare, `?q=`, csp, artefactos, microfono) (`TODO(owner)`); `package-lock.json` se creara con el primer `setup`.
+
 ---
 
 ## 3. ESTRUCTURA
 
 ```
 projects/<nombre>/            una carpeta por extension, con su propio package.json, src/ y readme
-scripts/<nombre>/{linux,windows}/   scripts .sh y .bat de cada extension (build, dev, run, package, sign, clean, setup)
+scripts/<nombre>/{linux,windows}/   scripts .sh y .bat de cada extension (build, dev, run, package, sign, clean, setup; claude-sidebar ademas firefox-hide-header)
 scripts/release.mjs           empaqueta y firma cualquier extension hacia releases/ (compartido)
 releases/<nombre>/v-<version>/   salida final por proyecto y version (ignorada en git)
 .docs/                        guias de gestion y recursos de referencia (.docs/resources/<nombre>-src/)
@@ -103,7 +114,7 @@ releases/<nombre>/v-<version>/   salida final por proyecto y version (ignorada e
 - css estatico declarado en el manifiesto antes que javascript; cuando haga falta javascript, `run_at` adecuado, observadores acotados al contenedor y sin `setInterval` para detectar cambios.
 - sin telemetria, sin codigo remoto, sin `eval` y sin servicios de terceros. las unicas peticiones de red son las que la funcion exige (por ejemplo, `zreader` descarga las hojas de estilo que la pagina ya carga).
 - ajustes del usuario solo en `browser.storage.local` o `browser.storage.sync`.
-- sin dependencias en ejecucion salvo justificacion (hoy: `preact` en los popups de `zreader`, `linkedin-fullwidth` y `github-suite`; los iconos de `material-icon-theme` se generan en compilacion); las de desarrollo se fijan por version mediante `package-lock.json`.
+- sin dependencias en ejecucion salvo justificacion (hoy: `preact` en los popups de `zreader`, `linkedin-fullwidth` y `github-suite`; `claude-sidebar` no tiene ninguna; los iconos de `material-icon-theme` se generan en compilacion); las de desarrollo se fijan por version mediante `package-lock.json`.
 - material de terceros (iconos, fuentes, listas, codigo) solo con licencia compatible y con su aviso. no empaquetar fuentes de pago (gilroy aparece en las capturas de dark reader). comprobar la licencia antes de reutilizar codigo de las extensiones sustituidas.
 - los selectores de webs de terceros cambian: aislarlos en un unico modulo por sitio y documentar la fecha de la ultima comprobacion.
 
@@ -113,7 +124,7 @@ pila en uso en `zreader`: typescript, esbuild, preact, `web-ext`, node.js 20 o s
 
 ## 5. COMANDOS
 
-en `projects/zreader/`, `projects/linkedin-fullwidth/` y `projects/github-suite/` (scripts de `package.json`, iguales en las tres):
+en `projects/zreader/`, `projects/linkedin-fullwidth/`, `projects/github-suite/` y `projects/claude-sidebar/` (scripts de `package.json`, iguales en las cuatro):
 
 ```bash
 npm install --no-audit --no-fund   # dependencias
@@ -148,7 +159,7 @@ ejemplo: `releases/zreader/v-0.2.1/zreader-firefox-0.2.1.xpi`.
 - `releases/` esta en `.gitignore`: no se versiona; las builds publicas se suben como assets de una release de github solo si se pide (`.docs/-github-guides/release-guide.md`).
 - `scripts/<nombre>/{linux,windows}/release.{sh,bat}` (de `github-suite` y `linkedin-fullwidth`) encadenan `typecheck`, `lint:firefox`, `package` y `sign:firefox`: es la release completa de una extension y necesita las credenciales.
 - la release de `zreader` 0.2.1 ya generada se movio a `releases/zreader/v-0.2.1/` (el `.xpi` firmado se renombro a `zreader-firefox-0.2.1.xpi`).
-- `scripts/zreader/{linux,windows}/release.{sh,bat}` hacen lo mismo y antes suben la version si la actual ya esta publicada (ver 5.2).
+- `scripts/zreader/{linux,windows}/release.{sh,bat}` y `scripts/claude-sidebar/{linux,windows}/release.{sh,bat}` (copia de los de `zreader`) hacen lo mismo y antes suben la version si la actual ya esta publicada (ver 5.2).
 - chrome: solo se genera el `.zip` (para chrome web store o carga manual); no hay firma propia ni `.crx`.
 - sin probar aun: `package` y `sign` con el nuevo destino no se han ejecutado (`TODO(owner)`).
 
@@ -168,9 +179,9 @@ no instalar extensiones ni cambiar ajustes del perfil real de firefox para proba
 - cada cifra va de 0 a 9 y al pasar de 9 acarrea a la anterior: `0.1.9` → `0.2.0`, `0.9.9` → `1.0.0`.
 - se sube una vez por cambio entregado, no una por fichero tocado, y nunca se reutiliza ni se baja una version ya publicada (la `0.2.1` de `zreader` ya esta en `releases/zreader/v-0.2.1/`).
 - un cambio solo de documentacion del repositorio no sube versiones.
-- `scripts/bump-version.mjs --if-released` (lo usa `release.sh` de `zreader`) sube solo si `releases/<nombre>/v-<version>/` ya existe con ficheros, para no saltar dos numeros por un mismo cambio.
+- `scripts/bump-version.mjs --if-released` (lo usan los `release` de `zreader` y `claude-sidebar`) sube solo si `releases/<nombre>/v-<version>/` ya existe con ficheros, para no saltar dos numeros por un mismo cambio.
 - sin probar: `npm run bump` y `--if-released` se probaron en una copia temporal; los `release.sh` / `release.bat` no se han ejecutado.
-- `TODO(owner)`: la regla se aplica a las tres extensiones (`zreader`, `linkedin-fullwidth`, `github-suite`); confirmar que no era solo para `zreader`. `github-suite` y `linkedin-fullwidth` siguen en `0.1.0` sin publicar: el primer cambio las pasaria a `0.1.1`.
+- `TODO(owner)`: la regla se aplica a las cuatro extensiones (`zreader`, `linkedin-fullwidth`, `github-suite`, `claude-sidebar`); confirmar que no era solo para `zreader`. `github-suite` y `linkedin-fullwidth` siguen en `0.1.0` sin publicar: el primer cambio las pasaria a `0.1.1`.
 
 ---
 

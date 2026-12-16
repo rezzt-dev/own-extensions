@@ -1,0 +1,28 @@
+{
+  "name": "claude-sidebar",
+  "version": "0.1.1",
+  "private": true,
+  "description": "claude.ai en la barra lateral del navegador, sin pestañas extra y sin script de fondo permanente.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --watch --dev",
+    "typecheck": "node tools/bin.mjs typescript --noEmit",
+    "lint:firefox": "node tools/bin.mjs web-ext lint -s dist/firefox",
+    "package": "node ../../scripts/release.mjs package",
+    "sign:firefox": "node ../../scripts/release.mjs sign",
+    "start:firefox": "node tools/bin.mjs web-ext run -s dist/firefox",
+    "start:chrome": "node tools/bin.mjs web-ext run -t chromium -s dist/chrome",
+    "bump": "node ../../scripts/bump-version.mjs",
+    "clean": "node tools/clean.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "web-ext": "^10.10.0"
+  }
+}
