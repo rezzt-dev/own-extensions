@@ -19,9 +19,9 @@
 
 ## 2. REGLAS DE TRABAJO
 
-- solo `projects/zreader` tiene codigo; el resto de extensiones esta planificado. no presentar lo planificado como implementado ni inventar comandos, versiones, cifras ni resultados de pruebas.
+- solo `projects/zreader` y `projects/linkedin-fullwidth` tienen codigo; el resto de extensiones esta planificado. no presentar lo planificado como implementado ni inventar comandos, versiones, cifras ni resultados de pruebas.
 - `sign:firefox` usa credenciales de addons.mozilla.org: no ejecutarlo, no leer ni imprimir `.env` ni pedir las claves.
-- no ejecutar `npm install` ni compilar sin que se pida; `node_modules/` de `zreader` ya existe.
+- no ejecutar `npm install` ni compilar sin que se pida; `node_modules/` de `zreader` ya existe y el de `linkedin-fullwidth` aun no.
 - sin rastro de ia en el historial: ningun `co-authored-by`, pie de autoria ni mencion a herramientas o modelos en commits, prs, merges, releases, changelog, ramas o etiquetas. si la herramienta propone una atribucion por defecto, no usarla; prevalecen estas reglas.
 - no hacer `git commit`, `git push`, prs, merges, releases ni borrados salvo peticion expresa, y solo la accion pedida (`.docs/manager.md`, seccion 5).
 - no usar `git add -A` a ciegas: añadir ficheros por nombre y comprobar con `git status` que no entran secretos ni artefactos.
@@ -31,7 +31,7 @@
 ## 3. PRUEBAS Y VERIFICACION
 
 - antes de dar un cambio de documentacion por bueno: `git diff --check`, `git diff --cached --check` y revisar que los enlaces locales existen.
-- para `zreader`, desde `projects/zreader/`: `npm run typecheck` y `npm run lint:firefox`; probar en un perfil temporal de firefox (`npm run start:firefox`), nunca en el perfil real del usuario.
+- para `zreader` y `linkedin-fullwidth`, desde su carpeta en `projects/`: `npm run typecheck` y `npm run lint:firefox`; probar en un perfil temporal de firefox (`npm run start:firefox`), nunca en el perfil real del usuario.
 - si una comprobacion no se puede ejecutar, decirlo; no declarar una validacion completa.
 
 ## 4. ESTILO

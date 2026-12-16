@@ -8,7 +8,7 @@ Colección de extensiones propias para navegador (Firefox como objetivo principa
 
 ### Estado
 
-Fase inicial. `zreader` está implementada (versión `0.2.1` del manifiesto, Chrome y Firefox) y en desarrollo; el resto de extensiones está planificado. No hay versiones publicadas.
+Fase inicial. `zreader` (versión `0.2.1`) y `linkedin-fullwidth` (versión `0.1.0`, pendiente de comprobar en LinkedIn) están implementadas para Chrome y Firefox y en desarrollo; el resto de extensiones está planificado. No hay versiones publicadas.
 
 ### Extensiones
 
@@ -16,7 +16,7 @@ Fase inicial. `zreader` está implementada (versión `0.2.1` del manifiesto, Chr
 | --- | --- | --- | --- |
 | `projects/zreader` | Implementada | Tema oscuro para cualquier web (colores, fuente, contraste) | Dark Reader |
 | `projects/github-suite` | Planificada | Ancho completo, iconos de ficheros y utilidades extra en GitHub | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
-| `projects/linkedin-fullwidth` | Planificada | Mensajería de LinkedIn a ancho completo, solo CSS | Fullwidth messaging for LinkedIn |
+| `projects/linkedin-fullwidth` | Implementada | Todo LinkedIn a ancho completo (mensajes, inicio, perfiles, empleos…), CSS estático con ajustes por sección | Fullwidth messaging for LinkedIn |
 | `projects/claude-sidebar` | Planificada | Barra lateral con claude.ai | Claude in Sidebar |
 
 ### Principios
@@ -30,6 +30,7 @@ Fase inicial. `zreader` está implementada (versión `0.2.1` del manifiesto, Chr
 
 - [`agents.md`](agents.md): contexto técnico y reglas del proyecto.
 - [`projects/zreader/README.md`](projects/zreader/README.md): compilación y funcionamiento de `zreader`.
+- [`projects/linkedin-fullwidth/README.md`](projects/linkedin-fullwidth/README.md): compilación, permisos y funcionamiento de `linkedin-fullwidth`.
 - [`changelog.md`](changelog.md): historial de cambios.
 - [`security.md`](security.md): política de seguridad.
 - [`license.md`](license.md): licencia MIT.
@@ -51,7 +52,7 @@ A collection of own browser extensions (Firefox as the main target): lightweight
 
 ### Status
 
-Initial phase. `zreader` is implemented (manifest version `0.2.1`, Chrome and Firefox) and under development; the other extensions are planned. No versions have been published.
+Initial phase. `zreader` (version `0.2.1`) and `linkedin-fullwidth` (version `0.1.0`, pending a check on LinkedIn) are implemented for Chrome and Firefox and under development; the other extensions are planned. No versions have been published.
 
 ### Extensions
 
@@ -59,7 +60,7 @@ Initial phase. `zreader` is implemented (manifest version `0.2.1`, Chrome and Fi
 | --- | --- | --- | --- |
 | `projects/zreader` | Implemented | Dark theme for any website (colors, font, contrast) | Dark Reader |
 | `projects/github-suite` | Planned | Full-width layout, file icons and extra utilities on GitHub | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
-| `projects/linkedin-fullwidth` | Planned | Full-width LinkedIn messaging, CSS only | Fullwidth messaging for LinkedIn |
+| `projects/linkedin-fullwidth` | Implemented | All of LinkedIn at full width (messaging, feed, profiles, jobs…), static CSS with per-section settings | Fullwidth messaging for LinkedIn |
 | `projects/claude-sidebar` | Planned | Sidebar with claude.ai | Claude in Sidebar |
 
 ### Principles
@@ -73,6 +74,7 @@ Initial phase. `zreader` is implemented (manifest version `0.2.1`, Chrome and Fi
 
 - [`agents.md`](agents.md): technical context and project rules.
 - [`projects/zreader/README.md`](projects/zreader/README.md): build and internals of `zreader`.
+- [`projects/linkedin-fullwidth/README.md`](projects/linkedin-fullwidth/README.md): build, permissions and internals of `linkedin-fullwidth`.
 - [`changelog.md`](changelog.md): change history.
 - [`security.md`](security.md): security policy.
 - [`license.md`](license.md): MIT license.

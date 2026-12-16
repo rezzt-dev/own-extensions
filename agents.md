@@ -22,8 +22,8 @@ coleccion de extensiones propias para navegador, ligeras y con permisos minimos,
 | --- | --- |
 | remoto | `origin` → `https://github.com/rezzt-dev/own-extensions` |
 | rama por defecto | `main` (aun sin commits) |
-| estado a 2026-12-16 | una extension con codigo (`zreader`, migrada desde otro repositorio); tres extensiones solo planificadas |
-| navegadores | firefox (128 o superior) como objetivo principal; chrome (120 o superior) en `zreader` |
+| estado a 2026-12-16 | dos extensiones con codigo (`zreader`, migrada desde otro repositorio, y `linkedin-fullwidth`); dos extensiones solo planificadas |
+| navegadores | firefox (128 o superior) como objetivo principal; chrome (120 o superior) en `zreader` y `linkedin-fullwidth` |
 | licencia | mit, ver `license.md` |
 | contacto publico | `contacto@rezzt.dev` |
 
@@ -35,7 +35,7 @@ coleccion de extensiones propias para navegador, ligeras y con permisos minimos,
 | --- | --- | --- | --- |
 | `projects/zreader` | implementada, version `0.2.1` en `package.json` y manifiesto | tema oscuro para cualquier web (colores, fuente, contraste) para chrome y firefox | dark reader |
 | `projects/github-suite` | planificada, sin codigo | ancho completo, iconos de ficheros y carpetas y utilidades extra en github | wide github, material icons for github, github folders, enhanced github |
-| `projects/linkedin-fullwidth` | planificada, sin codigo | mensajeria de linkedin a ancho completo, solo css | fullwidth messaging for linkedin |
+| `projects/linkedin-fullwidth` | implementada, version `0.1.0`, comprobada en feed y mensajes | todo linkedin a ancho completo (mensajes, inicio, perfiles, empleos...), css estatico con ajustes por seccion | fullwidth messaging for linkedin |
 | `projects/claude-sidebar` | planificada, sin codigo | barra lateral con el sitio web del asistente (`sidebar_action`) | claude in sidebar |
 
 las carpetas previstas de las extensiones planificadas ya existen vacias en `scripts/` y en `.docs/resources/<nombre>-src/`; `projects/<nombre>/` se creara con cada una. git no versiona directorios vacios.
@@ -52,6 +52,16 @@ fuera de alcance, por decision de viabilidad: adblock plus (sustituir por ublock
 - pendiente segun su propia documentacion: firefox para android (`projects/zreader/docs/firefox-android.md`, estado «pendiente»).
 - problemas conocidos de referencia: controles mal pintados en x (capturas en `.docs/resources/zreader-src/`, ignoradas en git). la ficha de dark reader en esas capturas es solo comparacion visual.
 - dudas de alcance: las funciones concretas de `github-suite` se deducen de capturas; no implementar nada que el propietario no haya confirmado (`TODO(owner)`).
+
+### 2.2. LINKEDIN-FULLWIDTH (LO VERIFICADO EN EL CODIGO)
+
+- `src/content/layout.css` lo aplica el navegador desde el manifiesto (`https://www.linkedin.com/*`, `document_start`, todos los marcos: mensajes se carga en un iframe `/preload/`). solo contiene maquetacion (anchos, rejillas, margenes), nunca colores ni fuentes, para convivir con `zreader`.
+- el feed nuevo de linkedin usa clases generadas: `src/content/fit.ts` localiza por geometria el contenedor con tope (~1128 px) y sus rejillas de columnas fijas y los marca (`data-lfw-box`, `data-lfw-grid` con la variable `--lfw-cols`, `data-lfw-grow`, `data-lfw-nav`). las paginas clasicas (`scaffold-layout*`) se ensanchan ademas por clase.
+- `src/content/index.ts` escribe `data-lfw`, `data-lfw-page` y `data-lfw-width` en `<html>` (seccion tomada del marco superior) y mide tras navegacion, cambio de tamaño o cambio del dom: como mucho cada 200 ms y 25 intentos por navegacion, sin `setInterval`.
+- `src/popup/` (preact) reutiliza la paleta y los componentes del popup de `zreader`; `src/shared/settings.ts` es el modelo de ajustes (interruptor general, ancho maximo, nueve secciones, barra superior y ventanas de chat) y la deteccion de seccion por ruta.
+- permisos: `storage` y `https://www.linkedin.com/*`. sin pagina de fondo ni peticiones de red. `data_collection_permissions` declara `none` para firefox.
+- `tools/build.mjs` genera `dist/chrome` y `dist/firefox`; `tools/bin.mjs` y `tools/clean.mjs` son copia de los de `zreader`.
+- pendiente: comprobar perfiles, mi red, empleos, busqueda, notificaciones, empresas y ventanas de chat, y anotar la fecha en `layout.css` (`TODO(owner)`); `package-lock.json` se creara con el primer `setup`.
 
 ---
 
@@ -78,7 +88,7 @@ scripts/<nombre>/{linux,windows}/   scripts .sh y .bat de cada extension (build,
 - css estatico declarado en el manifiesto antes que javascript; cuando haga falta javascript, `run_at` adecuado, observadores acotados al contenedor y sin `setInterval` para detectar cambios.
 - sin telemetria, sin codigo remoto, sin `eval` y sin servicios de terceros. las unicas peticiones de red son las que la funcion exige (por ejemplo, `zreader` descarga las hojas de estilo que la pagina ya carga).
 - ajustes del usuario solo en `browser.storage.local` o `browser.storage.sync`.
-- sin dependencias en ejecucion salvo justificacion (hoy: `preact` en `zreader`); las de desarrollo se fijan por version mediante `package-lock.json`.
+- sin dependencias en ejecucion salvo justificacion (hoy: `preact` en los popups de `zreader` y `linkedin-fullwidth`); las de desarrollo se fijan por version mediante `package-lock.json`.
 - material de terceros (iconos, fuentes, listas, codigo) solo con licencia compatible y con su aviso. no empaquetar fuentes de pago (gilroy aparece en las capturas de dark reader). comprobar la licencia antes de reutilizar codigo de las extensiones sustituidas.
 - los selectores de webs de terceros cambian: aislarlos en un unico modulo por sitio y documentar la fecha de la ultima comprobacion.
 
@@ -88,7 +98,7 @@ pila en uso en `zreader`: typescript, esbuild, preact, `web-ext`, node.js 20 o s
 
 ## 5. COMANDOS
 
-en `projects/zreader/` (scripts de `package.json`):
+en `projects/zreader/` y `projects/linkedin-fullwidth/` (scripts de `package.json`, iguales en las dos):
 
 ```bash
 npm install --no-audit --no-fund   # dependencias
@@ -102,7 +112,7 @@ npm run package                    # .zip en releases/
 
 `sign:firefox` firma en addons.mozilla.org y necesita credenciales (`WEB_EXT_API_KEY`, `WEB_EXT_API_SECRET`) en el entorno o en un `.env` ignorado: no ejecutarlo ni pedir las credenciales sin orden expresa.
 
-los envoltorios de `scripts/zreader/{linux,windows}/` aun apuntan a la ruta antigua `extension/` (`_common.sh` y `_common.bat`): no funcionan hasta corregirse. mientras tanto, usar `npm run` desde `projects/zreader/`.
+los envoltorios de `scripts/zreader/{linux,windows}/` aun apuntan a la ruta antigua `extension/` (`_common.sh` y `_common.bat`): no funcionan hasta corregirse. mientras tanto, usar `npm run` desde `projects/zreader/`. los de `scripts/linkedin-fullwidth/{linux,windows}/` ya apuntan a `projects/linkedin-fullwidth/`.
 
 comprobaciones de documentos:
 

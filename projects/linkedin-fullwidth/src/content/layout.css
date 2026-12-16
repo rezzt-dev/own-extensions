@@ -1,0 +1,139 @@
+/*
+ * linkedin-fullwidth · estilos de www.linkedin.com
+ *
+ * el navegador aplica este fichero desde el manifiesto (sin javascript). content.js pone en <html>
+ * data-lfw (piezas activas), data-lfw-page (seccion) y data-lfw-width (ancho elegido), y marca por
+ * geometria los contenedores que limitan el ancho (ver fit.ts): data-lfw-box, data-lfw-grid,
+ * data-lfw-grow y data-lfw-nav. asi no depende de los nombres de clase, que linkedin genera.
+ *
+ * reglas de este fichero:
+ *   - solo maquetacion (anchos, rejillas, margenes). ningun color, fondo, borde ni fuente:
+ *     asi convive con zreader y con cualquier tema oscuro sin pisarlo.
+ *   - todo va bajo :root[data-lfw~=...]: sin atributo (extension apagada o seccion excluida)
+ *     linkedin se ve exactamente igual que sin la extension.
+ *   - !important porque linkedin fija los anchos con selectores de clase propios.
+ *
+ * ultima comprobacion en vivo: 2026-12-16, feed nuevo (clases generadas, rejilla de 24 × 24 px con tope
+ * de 1128 px) y mensajes clasicos en el iframe /preload/ (scaffold-layout, rejilla 782 px + 322 px).
+ */
+
+/* ---------- variables: ancho maximo elegido en el popup ---------- */
+
+:root[data-lfw] {
+  --lfw-max: 100%;
+  --lfw-gutter: clamp(12px, 1.6vw, 32px);
+  --lfw-aside: 322px;
+}
+
+:root[data-lfw-width='1920'] {
+  --lfw-max: 1920px;
+}
+
+:root[data-lfw-width='1600'] {
+  --lfw-max: 1600px;
+}
+
+:root[data-lfw-width='1440'] {
+  --lfw-max: 1440px;
+}
+
+/* ---------- contenedores marcados por fit.ts (cualquier seccion) ---------- */
+
+/* contenedor con tope (~1128 px): pasa al ancho elegido, centrado y separado del borde */
+:root[data-lfw~='main'] [data-lfw-box='cap'] {
+  box-sizing: border-box !important;
+  width: calc(100% - 2 * var(--lfw-gutter)) !important;
+  max-width: var(--lfw-max) !important;
+  margin-inline: auto !important;
+}
+
+/* envoltorios intermedios que repetian el ancho fijo */
+:root[data-lfw~='main'] [data-lfw-box='fill'] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* rejillas: por debajo de 1200 px linkedin apila las columnas y no se tocan */
+@media (min-width: 1200px) {
+  /* plantilla calculada por fit.ts: columnas laterales fijas y la principal flexible */
+  :root[data-lfw~='main'] [data-lfw-grid] {
+    grid-template-columns: var(--lfw-cols) !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* filas flex: la columna principal crece */
+  :root[data-lfw~='main'] [data-lfw-grow] {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+}
+
+/* ---------- barra superior marcada por fit.ts ---------- */
+
+:root[data-lfw~='nav'] [data-lfw-nav] {
+  box-sizing: border-box !important;
+  width: calc(100% - 2 * var(--lfw-gutter)) !important;
+  max-width: var(--lfw-max) !important;
+  margin-inline: auto !important;
+}
+
+/*
+ * ---------- paginas clasicas (scaffold-layout) ----------
+ * mensajes y otras secciones antiguas conservan clases legibles: se ensanchan sin esperar a fit.ts.
+ */
+
+:root[data-lfw~='main'] .scaffold-layout__inner {
+  box-sizing: border-box !important;
+  width: calc(100% - 2 * var(--lfw-gutter)) !important;
+  max-width: var(--lfw-max) !important;
+  margin-inline: auto !important;
+}
+
+:root[data-lfw~='main'] :is(.scaffold-layout__row, .scaffold-layout__main, .scaffold-layout__list-detail) {
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+@media (min-width: 1200px) {
+  :root[data-lfw~='main'] :is(.scaffold-layout__content--list-detail-aside, .scaffold-layout__content--main-aside) {
+    grid-template-columns: minmax(0, 1fr) var(--lfw-aside) !important;
+  }
+
+  :root[data-lfw~='main'] .scaffold-layout__content--list-detail-aside:not(.scaffold-layout__content--has-aside) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  :root[data-lfw~='main'] .scaffold-layout__content--sidebar-main-aside {
+    grid-template-columns: minmax(0, 225px) minmax(0, 1fr) var(--lfw-aside) !important;
+  }
+
+  :root[data-lfw~='main'] .scaffold-layout__content--sidebar-main {
+    grid-template-columns: minmax(0, 225px) minmax(0, 1fr) !important;
+  }
+}
+
+/* mensajes: la conversacion y el cuadro de respuesta usan todo el panel */
+:root[data-lfw~='main'][data-lfw-page='messaging']
+  :is(.msg-convo-wrapper, .msg-thread, .msg-s-message-list, .msg-s-message-list-content, .msg-form) {
+  max-width: none !important;
+}
+
+/* barra superior clasica */
+:root[data-lfw~='nav'] :is(.global-nav__a11y-menu-container, .global-nav__content) {
+  box-sizing: border-box !important;
+  max-width: var(--lfw-max) !important;
+}
+
+:root[data-lfw~='nav'] .global-nav__a11y-menu-container {
+  width: calc(100% - 2 * var(--lfw-gutter)) !important;
+  margin-inline: auto !important;
+}
+
+/* ---------- ventanas de chat flotantes ---------- */
+
+:root[data-lfw~='chat'] .msg-overlay-conversation-bubble {
+  width: min(480px, 38vw) !important;
+}

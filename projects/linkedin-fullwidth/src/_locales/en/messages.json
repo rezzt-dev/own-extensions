@@ -1,0 +1,107 @@
+{
+  "extName": {
+    "message": "Fullwidth for LinkedIn"
+  },
+  "extDescription": {
+    "message": "Use the full screen width on LinkedIn: messaging, feed, profiles, jobs, search and more. CSS only, colors untouched."
+  },
+  "tagline": {
+    "message": "For LinkedIn"
+  },
+  "on": {
+    "message": "On"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "permissionMissing": {
+    "message": "The extension needs access to www.linkedin.com to widen its pages."
+  },
+  "permissionGrant": {
+    "message": "Grant access"
+  },
+  "currentPage": {
+    "message": "Current page"
+  },
+  "pageUnavailable": {
+    "message": "Open LinkedIn to see its status"
+  },
+  "stateOn": {
+    "message": "Full width applied"
+  },
+  "stateSectionOff": {
+    "message": "Section excluded: original layout"
+  },
+  "stateOff": {
+    "message": "Extension turned off"
+  },
+  "include": {
+    "message": "Include"
+  },
+  "exclude": {
+    "message": "Exclude"
+  },
+  "maxWidth": {
+    "message": "Max width"
+  },
+  "widthFull": {
+    "message": "Full window width"
+  },
+  "widthPx": {
+    "message": "Up to $PX$ pixels",
+    "placeholders": {
+      "px": {
+        "content": "$1",
+        "example": "1600"
+      }
+    }
+  },
+  "sections": {
+    "message": "Sections"
+  },
+  "sec_feed": {
+    "message": "Feed"
+  },
+  "sec_messaging": {
+    "message": "Messaging"
+  },
+  "sec_profile": {
+    "message": "Profiles"
+  },
+  "sec_network": {
+    "message": "My Network"
+  },
+  "sec_jobs": {
+    "message": "Jobs"
+  },
+  "sec_search": {
+    "message": "Search"
+  },
+  "sec_notifications": {
+    "message": "Notifications"
+  },
+  "sec_pages": {
+    "message": "Companies"
+  },
+  "sec_other": {
+    "message": "Other pages"
+  },
+  "extras": {
+    "message": "Extras"
+  },
+  "navBar": {
+    "message": "Top bar at the same width"
+  },
+  "chatWindows": {
+    "message": "Wider chat windows"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "resetConfirm": {
+    "message": "Click again to confirm"
+  },
+  "resetDone": {
+    "message": "Settings reset"
+  }
+}

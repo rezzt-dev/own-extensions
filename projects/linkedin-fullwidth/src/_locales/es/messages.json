@@ -1,0 +1,107 @@
+{
+  "extName": {
+    "message": "Fullwidth for LinkedIn"
+  },
+  "extDescription": {
+    "message": "Usa todo el ancho de la pantalla en LinkedIn: mensajes, inicio, perfiles, empleos, búsqueda y más. Solo CSS, sin tocar colores."
+  },
+  "tagline": {
+    "message": "Para LinkedIn"
+  },
+  "on": {
+    "message": "Activado"
+  },
+  "off": {
+    "message": "Desactivado"
+  },
+  "permissionMissing": {
+    "message": "La extensión necesita acceso a www.linkedin.com para ensanchar sus páginas."
+  },
+  "permissionGrant": {
+    "message": "Conceder acceso"
+  },
+  "currentPage": {
+    "message": "Página actual"
+  },
+  "pageUnavailable": {
+    "message": "Abre LinkedIn para ver su estado"
+  },
+  "stateOn": {
+    "message": "Ancho completo aplicado"
+  },
+  "stateSectionOff": {
+    "message": "Sección excluida: diseño original"
+  },
+  "stateOff": {
+    "message": "Extensión desactivada"
+  },
+  "include": {
+    "message": "Incluir"
+  },
+  "exclude": {
+    "message": "Excluir"
+  },
+  "maxWidth": {
+    "message": "Ancho máximo"
+  },
+  "widthFull": {
+    "message": "Todo el ancho de la ventana"
+  },
+  "widthPx": {
+    "message": "Hasta $PX$ píxeles",
+    "placeholders": {
+      "px": {
+        "content": "$1",
+        "example": "1600"
+      }
+    }
+  },
+  "sections": {
+    "message": "Secciones"
+  },
+  "sec_feed": {
+    "message": "Inicio"
+  },
+  "sec_messaging": {
+    "message": "Mensajes"
+  },
+  "sec_profile": {
+    "message": "Perfiles"
+  },
+  "sec_network": {
+    "message": "Mi red"
+  },
+  "sec_jobs": {
+    "message": "Empleos"
+  },
+  "sec_search": {
+    "message": "Búsqueda"
+  },
+  "sec_notifications": {
+    "message": "Notificaciones"
+  },
+  "sec_pages": {
+    "message": "Empresas"
+  },
+  "sec_other": {
+    "message": "Otras páginas"
+  },
+  "extras": {
+    "message": "Extras"
+  },
+  "navBar": {
+    "message": "Barra superior al mismo ancho"
+  },
+  "chatWindows": {
+    "message": "Ventanas de chat más anchas"
+  },
+  "reset": {
+    "message": "Restablecer"
+  },
+  "resetConfirm": {
+    "message": "Pulsa otra vez para confirmar"
+  },
+  "resetDone": {
+    "message": "Ajustes restablecidos"
+  }
+}

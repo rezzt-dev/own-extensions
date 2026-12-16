@@ -4,7 +4,7 @@
 
 ### Versiones con soporte
 
-Todavía no hay versiones publicadas. Hasta la primera publicación, el único código mantenido es el de la rama `main` (hoy, `projects/zreader`).
+Todavía no hay versiones publicadas. Hasta la primera publicación, el único código mantenido es el de la rama `main` (hoy, `projects/zreader` y `projects/linkedin-fullwidth`).
 
 ### Cómo informar de una vulnerabilidad
 
@@ -42,7 +42,7 @@ Son objetivos de desarrollo que cada extensión debe cumplir antes de publicarse
 
 ### Supported versions
 
-There are no published versions yet. Until the first release, the only maintained code is the `main` branch (today, `projects/zreader`).
+There are no published versions yet. Until the first release, the only maintained code is the `main` branch (today, `projects/zreader` and `projects/linkedin-fullwidth`).
 
 ### How to report a vulnerability
 

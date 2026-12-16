@@ -1,0 +1,30 @@
+{
+  "name": "linkedin-fullwidth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ancho completo para todo LinkedIn: mensajes, inicio, perfiles, empleos y más.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --watch --dev",
+    "typecheck": "node tools/bin.mjs typescript --noEmit",
+    "lint:firefox": "node tools/bin.mjs web-ext lint -s dist/firefox",
+    "package": "node tools/build.mjs && node tools/bin.mjs web-ext build -s dist/chrome -a releases -n linkedin-fullwidth-chrome-{version}.zip -o && node tools/bin.mjs web-ext build -s dist/firefox -a releases -n linkedin-fullwidth-firefox-{version}.zip -o",
+    "sign:firefox": "node tools/build.mjs firefox && node tools/bin.mjs web-ext sign --channel=unlisted -s dist/firefox -a releases",
+    "start:firefox": "node tools/bin.mjs web-ext run -s dist/firefox --start-url https://www.linkedin.com/feed/",
+    "start:chrome": "node tools/bin.mjs web-ext run -t chromium -s dist/chrome --start-url https://www.linkedin.com/feed/",
+    "clean": "node tools/clean.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "web-ext": "^10.10.0"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  }
+}
