@@ -110,7 +110,9 @@ npm run start:firefox              # perfil temporal de pruebas
 npm run package                    # .zip en releases/
 ```
 
-`sign:firefox` firma en addons.mozilla.org y necesita credenciales (`WEB_EXT_API_KEY`, `WEB_EXT_API_SECRET`) en el entorno o en un `.env` ignorado: no ejecutarlo ni pedir las credenciales sin orden expresa.
+`sign:firefox` firma en addons.mozilla.org y necesita credenciales (`WEB_EXT_API_KEY`, `WEB_EXT_API_SECRET`) en el entorno o en `projects/.env`: no ejecutarlo ni pedir las credenciales sin orden expresa.
+
+`projects/.env` es el unico `.env` de firma y lo comparten todos los proyectos: los scripts de firma de firefox (`sign:firefox` y `scripts/<nombre>/{linux,windows}/sign-firefox`) de cualquier extension deben leer las claves de ahi, no de un `.env` dentro de cada proyecto. esta ignorado por `.gitignore`; nunca se versiona, se lee ni se imprime.
 
 los envoltorios de `scripts/zreader/{linux,windows}/` aun apuntan a la ruta antigua `extension/` (`_common.sh` y `_common.bat`): no funcionan hasta corregirse. mientras tanto, usar `npm run` desde `projects/zreader/`. los de `scripts/linkedin-fullwidth/{linux,windows}/` ya apuntan a `projects/linkedin-fullwidth/`.
 

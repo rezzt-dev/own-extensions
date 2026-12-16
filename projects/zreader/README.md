@@ -32,7 +32,7 @@ Estos sistemas de archivos no admiten enlaces simbólicos, y `npm install` falla
 Firefox de escritorio solo instala de forma permanente extensiones firmadas por Mozilla (salvo Developer Edition y Nightly).
 
 - **Prueba temporal:** `about:debugging#/runtime/this-firefox` → «Cargar complemento temporal» → `dist/firefox/manifest.json`. Se quita al cerrar Firefox.
-- **Instalación permanente:** copia `.env.example` como `.env`, rellena las claves de la API de AMO y ejecuta `scripts/linux/sign-firefox.sh`. El `.xpi` firmado queda en `releases/` y se instala arrastrándolo a Firefox.
+- **Instalación permanente:** copia `projects/.env.example` como `projects/.env` (compartido por todos los proyectos), rellena las claves de la API de AMO y ejecuta `scripts/linux/sign-firefox.sh`. El `.xpi` firmado queda en `releases/` y se instala arrastrándolo a Firefox.
 
 Firefox para Android: ver [docs/firefox-android.md](docs/firefox-android.md).
 

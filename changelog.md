@@ -16,6 +16,8 @@
 
 #### CAMBIOS
 - actualizar `readme.md`, `agents.md`, el fichero de instrucciones de la herramienta y `security.md` para listar `linkedin-fullwidth` como implementada
+- usar `projects/.env` como unico `.env` de firma de firefox para todos los proyectos: los scripts `sign-firefox` de `zreader` y `linkedin-fullwidth` leen ahi las claves y `.env.example` pasa a `projects/.env.example`
+- documentar el `.env` compartido en `agents.md`, en el fichero de instrucciones de la herramienta y en los readme de `zreader` y `linkedin-fullwidth`
 
 ### ENGLISH
 
@@ -31,3 +33,5 @@
 
 #### CHANGED
 - update `readme.md`, `agents.md`, the tool instructions file and `security.md` to list `linkedin-fullwidth` as implemented
+- use `projects/.env` as the single Firefox signing `.env` for all projects: the `sign-firefox` scripts of `zreader` and `linkedin-fullwidth` read the keys from there and `.env.example` moves to `projects/.env.example`
+- document the shared `.env` in `agents.md`, in the tool instructions file and in the `zreader` and `linkedin-fullwidth` readmes

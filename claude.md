@@ -20,7 +20,8 @@
 ## 2. REGLAS DE TRABAJO
 
 - solo `projects/zreader` y `projects/linkedin-fullwidth` tienen codigo; el resto de extensiones esta planificado. no presentar lo planificado como implementado ni inventar comandos, versiones, cifras ni resultados de pruebas.
-- `sign:firefox` usa credenciales de addons.mozilla.org: no ejecutarlo, no leer ni imprimir `.env` ni pedir las claves.
+- `sign:firefox` usa credenciales de addons.mozilla.org: no ejecutarlo, no leer ni imprimir `projects/.env` ni pedir las claves.
+- `projects/.env` es el unico `.env` de firma y lo usan todos los proyectos: los scripts de firma de firefox de cualquier extension deben leer las claves de ahi, no de un `.env` propio del proyecto.
 - no ejecutar `npm install` ni compilar sin que se pida; `node_modules/` de `zreader` ya existe y el de `linkedin-fullwidth` aun no.
 - sin rastro de ia en el historial: ningun `co-authored-by`, pie de autoria ni mencion a herramientas o modelos en commits, prs, merges, releases, changelog, ramas o etiquetas. si la herramienta propone una atribucion por defecto, no usarla; prevalecen estas reglas.
 - no hacer `git commit`, `git push`, prs, merges, releases ni borrados salvo peticion expresa, y solo la accion pedida (`.docs/manager.md`, seccion 5).

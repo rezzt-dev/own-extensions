@@ -68,7 +68,7 @@ Requisitos: Node.js 20 o superior. Los scripts están en [`scripts/linkedin-full
 Desde esta carpeta también sirven `npm run build`, `npm run dev`, `npm run typecheck`, `npm run lint:firefox`, `npm run start:firefox` y `npm run package`. `run.sh` y `start:firefox` usan un perfil temporal de `web-ext`: hay que iniciar sesión en LinkedIn dentro de él.
 
 - **Discos exFAT / FAT32:** [`.npmrc`](.npmrc) instala con `bin-links=false` y los scripts lanzan `typescript` y `web-ext` con `node tools/bin.mjs`, igual que en `zreader`.
-- **Firma:** copia [`.env.example`](.env.example) como `.env` (ignorado en git) con las claves de la API de AMO.
+- **Firma:** copia [`projects/.env.example`](../.env.example) como `projects/.env` (ignorado en git, compartido por todos los proyectos) con las claves de la API de AMO.
 
 ### Estado
 
