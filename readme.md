@@ -1,0 +1,87 @@
+# OWN EXTENSIONS
+
+> **Versión temporal / Temporary version.** Este documento describe el estado y el plan del proyecto; todavía no hay versiones publicadas. / This document describes the project status and plan; no versions have been published yet.
+
+## CASTELLANO
+
+Colección de extensiones propias para navegador (Firefox como objetivo principal), ligeras y con permisos mínimos, que sustituyen a extensiones de terceros más pesadas o con más permisos de los necesarios.
+
+### Estado
+
+Fase inicial. `zreader` está implementada (versión `0.2.1` del manifiesto, Chrome y Firefox) y en desarrollo; el resto de extensiones está planificado. No hay versiones publicadas.
+
+### Extensiones
+
+| Carpeta | Estado | Qué hace | Sustituye a |
+| --- | --- | --- | --- |
+| `projects/zreader` | Implementada | Tema oscuro para cualquier web (colores, fuente, contraste) | Dark Reader |
+| `projects/github-suite` | Planificada | Ancho completo, iconos de ficheros y utilidades extra en GitHub | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
+| `projects/linkedin-fullwidth` | Planificada | Mensajería de LinkedIn a ancho completo, solo CSS | Fullwidth messaging for LinkedIn |
+| `projects/claude-sidebar` | Planificada | Barra lateral con claude.ai | Claude in Sidebar |
+
+### Principios
+
+- Permisos mínimos y acotados a los dominios necesarios.
+- Sin telemetría, sin código remoto y sin servicios de terceros; solo las peticiones de red que exige la función de cada extensión.
+- CSS estático antes que JavaScript; si hace falta JavaScript, con observadores acotados y sin sondeos.
+- Código propio, legible y verificado con `web-ext lint` antes de cada versión.
+
+### Documentación
+
+- [`agents.md`](agents.md): contexto técnico y reglas del proyecto.
+- [`projects/zreader/README.md`](projects/zreader/README.md): compilación y funcionamiento de `zreader`.
+- [`changelog.md`](changelog.md): historial de cambios.
+- [`security.md`](security.md): política de seguridad.
+- [`license.md`](license.md): licencia MIT.
+- [`.docs/`](.docs/): guías de gestión del repositorio.
+
+### Licencia y terceros
+
+Código bajo licencia MIT (ver [`license.md`](license.md)). Si se incorpora material de terceros (iconos, listas de reglas, código), se indicará su origen y licencia en el aviso correspondiente antes de publicarlo.
+
+### Contacto
+
+`contacto@rezzt.dev`
+
+---
+
+## ENGLISH
+
+A collection of own browser extensions (Firefox as the main target): lightweight, minimal-permission replacements for heavier third-party extensions or ones that request more access than they need.
+
+### Status
+
+Initial phase. `zreader` is implemented (manifest version `0.2.1`, Chrome and Firefox) and under development; the other extensions are planned. No versions have been published.
+
+### Extensions
+
+| Folder | Status | What it does | Replaces |
+| --- | --- | --- | --- |
+| `projects/zreader` | Implemented | Dark theme for any website (colors, font, contrast) | Dark Reader |
+| `projects/github-suite` | Planned | Full-width layout, file icons and extra utilities on GitHub | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
+| `projects/linkedin-fullwidth` | Planned | Full-width LinkedIn messaging, CSS only | Fullwidth messaging for LinkedIn |
+| `projects/claude-sidebar` | Planned | Sidebar with claude.ai | Claude in Sidebar |
+
+### Principles
+
+- Minimal permissions, limited to the domains that are needed.
+- No telemetry, no remote code and no third-party services; only the network requests each extension's function requires.
+- Static CSS before JavaScript; when JavaScript is needed, scoped observers and no polling.
+- Own, readable code, checked with `web-ext lint` before every release.
+
+### Documentation
+
+- [`agents.md`](agents.md): technical context and project rules.
+- [`projects/zreader/README.md`](projects/zreader/README.md): build and internals of `zreader`.
+- [`changelog.md`](changelog.md): change history.
+- [`security.md`](security.md): security policy.
+- [`license.md`](license.md): MIT license.
+- [`.docs/`](.docs/): repository management guides.
+
+### License and third parties
+
+Code under the MIT license (see [`license.md`](license.md)). If third-party material (icons, rule lists, code) is incorporated, its origin and license will be stated in the corresponding notice before publishing it.
+
+### Contact
+
+`contacto@rezzt.dev`

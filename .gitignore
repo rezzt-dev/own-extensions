@@ -1,0 +1,53 @@
+# dependencias
+node_modules/
+.pnpm-store/
+.yarn/
+
+# compilacion y empaquetado
+dist/
+build/
+out/
+web-ext-artifacts/
+releases/
+*.xpi
+*.zip
+*.crx
+
+# secretos y firma (nunca versionar)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.amo-credentials
+.amo-upload-uuid
+
+# perfiles temporales de firefox usados por web-ext
+.firefox-profile/
+
+# cache, cobertura y registros
+coverage/
+.cache/
+.eslintcache
+*.tsbuildinfo
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# editores
+.idea/
+.vscode/
+*.swp
+
+# sistema operativo
+.DS_Store
+Thumbs.db
+
+# ajustes locales de agentes
+.claude/settings.local.json
+
+# documentacion local no versionada
+# skills de agentes: material de terceros y mas de 100 mb, no forman parte del proyecto
+.docs/skills/
+# capturas con publicaciones y cuentas de terceros
+.docs/resources/zreader-src/x-problems/

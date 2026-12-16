@@ -1,0 +1,163 @@
+{
+  "extName": {
+    "message": "zreader"
+  },
+  "extDescription": {
+    "message": "Lightweight dark theme: changes the colors and font of any website without inverting images."
+  },
+  "tagline": {
+    "message": "Dark theme"
+  },
+  "on": {
+    "message": "On"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "permissionMissing": {
+    "message": "zreader needs access to websites to apply the theme."
+  },
+  "permissionGrant": {
+    "message": "Grant access"
+  },
+  "currentSite": {
+    "message": "Current site"
+  },
+  "siteUnavailable": {
+    "message": "This page can't be modified"
+  },
+  "stateOn": {
+    "message": "Theme applied"
+  },
+  "stateOff": {
+    "message": "Extension turned off"
+  },
+  "stateExcluded": {
+    "message": "Excluded: showing the original design"
+  },
+  "include": {
+    "message": "Include"
+  },
+  "exclude": {
+    "message": "Exclude"
+  },
+  "colors": {
+    "message": "Colors"
+  },
+  "changeColors": {
+    "message": "Dark theme"
+  },
+  "background": {
+    "message": "Background"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "selection": {
+    "message": "Selection"
+  },
+  "selectionColor": {
+    "message": "Color"
+  },
+  "scrollbar": {
+    "message": "Scrollbar"
+  },
+  "scrollbarColor": {
+    "message": "Color"
+  },
+  "auto": {
+    "message": "Auto"
+  },
+  "custom": {
+    "message": "Custom"
+  },
+  "native": {
+    "message": "Native"
+  },
+  "font": {
+    "message": "Font"
+  },
+  "changeFont": {
+    "message": "Change font"
+  },
+  "fontName": {
+    "message": "Name"
+  },
+  "fontInstalled": {
+    "message": "Installed on this system"
+  },
+  "fontMissing": {
+    "message": "Not found: the system font will be used"
+  },
+  "textStroke": {
+    "message": "Weight"
+  },
+  "textCase": {
+    "message": "Letter case"
+  },
+  "caseNone": {
+    "message": "Normal: as the page writes it"
+  },
+  "caseLower": {
+    "message": "All lowercase"
+  },
+  "caseUpper": {
+    "message": "All uppercase"
+  },
+  "styleControls": {
+    "message": "Controls"
+  },
+  "hideBackdrops": {
+    "message": "Page backgrounds"
+  },
+  "excludedSites": {
+    "message": "Excluded sites"
+  },
+  "addSite": {
+    "message": "Add excluded site"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "noExcluded": {
+    "message": "No excluded sites."
+  },
+  "import": {
+    "message": "Import"
+  },
+  "export": {
+    "message": "Export"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "resetConfirm": {
+    "message": "Sure?"
+  },
+  "resetDone": {
+    "message": "Settings reset"
+  },
+  "resetColor": {
+    "message": "Reset color"
+  },
+  "exported": {
+    "message": "Settings exported"
+  },
+  "imported": {
+    "message": "Settings imported"
+  },
+  "importError": {
+    "message": "The file isn't valid"
+  },
+  "siteInvalid": {
+    "message": "Invalid domain"
+  },
+  "removeSite": {
+    "message": "Remove $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  }
+}
