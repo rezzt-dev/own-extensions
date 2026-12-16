@@ -47,7 +47,7 @@ fuera de alcance, por decision de viabilidad: adblock plus (sustituir por ublock
 - `src/content/` se inyecta en todas las paginas (`<all_urls>`, `document_start`, todos los frames) y reescribe color y fuente de las hojas de estilo con un parser propio y un ajuste de contraste minimo de 4,5:1.
 - `src/background/index.ts` descarga hojas de estilo de otros origenes (cors) a peticion del content script; limita tamaño y numero de entradas en cache.
 - `src/popup/` es la interfaz (preact) con el estilo descrito en `.docs/tema-diseno-estilo-enki.md`; `src/shared/settings.ts` es el modelo de ajustes; textos en castellano e ingles en `src/_locales/`.
-- `tools/build.mjs` (esbuild) genera `dist/chrome` y `dist/firefox`; `releases/` recibe los paquetes. `dist/` y `releases/` no se versionan.
+- `tools/build.mjs` (esbuild) genera `dist/chrome` y `dist/firefox`; los paquetes y el `.xpi` firmado van a `releases/zreader/v-<version>/` en la raiz del repositorio (seccion 5.1). `dist/` y `releases/` no se versionan.
 - permisos: `storage` y acceso a todos los sitios. `data_collection_permissions` declara `none` para firefox.
 - pendiente segun su propia documentacion: firefox para android (`projects/zreader/docs/firefox-android.md`, estado «pendiente»).
 - problemas conocidos de referencia: controles mal pintados en x (capturas en `.docs/resources/zreader-src/`, ignoradas en git). la ficha de dark reader en esas capturas es solo comparacion visual.
@@ -83,6 +83,8 @@ fuera de alcance, por decision de viabilidad: adblock plus (sustituir por ublock
 ```
 projects/<nombre>/            una carpeta por extension, con su propio package.json, src/ y readme
 scripts/<nombre>/{linux,windows}/   scripts .sh y .bat de cada extension (build, dev, run, package, sign, clean, setup)
+scripts/release.mjs           empaqueta y firma cualquier extension hacia releases/ (compartido)
+releases/<nombre>/v-<version>/   salida final por proyecto y version (ignorada en git)
 .docs/                        guias de gestion y recursos de referencia (.docs/resources/<nombre>-src/)
 .github/                      plantillas y flujos de trabajo (aun inexistente)
 ```
@@ -120,14 +122,35 @@ npm run dev                        # compila al guardar
 npm run typecheck                  # tipos
 npm run lint:firefox               # web-ext lint sobre dist/firefox
 npm run start:firefox              # perfil temporal de pruebas
-npm run package                    # .zip en releases/
+npm run package                    # .zip de chrome y firefox en releases/<nombre>/v-<version>/
 ```
 
-`sign:firefox` firma en addons.mozilla.org y necesita credenciales (`WEB_EXT_API_KEY`, `WEB_EXT_API_SECRET`) en el entorno o en `projects/.env`: no ejecutarlo ni pedir las credenciales sin orden expresa.
+`sign:firefox` firma en addons.mozilla.org (canal no listado) y necesita credenciales (`WEB_EXT_API_KEY`, `WEB_EXT_API_SECRET`) en el entorno o en `projects/.env`: no ejecutarlo ni pedir las credenciales sin orden expresa.
 
 `projects/.env` es el unico `.env` de firma y lo comparten todos los proyectos: los scripts de firma de firefox (`sign:firefox` y `scripts/<nombre>/{linux,windows}/sign-firefox`) de cualquier extension deben leer las claves de ahi, no de un `.env` dentro de cada proyecto. esta ignorado por `.gitignore`; nunca se versiona, se lee ni se imprime.
 
-los envoltorios de `scripts/zreader/{linux,windows}/` aun apuntan a la ruta antigua `extension/` (`_common.sh` y `_common.bat`): no funcionan hasta corregirse. mientras tanto, usar `npm run` desde `projects/zreader/`. los de `scripts/linkedin-fullwidth/{linux,windows}/` y `scripts/github-suite/{linux,windows}/` ya apuntan a `projects/linkedin-fullwidth/` y `projects/github-suite/`.
+los envoltorios de `scripts/<nombre>/{linux,windows}/` apuntan a `projects/<nombre>/` (los de `zreader` se corrigieron: antes usaban la ruta antigua `extension/`; sin probar tras el cambio).
+
+### 5.1. RELEASES (SALIDA FINAL)
+
+```
+releases/<nombre>/v-<version>/
+  <nombre>-chrome-<version>.zip     paquete de chrome (npm run package)
+  <nombre>-firefox-<version>.zip    paquete de firefox sin firmar (npm run package)
+  <nombre>-firefox-<version>.xpi    firmado por addons.mozilla.org, no listado (npm run sign:firefox)
+```
+
+ejemplo: `releases/zreader/v-0.2.1/zreader-firefox-0.2.1.xpi`.
+
+- `<version>` sale de `package.json` del proyecto (la misma que el manifiesto). cada version nueva crea su carpeta `v-<version>/` y no toca las anteriores; subir la version antes de firmar, porque addons.mozilla.org rechaza una version ya firmada.
+- lo hace `scripts/release.mjs`, compartido por los tres proyectos y llamado desde sus `package` y `sign:firefox`; lee `projects/.env` por si mismo sin imprimirlo.
+- `npm run clean` y los scripts `clean` borran `dist/` y `web-ext-artifacts/` de cada proyecto, nunca `releases/`: contiene los `.xpi` firmados, que no se pueden volver a generar para la misma version.
+- `releases/` esta en `.gitignore`: no se versiona; las builds publicas se suben como assets de una release de github solo si se pide (`.docs/-github-guides/release-guide.md`).
+- `scripts/<nombre>/{linux,windows}/release.{sh,bat}` (de `github-suite` y `linkedin-fullwidth`) encadenan `typecheck`, `lint:firefox`, `package` y `sign:firefox`: es la release completa de una extension y necesita las credenciales.
+- la release de `zreader` 0.2.1 ya generada se movio a `releases/zreader/v-0.2.1/` (el `.xpi` firmado se renombro a `zreader-firefox-0.2.1.xpi`).
+- `scripts/zreader/{linux,windows}/release.{sh,bat}` hacen lo mismo y antes suben la version si la actual ya esta publicada (ver 5.2).
+- chrome: solo se genera el `.zip` (para chrome web store o carga manual); no hay firma propia ni `.crx`.
+- sin probar aun: `package` y `sign` con el nuevo destino no se han ejecutado (`TODO(owner)`).
 
 comprobaciones de documentos:
 
@@ -138,6 +161,16 @@ git diff --cached --check
 ```
 
 no instalar extensiones ni cambiar ajustes del perfil real de firefox para probar; usar un perfil temporal (`web-ext run`).
+
+### 5.2. REGLA DE VERSIONES (OBLIGATORIA)
+
+- **todo cambio** en una extension (codigo, estilos, manifiesto, textos, iconos) sube su version en `0.0.1` en `package.json`; el manifiesto y `package-lock.json` la siguen (`npm run bump` desde el proyecto lo hace todo).
+- cada cifra va de 0 a 9 y al pasar de 9 acarrea a la anterior: `0.1.9` → `0.2.0`, `0.9.9` → `1.0.0`.
+- se sube una vez por cambio entregado, no una por fichero tocado, y nunca se reutiliza ni se baja una version ya publicada (la `0.2.1` de `zreader` ya esta en `releases/zreader/v-0.2.1/`).
+- un cambio solo de documentacion del repositorio no sube versiones.
+- `scripts/bump-version.mjs --if-released` (lo usa `release.sh` de `zreader`) sube solo si `releases/<nombre>/v-<version>/` ya existe con ficheros, para no saltar dos numeros por un mismo cambio.
+- sin probar: `npm run bump` y `--if-released` se probaron en una copia temporal; los `release.sh` / `release.bat` no se han ejecutado.
+- `TODO(owner)`: la regla se aplica a las tres extensiones (`zreader`, `linkedin-fullwidth`, `github-suite`); confirmar que no era solo para `zreader`. `github-suite` y `linkedin-fullwidth` siguen en `0.1.0` sin publicar: el primer cambio las pasaria a `0.1.1`.
 
 ---
 

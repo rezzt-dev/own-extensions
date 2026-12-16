@@ -11,7 +11,7 @@ if not defined WEB_EXT_API_KEY goto :missing
 if not defined WEB_EXT_API_SECRET goto :missing
 call npm run typecheck || exit /b 1
 call npm run sign:firefox || exit /b 1
-echo el .xpi firmado esta en projects\linkedin-fullwidth\releases\
+echo el .xpi firmado esta en releases\linkedin-fullwidth\v-<version>\
 exit /b 0
 
 :missing

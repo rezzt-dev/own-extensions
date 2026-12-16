@@ -16,4 +16,4 @@ if [ -z "${WEB_EXT_API_KEY:-}" ] || [ -z "${WEB_EXT_API_SECRET:-}" ]; then
 fi
 npm run typecheck
 npm run sign:firefox
-echo "el .xpi firmado esta en projects/github-suite/releases/"
+echo "el .xpi firmado esta en releases/github-suite/v-<version>/"

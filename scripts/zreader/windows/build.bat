@@ -1,8 +1,8 @@
 @echo off
-rem compila la extension en extension\dist\chrome y extension\dist\firefox
+rem compila la extension en projects\zreader\dist\chrome y projects\zreader\dist\firefox
 rem uso: scripts\windows\build.bat [chrome^|firefox]
 setlocal
-cd /d "%~dp0..\..\extension"
+cd /d "%~dp0..\..\..\projects\zreader"
 call "%~dp0_common.bat" check_target %1 || exit /b 1
 call "%~dp0_common.bat" need_deps || exit /b 1
 call npm run typecheck || exit /b 1

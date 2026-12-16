@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# borra extension/dist/ y extension/releases/
+# borra projects/zreader/dist/ (releases/ de la raiz no se toca)
 source "$(dirname "$0")/_common.sh"
 need_node
 node tools/clean.mjs

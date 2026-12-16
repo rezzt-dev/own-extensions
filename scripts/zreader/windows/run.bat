@@ -3,7 +3,7 @@ rem abre un navegador de pruebas con la extension cargada (se recarga al recompi
 rem uso: scripts\windows\run.bat [firefox^|chrome]
 rem para chrome puede indicarse el ejecutable con la variable CHROME_PATH
 setlocal
-cd /d "%~dp0..\..\extension"
+cd /d "%~dp0..\..\..\projects\zreader"
 set "TARGET=%~1"
 if "%TARGET%"=="" set "TARGET=firefox"
 call "%~dp0_common.bat" check_target %TARGET% || exit /b 1

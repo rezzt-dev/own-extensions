@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# compila la extension en extension/dist/chrome y extension/dist/firefox
+# compila la extension en projects/zreader/dist/chrome y projects/zreader/dist/firefox
 # uso: scripts/linux/build.sh [chrome|firefox]
 source "$(dirname "$0")/_common.sh"
 check_target "${1:-}"

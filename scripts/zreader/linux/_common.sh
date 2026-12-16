@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # funciones compartidas por los scripts de bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../extension" && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../projects/zreader" && pwd)"
 cd "$ROOT"
 
 need_node() {

@@ -19,12 +19,19 @@
 - añadir `agents.md` y las instrucciones de contexto del proyecto para agentes
 - añadir las guias de gestion, el procedimiento de auditoria y la guia de diseño visual en `.docs/`
 - añadir los recursos de referencia de `zreader` en `.docs/resources/`
+- añadir `scripts/release.mjs`, compartido por las tres extensiones, que empaqueta y firma hacia `releases/<nombre>/v-<version>/` (chrome `.zip`, firefox `.zip` y `.xpi` firmado)
+- añadir `scripts/bump-version.mjs` y el script `npm run bump` en cada extension para subir la version en `0.0.1` con acarreo a las cifras de 0 a 9
+- añadir `release.sh` y `release.bat` en `scripts/<nombre>/{linux,windows}/` que encadenan `typecheck`, `lint:firefox`, `package` y `sign:firefox`; el de `zreader` sube antes la version si la actual ya esta publicada
 
 #### CAMBIOS
 - actualizar `readme.md`, `agents.md`, el fichero de instrucciones de la herramienta y `security.md` para listar `linkedin-fullwidth` como implementada
 - usar `projects/.env` como unico `.env` de firma de firefox para todos los proyectos: los scripts `sign-firefox` de `zreader` y `linkedin-fullwidth` leen ahi las claves y `.env.example` pasa a `projects/.env.example`
 - documentar el `.env` compartido en `agents.md`, en el fichero de instrucciones de la herramienta y en los readme de `zreader` y `linkedin-fullwidth`
 - actualizar `readme.md`, `agents.md`, el fichero de instrucciones de la herramienta y `security.md` para listar `github-suite` como implementada
+- mover la salida de `package` y `sign:firefox` de las tres extensiones a `releases/<nombre>/v-<version>/` en la raiz del repositorio
+- dejar de borrar `releases/` en `clean` (`npm run clean` y los scripts `clean`), porque guarda los `.xpi` firmados que no se pueden regenerar
+- corregir los scripts de `scripts/zreader/` para que apunten a `projects/zreader` en lugar de la ruta antigua `extension/`
+- documentar en `agents.md` y en el fichero de instrucciones de la herramienta la estructura de `releases/` y la regla de versiones (cada cambio sube `0.0.1`)
 
 ### ENGLISH
 
@@ -43,9 +50,16 @@
 - add `agents.md` and the project context instructions for agents
 - add the management guides, the audit procedure and the visual design guide under `.docs/`
 - add the `zreader` reference resources under `.docs/resources/`
+- add `scripts/release.mjs`, shared by the three extensions, which packages and signs into `releases/<name>/v-<version>/` (Chrome `.zip`, Firefox `.zip` and signed `.xpi`)
+- add `scripts/bump-version.mjs` and the `npm run bump` script in each extension to raise the version by `0.0.1`, carrying over digits from 0 to 9
+- add `release.sh` and `release.bat` under `scripts/<name>/{linux,windows}/` chaining `typecheck`, `lint:firefox`, `package` and `sign:firefox`; the `zreader` one first raises the version if the current one is already published
 
 #### CHANGED
 - update `readme.md`, `agents.md`, the tool instructions file and `security.md` to list `linkedin-fullwidth` as implemented
 - use `projects/.env` as the single Firefox signing `.env` for all projects: the `sign-firefox` scripts of `zreader` and `linkedin-fullwidth` read the keys from there and `.env.example` moves to `projects/.env.example`
 - document the shared `.env` in `agents.md`, in the tool instructions file and in the `zreader` and `linkedin-fullwidth` readmes
 - update `readme.md`, `agents.md`, the tool instructions file and `security.md` to list `github-suite` as implemented
+- move the `package` and `sign:firefox` output of the three extensions to `releases/<name>/v-<version>/` at the repository root
+- stop `clean` (`npm run clean` and the `clean` scripts) from deleting `releases/`, since it holds the signed `.xpi` files that cannot be regenerated
+- fix the `scripts/zreader/` scripts so they point to `projects/zreader` instead of the old `extension/` path
+- document in `agents.md` and in the tool instructions file the `releases/` structure and the version rule (every change raises `0.0.1`)
