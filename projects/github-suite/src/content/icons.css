@@ -1,0 +1,64 @@
+/*
+ * iconos material (sustituyen a material icons for github y github folders).
+ *
+ * content.js marca el octicon original con data-ghs-hide (f fichero, d carpeta) y pone delante un
+ * <svg class="ghs-icon" data-ghs-kind> con <use> hacia el sprite. con la pieza apagada en data-ghs,
+ * el octicon reaparece al instante y el icono propio se oculta, antes incluso de que el script limpie.
+ */
+
+/* sprite fuera de la vista, sin display:none: chrome no pinta los degradados de un svg oculto */
+.ghs-sprite {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+.ghs-icon {
+  display: none !important;
+}
+
+:root[data-ghs~='files'] .ghs-icon[data-ghs-kind='f'],
+:root[data-ghs~='folders'] .ghs-icon[data-ghs-kind='d'] {
+  display: inline-block !important;
+  flex: none;
+  overflow: visible;
+  vertical-align: text-bottom;
+  /* como en un svg suelto: algunos iconos (editorconfig, ocaml...) usan el relleno negro por defecto
+     y no deben heredar el color del texto de github */
+  fill: #000;
+  stroke: none;
+}
+
+:root[data-ghs~='files'] [data-ghs-hide='f'],
+:root[data-ghs~='folders'] [data-ghs-hide='d'] {
+  display: none !important;
+}
+
+/*
+ * variante para temas claros (solo los iconos que la tienen, p. ej. toml o jinja): se usa cuando github
+ * esta en modo claro, salvo que zreader este oscureciendo la pagina. zreader deja <style data-zr="base">
+ * como hijo de <html> mientras actua; en ese caso la pagina se ve oscura y van mejor los iconos normales.
+ */
+.ghs-icon > .ghs-light {
+  display: none;
+}
+
+:root[data-color-mode='light']:not(:has(> style[data-zr='base'])) .ghs-icon > .ghs-light {
+  display: inline;
+}
+
+:root[data-color-mode='light']:not(:has(> style[data-zr='base'])) .ghs-icon > .ghs-light + .ghs-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-color-mode='auto']:not(:has(> style[data-zr='base'])) .ghs-icon > .ghs-light {
+    display: inline;
+  }
+
+  :root[data-color-mode='auto']:not(:has(> style[data-zr='base'])) .ghs-icon > .ghs-light + .ghs-dark {
+    display: none;
+  }
+}

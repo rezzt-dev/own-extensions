@@ -1,0 +1,16 @@
+/*
+ * github-suite · hoja de github.com que el navegador aplica desde el manifiesto (sin javascript)
+ *
+ * content.js pone en <html> data-ghs (piezas activas: wide, nomenu, files, folders, sizes, tools) y data-ghs-width.
+ * todo va bajo esos atributos: con la extension apagada, github se ve exactamente igual que sin ella.
+ * tools/build.mjs añade al final las clases de color de los iconos (.ghs-f*, .ghs-s*, .ghs-t*, .ghs-y*).
+ *
+ * compatibilidad con zreader: esta hoja no la ve zreader (no esta en document.styleSheets de la pagina)
+ * y no cambia colores, fondos, bordes ni fuentes de github; solo anchos, la visibilidad de los iconos y las
+ * herramientas de fichero, que heredan el color del texto (currentColor).
+ */
+
+@import './wide.css';
+@import './icons.css';
+@import './tools.css';
+@import './header.css';

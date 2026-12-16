@@ -1,0 +1,143 @@
+{
+  "extName": {
+    "message": "GitHub Suite"
+  },
+  "extDescription": {
+    "message": "Full-width GitHub, Material icons for files and folders, plus size, download and copy for each file. Color-neutral."
+  },
+  "tagline": {
+    "message": "For GitHub"
+  },
+  "on": {
+    "message": "On"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "permissionMissing": {
+    "message": "The extension needs access to github.com to widen its pages and show the icons."
+  },
+  "permissionGrant": {
+    "message": "Grant access"
+  },
+  "currentPage": {
+    "message": "Current page"
+  },
+  "pageUnavailable": {
+    "message": "Open GitHub to see its status"
+  },
+  "partWide": {
+    "message": "Full width"
+  },
+  "partIcons": {
+    "message": "Icons"
+  },
+  "stateNothing": {
+    "message": "Nothing to apply on this page"
+  },
+  "stateOff": {
+    "message": "Extension disabled"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "wide": {
+    "message": "Full width"
+  },
+  "maxWidth": {
+    "message": "Maximum width"
+  },
+  "widthFull": {
+    "message": "Full window width"
+  },
+  "widthPx": {
+    "message": "Up to $PX$ pixels",
+    "placeholders": {
+      "px": {
+        "content": "$1",
+        "example": "1600"
+      }
+    }
+  },
+  "icons": {
+    "message": "Icons"
+  },
+  "fileIcons": {
+    "message": "Files"
+  },
+  "folderIcons": {
+    "message": "Folders"
+  },
+  "iconsHint": {
+    "message": "Home, /tree and /blob · Material Icon Theme (MIT)"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "resetConfirm": {
+    "message": "Press again to confirm"
+  },
+  "resetDone": {
+    "message": "Settings reset"
+  },
+  "partFiles": {
+    "message": "Files"
+  },
+  "fileTools": {
+    "message": "Files"
+  },
+  "fileSizes": {
+    "message": "Size of each file"
+  },
+  "fileButtons": {
+    "message": "Download and copy buttons"
+  },
+  "token": {
+    "message": "GitHub token (optional)"
+  },
+  "tokenStored": {
+    "message": "Token saved"
+  },
+  "tokenSave": {
+    "message": "Save"
+  },
+  "tokenRemove": {
+    "message": "Remove"
+  },
+  "tokenSaved": {
+    "message": "Token saved in this browser"
+  },
+  "tokenRemoved": {
+    "message": "Token removed"
+  },
+  "tokenInvalid": {
+    "message": "Invalid token (ghp_… or github_pat_…)"
+  },
+  "tokenHint": {
+    "message": "Optional read-only token: raises the API limit from 60 to 5000 requests per hour and shows sizes in private repositories. Only sent to api.github.com."
+  },
+  "toolDownload": {
+    "message": "Download file"
+  },
+  "toolCopy": {
+    "message": "Copy contents"
+  },
+  "toolFailed": {
+    "message": "Could not complete"
+  },
+  "sizeError_rate": {
+    "message": "GitHub API limit reached: add a token in the extension"
+  },
+  "sizeError_notfound": {
+    "message": "No sizes: private repository? Add a token in the extension"
+  },
+  "sizeError_auth": {
+    "message": "The token has no access to this repository or is invalid"
+  },
+  "sizeError_network": {
+    "message": "Could not reach the GitHub API"
+  },
+  "hideMenu": {
+    "message": "Hide marketing menu (signed out)"
+  }
+}

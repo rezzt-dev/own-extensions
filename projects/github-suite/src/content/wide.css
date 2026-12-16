@@ -1,0 +1,53 @@
+/*
+ * ancho completo (sustituye a wide github): solo maquetacion, nunca colores ni fuentes.
+ *
+ * github limita el contenido con los contenedores de primer css (.container-xl a 1280 px, .container-lg
+ * a 1012 px) y, en las vistas react, con el pagelayout de primer react (atributo data-width: large
+ * 1012 px, xlarge 1280 px; sus clases llevan un sufijo generado, por eso se buscan por fragmento).
+ * solo se tocan large y xlarge: medium (768 px) son formularios estrechos (crear repositorio, ajustes)
+ * y full ya ocupa todo el ancho (con un tope elegido de 1440 px, por ejemplo, no se recorta).
+ * los rellenos laterales de github se conservan: el texto no toca el borde de la ventana.
+ *
+ * comprobado el 2026-12-16 contra el html y el css que sirve github (portada, /tree/ y /blob/ de un
+ * repositorio publico), sin navegador. TODO(owner): probarlo en vivo en portada, codigo, issues, pull
+ * requests (conversacion y ficheros), perfil y panel de inicio, y anotar aqui la fecha.
+ */
+
+:root[data-ghs~='wide'] {
+  --ghs-max: 100%;
+}
+
+:root[data-ghs~='wide'][data-ghs-width='1920'] {
+  --ghs-max: 1920px;
+}
+
+:root[data-ghs~='wide'][data-ghs-width='1600'] {
+  --ghs-max: 1600px;
+}
+
+:root[data-ghs~='wide'][data-ghs-width='1440'] {
+  --ghs-max: 1440px;
+}
+
+/* ---------- primer css: paginas clasicas y envoltorio de los repositorios ---------- */
+
+:root[data-ghs~='wide'] :is(.container-xl, .container-lg) {
+  max-width: var(--ghs-max) !important;
+}
+
+/* cabecera fija de issues y pull requests al desplazarse */
+:root[data-ghs~='wide'] .gh-header-sticky :is(.sticky-content, .gh-header-sticky-content) {
+  max-width: var(--ghs-max) !important;
+}
+
+/* ---------- primer react: issues, pull requests nuevos, proyectos, ajustes ---------- */
+
+:root[data-ghs~='wide'] :is([class*='PageLayout-PageLayoutWrapper'], [class*='PageLayout-Content']):is([data-width='large'], [data-width='xlarge']) {
+  max-width: var(--ghs-max) !important;
+}
+
+/* clases clasicas del pagelayout (vistas sin css modules) */
+:root[data-ghs~='wide'] :is(.PageLayout--containerWidth-xlarge, .PageLayout--containerWidth-large)
+  :is(.PageLayout-wrapper, .PageLayout-content) {
+  max-width: var(--ghs-max) !important;
+}

@@ -22,8 +22,8 @@ coleccion de extensiones propias para navegador, ligeras y con permisos minimos,
 | --- | --- |
 | remoto | `origin` → `https://github.com/rezzt-dev/own-extensions` |
 | rama por defecto | `main` (aun sin commits) |
-| estado a 2026-12-16 | dos extensiones con codigo (`zreader`, migrada desde otro repositorio, y `linkedin-fullwidth`); dos extensiones solo planificadas |
-| navegadores | firefox (128 o superior) como objetivo principal; chrome (120 o superior) en `zreader` y `linkedin-fullwidth` |
+| estado a 2026-12-16 | tres extensiones con codigo (`zreader`, migrada desde otro repositorio, `linkedin-fullwidth` y `github-suite`); una extension solo planificada |
+| navegadores | firefox (128 o superior) como objetivo principal; chrome (120 o superior) en `zreader`, `linkedin-fullwidth` y `github-suite` |
 | licencia | mit, ver `license.md` |
 | contacto publico | `contacto@rezzt.dev` |
 
@@ -34,7 +34,7 @@ coleccion de extensiones propias para navegador, ligeras y con permisos minimos,
 | carpeta | estado | que hace | sustituye a |
 | --- | --- | --- | --- |
 | `projects/zreader` | implementada, version `0.2.1` en `package.json` y manifiesto | tema oscuro para cualquier web (colores, fuente, contraste) para chrome y firefox | dark reader |
-| `projects/github-suite` | planificada, sin codigo | ancho completo, iconos de ficheros y carpetas y utilidades extra en github | wide github, material icons for github, github folders, enhanced github |
+| `projects/github-suite` | implementada, version `0.1.0`, sin probar en el navegador | github a ancho completo, iconos material de ficheros y carpetas, y tamaño, descarga y copia de cada fichero del listado | wide github, material icons for github, github folders, enhanced github |
 | `projects/linkedin-fullwidth` | implementada, version `0.1.0`, comprobada en feed y mensajes | todo linkedin a ancho completo (mensajes, inicio, perfiles, empleos...), css estatico con ajustes por seccion | fullwidth messaging for linkedin |
 | `projects/claude-sidebar` | planificada, sin codigo | barra lateral con el sitio web del asistente (`sidebar_action`) | claude in sidebar |
 
@@ -51,7 +51,7 @@ fuera de alcance, por decision de viabilidad: adblock plus (sustituir por ublock
 - permisos: `storage` y acceso a todos los sitios. `data_collection_permissions` declara `none` para firefox.
 - pendiente segun su propia documentacion: firefox para android (`projects/zreader/docs/firefox-android.md`, estado «pendiente»).
 - problemas conocidos de referencia: controles mal pintados en x (capturas en `.docs/resources/zreader-src/`, ignoradas en git). la ficha de dark reader en esas capturas es solo comparacion visual.
-- dudas de alcance: las funciones concretas de `github-suite` se deducen de capturas; no implementar nada que el propietario no haya confirmado (`TODO(owner)`).
+- alcance de `github-suite` confirmado por el propietario: ancho, iconos de ficheros y de carpetas y las funciones de enhanced github (tamaño, descarga y copia de cada fichero).
 
 ### 2.2. LINKEDIN-FULLWIDTH (LO VERIFICADO EN EL CODIGO)
 
@@ -62,6 +62,19 @@ fuera de alcance, por decision de viabilidad: adblock plus (sustituir por ublock
 - permisos: `storage` y `https://www.linkedin.com/*`. sin pagina de fondo ni peticiones de red. `data_collection_permissions` declara `none` para firefox.
 - `tools/build.mjs` genera `dist/chrome` y `dist/firefox`; `tools/bin.mjs` y `tools/clean.mjs` son copia de los de `zreader`.
 - pendiente: comprobar perfiles, mi red, empleos, busqueda, notificaciones, empresas y ventanas de chat, y anotar la fecha en `layout.css` (`TODO(owner)`); `package-lock.json` se creara con el primer `setup`.
+
+### 2.3. GITHUB-SUITE (LO VERIFICADO EN EL CODIGO)
+
+- `src/content/github.css` (importa `wide.css`, `icons.css`, `tools.css` y `header.css`, que oculta el menu comercial de la cabecera sin sesion) lo aplica el navegador desde el manifiesto (`https://github.com/*`, `document_start`, solo el marco superior). solo maquetacion y visibilidad de iconos, nunca colores de github, para convivir con `zreader`.
+- `src/content/index.ts` escribe `data-ghs` (`wide`, `nomenu`, `files`, `folders`, `sizes`, `tools`) y `data-ghs-width` en `<html>`, y solo en la portada del repositorio, `/tree/` y `/blob/` engancha los iconos. reacciona a `turbo:render`, `turbo:load`, `soft-nav:*`, `popstate` y `pageshow`.
+- `src/content/watch.ts`: un unico `MutationObserver` sobre `main#js-repo-pjax-container`, como mucho una pasada por fotograma, sin `setInterval`, que llama a dos pintores: `icons.ts` (oculta el octicon con `data-ghs-hide` y pone delante un `<svg class="ghs-icon">` con `<use>` hacia un sprite hijo de `<html>`) y `files.ts` (tamaño, descarga y copia al final de cada celda de fichero del listado).
+- `src/content/github.ts` es el unico modulo con selectores de github; comprobado el 2026-12-16 contra el html y el css servidos, sin navegador.
+- `src/background/` (no persistente) resuelve nombre → icono con las reglas de material icon theme y entrega solo los simbolos que faltan, leyendo `material/` del propio paquete (sin `web_accessible_resources`); `sizes.ts` consulta la api de contenidos de github (cors abierto, sin permiso de sitio), con cache de 5 minutos, respeto del limite y token opcional en `storage.local` que solo se envia a `api.github.com`.
+- descarga y copia usan `github.com/<owner>/<repo>/raw/...` desde el script de contenido, que redirige a `raw.githubusercontent.com` (cors abierto).
+- `tools/icons.mjs` genera en compilacion `material/map.json`, un json por icono y las clases de color (añadidas a `github.css`) desde la dependencia de desarrollo `material-icon-theme` (mit, version fijada); los colores van en clases para que `zreader` no los recoloree.
+- `src/popup/` (preact) reutiliza la paleta y los componentes del popup de `zreader`; `src/shared/settings.ts` es el modelo de ajustes (interruptor general, ancho, menu comercial, iconos de ficheros y de carpetas, tamaños, botones; el token va aparte) y la deteccion de paginas.
+- permisos: `storage` y `https://github.com/*`. `data_collection_permissions` declara `none` para firefox.
+- pendiente: instalar dependencias, compilar, pasar `lint:firefox` y probar en un perfil temporal (arbol lateral, modo claro, con y sin `zreader`, ancho en issues y pull requests, descarga y copia en repositorios publicos y privados) (`TODO(owner)`); `package-lock.json` se creara con el primer `setup`.
 
 ---
 
@@ -88,7 +101,7 @@ scripts/<nombre>/{linux,windows}/   scripts .sh y .bat de cada extension (build,
 - css estatico declarado en el manifiesto antes que javascript; cuando haga falta javascript, `run_at` adecuado, observadores acotados al contenedor y sin `setInterval` para detectar cambios.
 - sin telemetria, sin codigo remoto, sin `eval` y sin servicios de terceros. las unicas peticiones de red son las que la funcion exige (por ejemplo, `zreader` descarga las hojas de estilo que la pagina ya carga).
 - ajustes del usuario solo en `browser.storage.local` o `browser.storage.sync`.
-- sin dependencias en ejecucion salvo justificacion (hoy: `preact` en los popups de `zreader` y `linkedin-fullwidth`); las de desarrollo se fijan por version mediante `package-lock.json`.
+- sin dependencias en ejecucion salvo justificacion (hoy: `preact` en los popups de `zreader`, `linkedin-fullwidth` y `github-suite`; los iconos de `material-icon-theme` se generan en compilacion); las de desarrollo se fijan por version mediante `package-lock.json`.
 - material de terceros (iconos, fuentes, listas, codigo) solo con licencia compatible y con su aviso. no empaquetar fuentes de pago (gilroy aparece en las capturas de dark reader). comprobar la licencia antes de reutilizar codigo de las extensiones sustituidas.
 - los selectores de webs de terceros cambian: aislarlos en un unico modulo por sitio y documentar la fecha de la ultima comprobacion.
 
@@ -98,7 +111,7 @@ pila en uso en `zreader`: typescript, esbuild, preact, `web-ext`, node.js 20 o s
 
 ## 5. COMANDOS
 
-en `projects/zreader/` y `projects/linkedin-fullwidth/` (scripts de `package.json`, iguales en las dos):
+en `projects/zreader/`, `projects/linkedin-fullwidth/` y `projects/github-suite/` (scripts de `package.json`, iguales en las tres):
 
 ```bash
 npm install --no-audit --no-fund   # dependencias
@@ -114,7 +127,7 @@ npm run package                    # .zip en releases/
 
 `projects/.env` es el unico `.env` de firma y lo comparten todos los proyectos: los scripts de firma de firefox (`sign:firefox` y `scripts/<nombre>/{linux,windows}/sign-firefox`) de cualquier extension deben leer las claves de ahi, no de un `.env` dentro de cada proyecto. esta ignorado por `.gitignore`; nunca se versiona, se lee ni se imprime.
 
-los envoltorios de `scripts/zreader/{linux,windows}/` aun apuntan a la ruta antigua `extension/` (`_common.sh` y `_common.bat`): no funcionan hasta corregirse. mientras tanto, usar `npm run` desde `projects/zreader/`. los de `scripts/linkedin-fullwidth/{linux,windows}/` ya apuntan a `projects/linkedin-fullwidth/`.
+los envoltorios de `scripts/zreader/{linux,windows}/` aun apuntan a la ruta antigua `extension/` (`_common.sh` y `_common.bat`): no funcionan hasta corregirse. mientras tanto, usar `npm run` desde `projects/zreader/`. los de `scripts/linkedin-fullwidth/{linux,windows}/` y `scripts/github-suite/{linux,windows}/` ya apuntan a `projects/linkedin-fullwidth/` y `projects/github-suite/`.
 
 comprobaciones de documentos:
 
@@ -168,7 +181,7 @@ el procedimiento de `.docs/repo-audit-and-fix.md` corrige estos puntos; no ejecu
 - confirmar la licencia mit y el titular del copyright (`rezzt-dev` en `license.md`); `zreader` no declara licencia en su `package.json` (`private: true`).
 - decidir si se versiona `zreader` en `0.2.1` tal cual llega o se reinicia su numeracion; no hay releases publicadas verificadas en este repositorio.
 - nombre definitivo de `claude-sidebar`: las reglas de `agent-rules.md` prohiben nombres de herramientas de ia en ramas y etiquetas, y este nombre las contiene.
-- alcance exacto de las utilidades extra de `github-suite` y si se extrae codigo compartido.
+- si se extrae codigo compartido (el popup y `tools/bin.mjs`, `tools/clean.mjs` ya se repiten en tres proyectos).
 - adaptar `.docs/` y los scripts de `scripts/zreader/` a la estructura actual, y decidir si `claude.md` y `agents.md` pasan a `CLAUDE.md` y `AGENTS.md`, que son los nombres que buscan las herramientas en linux.
 - revisar el `fetch` del background de `zreader`: solo exige `http:` o `https:`, por lo que alcanza tambien direcciones locales o de red privada.
 - activar los avisos privados de vulnerabilidades de github y enlazarlos en `security.md`.

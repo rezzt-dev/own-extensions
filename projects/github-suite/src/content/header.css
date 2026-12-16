@@ -1,0 +1,15 @@
+/*
+ * menu comercial de la cabecera sin sesion iniciada (products, developers, businesses, resources, pricing).
+ *
+ * se oculta solo ese <nav aria-label="Global">: el logo, el buscador y los botones de iniciar sesion y
+ * registrarse estan en otros bloques y siguen visibles, tambien en el menu movil. las clases de esta
+ * cabecera llevan sufijos generados (Nav__rJ6HZw...), por eso se usan atributos estables.
+ *
+ * comprobado el 2026-12-16 contra el html que sirve github sin sesion: header[data-marketing-header] >
+ * ... > nav[aria-label="Global"]. la segunda regla cubre la cabecera anterior (.HeaderMenu--logged-out).
+ * TODO(owner): comprobarlo en vivo en escritorio y con el menu movil, y anotar aqui la fecha.
+ */
+
+:root[data-ghs~='nomenu'] :is(header[data-marketing-header], .HeaderMenu--logged-out) nav[aria-label='Global'] {
+  display: none !important;
+}

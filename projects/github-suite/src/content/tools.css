@@ -1,0 +1,86 @@
+/*
+ * herramientas de fichero en el listado (sustituyen a enhanced github): tamaño, descargar y copiar.
+ *
+ * content.js añade al final de cada celda de fichero un <span class="ghs-tools"> con el tamaño y dos
+ * botones. sin colores propios: todo es currentColor con opacidad, asi hereda el tema de github o el de
+ * zreader. !important porque zreader (estilo de controles) y github dan estilo a los botones.
+ */
+
+.ghs-tools {
+  display: none !important;
+}
+
+:root:is([data-ghs~='sizes'], [data-ghs~='tools']) .ghs-tools {
+  display: inline-flex !important;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  padding-left: 8px;
+  white-space: nowrap;
+}
+
+.ghs-size {
+  display: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+:root[data-ghs~='sizes'] .ghs-size:not(:empty) {
+  display: inline;
+  margin-right: 4px;
+}
+
+.ghs-tool {
+  display: none !important;
+}
+
+:root[data-ghs~='tools'] .ghs-tool {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 6px;
+  background: none !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+/* en escritorio, los botones solo aparecen al pasar por la fila o con el foco del teclado */
+@media (hover: hover) {
+  :root[data-ghs~='tools'] tr:not(:hover, :focus-within) .ghs-tool:not([data-ghs-state]) {
+    visibility: hidden;
+  }
+}
+
+:root[data-ghs~='tools'] .ghs-tool:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+:root[data-ghs~='tools'] .ghs-tool:focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 1px;
+}
+
+/* glifo segun el estado: normal, hecho (1,5 s) o fallo */
+.ghs-tool .ghs-glyph {
+  display: none;
+  pointer-events: none;
+}
+
+.ghs-tool:not([data-ghs-state]) :is(.ghs-glyph-download, .ghs-glyph-copy),
+.ghs-tool[data-ghs-state='ok'] .ghs-glyph-ok,
+.ghs-tool[data-ghs-state='error'] .ghs-glyph-error {
+  display: block;
+}
+
+.ghs-tool[data-ghs-state] {
+  opacity: 1;
+}

@@ -1,0 +1,31 @@
+{
+  "name": "github-suite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub a ancho completo, iconos Material para ficheros y carpetas, y tamaño, descarga y copia de cada fichero.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --watch --dev",
+    "typecheck": "node tools/bin.mjs typescript --noEmit",
+    "lint:firefox": "node tools/bin.mjs web-ext lint -s dist/firefox",
+    "package": "node tools/build.mjs && node tools/bin.mjs web-ext build -s dist/chrome -a releases -n github-suite-chrome-{version}.zip -o && node tools/bin.mjs web-ext build -s dist/firefox -a releases -n github-suite-firefox-{version}.zip -o",
+    "sign:firefox": "node tools/build.mjs firefox && node tools/bin.mjs web-ext sign --channel=unlisted -s dist/firefox -a releases",
+    "start:firefox": "node tools/bin.mjs web-ext run -s dist/firefox --start-url https://github.com/rezzt-dev/own-extensions",
+    "start:chrome": "node tools/bin.mjs web-ext run -t chromium -s dist/chrome --start-url https://github.com/rezzt-dev/own-extensions",
+    "clean": "node tools/clean.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2",
+    "material-icon-theme": "5.41.0",
+    "typescript": "^7.0.2",
+    "web-ext": "^10.10.0"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  }
+}
