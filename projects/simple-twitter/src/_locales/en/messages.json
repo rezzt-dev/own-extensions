@@ -3,7 +3,7 @@
     "message": "Simple Twitter"
   },
   "extDescription": {
-    "message": "Cleans up X (Twitter): hides extra sidebar items and the right panel, leaves only “For you” and “Following” and uses the full width."
+    "message": "Cleans up X (Twitter): hides extra sidebar items and the right panel, leaves only “For you” and “Following” and adjusts the interface width."
   },
   "tagline": {
     "message": "For X (Twitter)"
@@ -47,8 +47,14 @@
   "design": {
     "message": "Layout"
   },
-  "fullWidth": {
-    "message": "Full width"
+  "width": {
+    "message": "Width"
+  },
+  "widthDefault": {
+    "message": "Default"
+  },
+  "widthFull": {
+    "message": "Full"
   },
   "showNav": {
     "message": "Show navigation"

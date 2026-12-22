@@ -1,6 +1,6 @@
 import { render, type ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { DEFAULTS, loadSettings, saveSettings, sanitize, STORAGE_KEY, type Settings } from '../shared/settings';
+import { DEFAULTS, loadSettings, saveSettings, sanitize, STORAGE_KEY, WIDTH_MAX, WIDTH_MIN, type Settings } from '../shared/settings';
 import './popup.css';
 
 const t = (key: string, sub?: string | string[]) => chrome.i18n.getMessage(key, sub) || key;
@@ -132,7 +132,7 @@ function App() {
 
   const off = !s.enabled;
   const activeCount = [
-    s.fullWidth,
+    s.width > WIDTH_MIN,
     s.showNav,
     s.showFeed,
     s.hideNavItems,
@@ -140,6 +140,7 @@ function App() {
     s.hideExtraTabs,
     s.hideFloatingButtons,
   ].filter(Boolean).length;
+  const widthText = (v: number) => (v <= WIDTH_MIN ? t('widthDefault') : v >= WIDTH_MAX ? t('widthFull') : `${v}/${WIDTH_MAX}`);
 
   return (
     <main class="app">
@@ -185,9 +186,30 @@ function App() {
       </section>
 
       <div class={off ? 'dim' : ''}>
-        <Group title={t('design')} aside={<span class="count mono">{`${[s.fullWidth, s.showNav, s.showFeed].filter(Boolean).length}/3`}</span>}>
-          <Row label={t('fullWidth')} id="wide">
-            <Switch id="wide" checked={s.fullWidth} onChange={(v) => update({ fullWidth: v })} />
+        <Group title={t('design')} aside={<span class="count mono">{`${[s.width > WIDTH_MIN, s.showNav, s.showFeed].filter(Boolean).length}/3`}</span>}>
+          <Row label={t('width')} id="width">
+            <div class="range-wrap">
+              <div class="range">
+                <input
+                  type="range"
+                  id="width"
+                  min={WIDTH_MIN}
+                  max={WIDTH_MAX}
+                  step="1"
+                  value={s.width}
+                  aria-labelledby="width-label"
+                  aria-valuetext={widthText(s.width)}
+                  onInput={(e) => update({ width: Number(e.currentTarget.value) })}
+                />
+                <output class="mono" for="width">
+                  {s.width}/{WIDTH_MAX}
+                </output>
+              </div>
+              <div class="range-ends mono" aria-hidden="true">
+                <span>{t('widthDefault')}</span>
+                <span>{t('widthFull')}</span>
+              </div>
+            </div>
           </Row>
           <Row label={t('showNav')} id="nav">
             <Switch id="nav" checked={s.showNav} onChange={(v) => update({ showNav: v })} />

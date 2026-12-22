@@ -4,7 +4,9 @@ import { markCount, startMarking } from './mark';
 // todo el trabajo visual lo hace twitter.css, que el navegador aplica desde el manifiesto.
 // este script escribe en <html> que piezas están activas (data-st) y reacciona a los cambios
 // de ajustes. x.com navega sin recargar, pero el atributo vive en <html> y las reglas css no
-// dependen de la ruta, así que no hace falta observar el dom ni escuchar eventos de navegación.
+// dependen de la ruta, así que no hace falta observar el árbol del dom ni escuchar eventos de
+// navegación. solo se vigila el atributo data-st de <html>, porque x.com borra los atributos
+// ajenos al hidratar y hay que volver a escribirlo.
 
 function paint(s: Settings): void {
   const el = document.documentElement;
@@ -38,10 +40,22 @@ function whenRoot(cb: () => void): void {
 }
 
 let current: Settings = sanitize({});
+let watching = false;
+
+function watchRoot(): void {
+  if (watching || !document.documentElement) return;
+  watching = true;
+  new MutationObserver(() => {
+    if (document.documentElement) paint(current);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-st'] });
+}
 
 function apply(s: Settings): void {
   current = s;
-  whenRoot(() => paint(current));
+  whenRoot(() => {
+    paint(current);
+    watchRoot();
+  });
 }
 
 // se aplican los valores por defecto al momento y después los ajustes guardados

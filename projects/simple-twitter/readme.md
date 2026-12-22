@@ -1,20 +1,20 @@
 # simple-twitter
 
-> **Versión `0.1.8`, sin publicar / unreleased.** Selectores comprobados el 2026-12-21 sin navegador; pendiente de probar en vivo: ver [Estado](#estado). / Selectors checked on 2026-12-21 without a browser; live test pending: see [Status](#status).
+> **Versión `0.2.1`, sin publicar / unreleased.** Comprobada el 2026-12-22 en Chromium sobre `https://x.com/X` sin sesión; pendiente probar con sesión y con `zreader`: ver [Estado](#estado). / Checked on 2026-12-22 in Chromium on `https://x.com/X` logged out; logged-in and `zreader` tests pending: see [Status](#status).
 
 ## CASTELLANO
 
-Extensión para Chrome y Firefox que **limpia X (Twitter)** y lo pone a ancho completo: quita los elementos sobrantes de la barra lateral izquierda, oculta por completo el panel lateral derecho, deja solo las pestañas «Para ti» y «Siguiendo» en la cabecera de inicio y permite mostrar u ocultar por separado la navegación y la cronología.
+Extensión para Chrome y Firefox que **limpia X (Twitter)** y ajusta el ancho de la interfaz: quita los elementos sobrantes de la barra lateral izquierda, oculta por completo el panel lateral derecho, deja solo las pestañas «Para ti» y «Siguiendo» en la cabecera de inicio, permite mostrar u ocultar por separado la navegación y la cronología y lleva el ancho desde el valor por defecto de X hasta el ancho completo con un deslizante de 6 posiciones.
 
 ### Qué elimina y qué cambia
 
-| Elemento | Interruptor | Por defecto |
+| Elemento | Control | Por defecto |
 | --- | --- | --- |
 | Explorar, seguir, llamadas, grok, historia, estudio para crear…, artículos, premium y más opciones | Quitar elementos de la barra lateral | Activado |
 | Panel lateral derecho completo (tendencias, a quién seguir, pie…) | Ocultar panel derecho | Activado |
 | Pestañas «NBA» y «+» de la cabecera de inicio (solo quedan «Para ti» y «Siguiendo») | Quitar pestañas sobrantes | Activado |
 | Botones flotantes de la esquina inferior derecha (Grok y chat) | Ocultar botones flotantes | Activado |
-| Interfaz a ancho completo | Ancho completo | Activado |
+| Ancho de la interfaz, del ancho por defecto de X al ancho completo con 4 pasos intermedios | Deslizante de ancho (0 a 5) | Ancho completo (5) |
 | Mostrar la barra de navegación izquierda | Mostrar navegación | Activado |
 | Mostrar la cronología central | Mostrar cronología | Activado |
 
@@ -34,16 +34,16 @@ src/
 └── icons/
 ```
 
-- **CSS estático:** el navegador aplica `twitter.css` en `document_start`. `index.ts` escribe `data-st` en `<html>` con los ajustes activos. `mark.ts` marca los elementos de la web clásica y de la nueva por estructura, enlace, texto y posición (como mucho una pasada por fotograma, sin `setInterval`).
-- **Todo bajo atributo:** cada regla empieza por `:root[data-st~=...]`. Con la extensión apagada o un interruptor desactivado, X se ve exactamente igual que sin ella.
-- **Ancho completo:** ensancha `main[role='main']` y `[data-testid='primaryColumn']`, y en la web nueva ajusta el marco `data-app-frame` para pegar la navegación a la izquierda y dar todo el ancho libre a la cronología.
+- **CSS estático:** el navegador aplica `twitter.css` en `document_start`. `index.ts` escribe `data-st` en `<html>` con los ajustes activos y vigila solo ese atributo para volver a escribirlo si X lo borra al hidratar. `mark.ts` marca los elementos de la web clásica y de la nueva por estructura, enlace, texto y posición (como mucho una pasada por fotograma, sin `setInterval`).
+- **Todo bajo atributo:** cada regla empieza por `:root[data-st~=...]`. Con la extensión apagada, un interruptor desactivado o el deslizante de ancho en la posición 0, X se ve exactamente igual que sin ella.
+- **Ancho por niveles:** el deslizante tiene 6 posiciones (`0` a `5`). La `0` no aplica ninguna regla de ancho y deja el ancho por defecto de X; la `5` es el ancho completo. Los niveles `1` a `4` calculan un marco centrado con la navegación, el panel derecho (si está visible) y una cronología que crece de forma proporcional entre los 600 px por defecto y el ancho disponible de la ventana; el panel conserva su anchura junto a la cronología y, con el panel oculto, la cronología llega hasta el borde derecho del marco. En la web clásica se ensancha `main[role='main']` y `[data-testid='primaryColumn']` con un tope creciente desde ~1265 px.
 - **Web clásica y nueva de X:** X está desplegando una web nueva sin `data-testid` (Tailwind, `nav`, `role="tab"`, `div[id^="urt:"]`). `mark.ts` marca los elementos por estructura, enlace, texto y posición (una pasada por fotograma como mucho, sin `setInterval`), y `twitter.css` aplica las reglas a las dos versiones.
 - **Sin sondeos ni fondo:** no hay `background`, ni peticiones de red, ni `setInterval`. Los selectores están en `twitter.css` y `mark.ts`, con la fecha de comprobación.
 
 ### Compatibilidad con zreader
 
 - `twitter.css` no lo ve `zreader` (no está en `document.styleSheets` de la página) y no pinta colores, fuentes ni controles de X: solo oculta elementos y ajusta la maquetación (anchos, flex, alineación).
-- El popup usa la misma paleta Better Dark Dev, tipografías, interruptores y botones que el de `zreader` ([`.docs/tema-diseno-estilo-enki.md`](../../.docs/tema-diseno-estilo-enki.md)).
+- El popup usa la misma paleta Better Dark Dev, tipografías, interruptores, deslizante y botones que el de `zreader` ([`.docs/tema-diseno-estilo-enki.md`](../../.docs/tema-diseno-estilo-enki.md)).
 
 ### Permisos
 
@@ -77,25 +77,25 @@ Desde esta carpeta también sirven `npm run build`, `npm run dev`, `npm run type
 
 ### Estado
 
-- Selectores escritos y revisados el 2026-12-21 contra la estructura conocida de X, sin navegador. `TODO(owner)`: probar en un perfil temporal en inicio, con y sin `zreader`, y anotar la fecha en [`src/content/twitter.css`](src/content/twitter.css).
 - X cambia los nombres de sus elementos a menudo: si algo no se oculta, el selector afectado está aislado en `twitter.css`.
+- Comprobado el 2026-12-22 en Chromium con la extensión cargada sobre `https://x.com/X` (sin sesión): los niveles 0 a 5 con el panel derecho visible y oculto, la navegación visible y oculta y la reescritura de `data-st` tras la hidratación. `TODO(owner)`: probar con sesión y con `zreader`.
 - `package-lock.json` se crea con el primer `setup`; las versiones de desarrollo son las mismas que en `zreader`.
 
 ---
 
 ## ENGLISH
 
-A Chrome and Firefox extension that **cleans up X (Twitter)** and puts it at full width: it removes the extra items from the left sidebar, hides the whole right sidebar, leaves only the “For you” and “Following” tabs in the home header and allows showing or hiding the navigation and the timeline separately.
+A Chrome and Firefox extension that **cleans up X (Twitter)** and adjusts the interface width: it removes the extra items from the left sidebar, hides the whole right sidebar, leaves only the “For you” and “Following” tabs in the home header, allows showing or hiding the navigation and the timeline separately and takes the width from X's default value to full width with a 6-position slider.
 
 ### What it removes and changes
 
-| Element | Switch | Default |
+| Element | Control | Default |
 | --- | --- | --- |
 | Explore, follow, calls, grok, history, studio to create…, articles, premium and more options | Remove sidebar items | On |
 | Whole right sidebar (trends, who to follow, footer…) | Hide right panel | On |
 | “NBA” and “+” tabs in the home header (only “For you” and “Following” remain) | Remove extra tabs | On |
 | Floating buttons in the bottom-right corner (Grok and chat) | Hide floating buttons | On |
-| Full-width interface | Full width | On |
+| Interface width, from X's default width to full width with 4 intermediate steps | Width slider (0 to 5) | Full width (5) |
 | Show the left navigation sidebar | Show navigation | On |
 | Show the central timeline | Show timeline | On |
 
@@ -115,15 +115,15 @@ src/
 └── icons/
 ```
 
-- **Static CSS:** the browser applies `twitter.css` at `document_start`. The script writes `data-st` on `<html>` with the active settings. `mark.ts` marks elements of the classic and new X web app by structure, link, text and position (at most one pass per frame, no `setInterval`), and `twitter.css` applies the rules to both.
-- **Everything behind an attribute:** every rule starts with `:root[data-st~=...]`. With the extension off or a switch disabled, X looks exactly as it does without it.
-- **Full width:** widens `main[role='main']` and `[data-testid='primaryColumn']`, and on the new web app it adjusts the `data-app-frame` frame to pin the navigation to the left and give all the free width to the timeline.
+- **Static CSS:** the browser applies `twitter.css` at `document_start`. The script writes `data-st` on `<html>` with the active settings and watches only that attribute to write it again if X removes it while hydrating. `mark.ts` marks elements of the classic and new X web app by structure, link, text and position (at most one pass per frame, no `setInterval`), and `twitter.css` applies the rules to both.
+- **Everything behind an attribute:** every rule starts with `:root[data-st~=...]`. With the extension off, a switch disabled or the width slider at position 0, X looks exactly as it does without it.
+- **Width by levels:** the slider has 6 positions (`0` to `5`). Position `0` applies no width rules and keeps X's default width; position `5` is full width. Levels `1` to `4` compute a centered frame with the navigation, the right panel (when visible) and a timeline that grows proportionally between the default 600 px and the available window width; the panel keeps its width next to the timeline and, with the panel hidden, the timeline reaches the right edge of the frame. On the classic web app it widens `main[role='main']` and `[data-testid='primaryColumn']` with a cap growing from ~1265 px.
 - **No polling, no background:** no `background`, no network requests, no `setInterval`. The selectors live in a single file (`twitter.css`) with the check date.
 
 ### Compatibility with zreader
 
 - `twitter.css` is not visible to `zreader` (it is not in the page's `document.styleSheets`) and paints no X colors, fonts or controls: it only hides elements and adjusts the layout (widths, flex, alignment).
-- The popup uses the same Better Dark Dev palette, typefaces, switches and buttons as the `zreader` popup ([`.docs/tema-diseno-estilo-enki.md`](../../.docs/tema-diseno-estilo-enki.md)).
+- The popup uses the same Better Dark Dev palette, typefaces, switches, slider and buttons as the `zreader` popup ([`.docs/tema-diseno-estilo-enki.md`](../../.docs/tema-diseno-estilo-enki.md)).
 
 ### Permissions
 
@@ -141,6 +141,6 @@ Requirements: Node.js 20 or later. The scripts live in [`scripts/simple-twitter/
 
 ### Status
 
-- Selectors written and reviewed on 2026-12-21 against X's known structure, without a browser. `TODO(owner)`: test in a temporary profile on the home page, with and without `zreader`, and record the date in [`src/content/twitter.css`](src/content/twitter.css).
 - X changes its element names often: if something is not hidden, the affected selector is isolated in `twitter.css`.
+- Checked on 2026-12-22 in Chromium with the extension loaded on `https://x.com/X` (logged out): levels 0 to 5 with the right panel shown and hidden, the navigation shown and hidden, and `data-st` rewritten after hydration. `TODO(owner)`: test while logged in and with `zreader`.
 - `package-lock.json` is created by the first `setup`; the development versions are the same as in `zreader`.

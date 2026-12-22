@@ -43,6 +43,8 @@
 - añadir `release.sh` y `release.bat` en `scripts/<nombre>/{linux,windows}/` que encadenan `typecheck`, `lint:firefox`, `package` y `sign:firefox`; el de `zreader` sube antes la version si la actual ya esta publicada
 
 #### CORREGIDO
+- corregir el diseño de los niveles intermedios de ancho de `simple-twitter`: la cronología crece de forma proporcional entre los 600 px por defecto y el ancho disponible, el conjunto queda centrado y el panel derecho conserva su anchura a su lado en lugar de estirarse y dejar huecos
+- volver a escribir `data-st` en `<html>` en `simple-twitter` si X lo borra al hidratar la página
 - corregir en `cleaner-twitch` el avatar de la barra superior: se conserva siempre el control de perfil visible más a la derecha aunque la imagen aún no haya cargado ni tenga clase de avatar
 - quitar de `simple-twitter` las reglas de ancho de la `0.1.6` que aplastaban el texto de los posts en la web nueva de X
 - pegar la navegación al borde izquierdo y hacer que la cronología de `simple-twitter` ocupe todo el ancho libre en la web nueva de X, aunque la página use un contenedor centrado o una rejilla con columnas
@@ -52,6 +54,8 @@
 - corregir `simple-twitter` para que aplique los cambios: el script de contenido espera a que exista `<html>` en `document_start` antes de escribir `data-st` y refuerza los selectores de la barra lateral, el panel derecho, las pestañas y el ancho completo
 
 #### CAMBIOS
+- sustituir el interruptor de ancho completo de `simple-twitter` por un deslizante de 6 posiciones (de `0` = ancho por defecto de X a `5` = ancho completo, con 4 pasos intermedios que ensanchan la cronología de forma proporcional y centrada, manteniendo el panel derecho a su lado) y migrar el ajuste anterior `fullWidth` a los nuevos niveles
+- actualizar `readme.md`, `agents.md` y el readme de `simple-twitter` para documentar el deslizante de ancho, la versión `0.2.1` y la prueba en Chromium
 - renovar `readme.md` con una presentacion de las extensiones, la privacidad y la instalacion manual en castellano e ingles, y la informacion tecnica resumida en desplegables, con los scripts `scripts/package-all.sh`, `scripts/sign-all.sh` y `scripts/sign-chrome.mjs`
 - renombrar `README.md` a `readme.md` en los siete proyectos y actualizar los enlaces de `readme.md` y `agents.md`
 - igualar en `cleaner-twitch` el fondo del panel lateral con el de la zona de directos en el tema oscuro y mantener el fondo de la barra superior
@@ -113,6 +117,8 @@
 - add `release.sh` and `release.bat` under `scripts/<name>/{linux,windows}/` chaining `typecheck`, `lint:firefox`, `package` and `sign:firefox`; the `zreader` one first raises the version if the current one is already published
 
 #### FIXED
+- fix the intermediate width levels of `simple-twitter`: the timeline grows proportionally between the default 600 px and the available width, the whole layout stays centered and the right panel keeps its width next to it instead of stretching and leaving gaps
+- reapply `data-st` on `<html>` in `simple-twitter` when X removes it while hydrating the page
 - fix in `cleaner-twitch` the top bar avatar: the rightmost visible profile control is always kept, even before the image has loaded or when it has no avatar class
 - remove from `simple-twitter` the `0.1.6` width rules that squashed post text on X's new web app
 - pin the navigation to the left edge and make the `simple-twitter` timeline fill all the free width on X's new web app, even when the page uses a centered container or a column grid
@@ -122,6 +128,8 @@
 - fix `simple-twitter` so the changes apply: the content script waits for `<html>` to exist at `document_start` before writing `data-st`, and the sidebar, right panel, tab and full-width selectors are stronger
 
 #### CHANGED
+- replace the `simple-twitter` full-width switch with a 6-position slider (`0` = X's default width to `5` = full width, with 4 intermediate steps that widen the timeline proportionally and centered, keeping the right panel next to it) and migrate the previous `fullWidth` setting to the new levels
+- update `readme.md`, `agents.md` and the `simple-twitter` readme to document the width slider, version `0.2.1` and the Chromium test
 - overhaul `readme.md` with a presentation of the extensions, privacy and manual install in Spanish and English, and the summarized technical information in collapsible sections, with the `scripts/package-all.sh`, `scripts/sign-all.sh` and `scripts/sign-chrome.mjs` scripts
 - rename `README.md` to `readme.md` in the seven projects and update the links in `readme.md` and `agents.md`
 - match the `cleaner-twitch` side panel background to the streams area background in the dark theme and keep the top bar background

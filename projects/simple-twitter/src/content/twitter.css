@@ -1,24 +1,139 @@
 /*
  * simple-twitter · estilos de x.com y twitter.com que el navegador aplica desde el manifiesto (sin javascript)
  *
- * content.js escribe en <html> data-st con las piezas activas (wide, navoff, feedoff, navclean,
- * rightoff, tabs, float). mark.ts marca los elementos de la web nueva de x (sin data-testid) con
- * atributos data-st-*; los selectores clásicos se conservan para la web antigua.
+ * content.js escribe en <html> data-st con las piezas activas (wide, w1..w4, navoff, feedoff, navclean,
+ * rightoff, tabs, float). wide activa el diseño de ancho completo y w1..w4 le ponen un tope de
+ * anchura creciente para los cuatro pasos intermedios; el nivel 0 no lleva wide y deja el ancho de X.
+ * mark.ts marca los elementos de la web nueva de x (sin data-testid) con atributos data-st-*; los
+ * selectores clásicos se conservan para la web antigua.
  *
  * compatibilidad con zreader: esta hoja no la ve zreader (no está en document.styleSheets de la página).
  * aquí solo se ocultan elementos y se ajusta la maquetación (anchos, flex, márgenes); ningún color,
  * fuente ni control de x.com se pinta a mano, así que respeta el tema claro, el oscuro y zreader.
  *
- * selectores de la web clásica (data-testid) y de la nueva (Tailwind, sin testids) revisados el
- * 2026-12-21; pendiente de comprobar en vivo y anotar la fecha (TODO(owner)).
+ * selectores de la web nueva revisados el 2026-12-22 en directo con Chromium; los de la web
+ * clásica siguen revisados el 2026-12-21 sin navegador; pendiente comprobar la clásica (TODO(owner)).
  */
 
-/* ---------- ancho completo ---------- */
+/* ---------- ancho configurable: niveles 1 a 5 ----------
+ * data-st lleva wide en cualquier nivel mayor que 0; w1..w4 añaden el crecimiento intermedio y
+ * el nivel 5 (solo wide) ocupa todo el ancho. el nivel 0 no lleva wide y conserva el de X.
+ * las medidas de navegación y panel derecho se usan en el cálculo del marco de la web nueva. */
+:root[data-st~='wide'] {
+  --st-nav: 256px;
+  --st-aside: clamp(260px, 27vw, 424px);
+}
 
+:root[data-st~='wide'][data-st~='navoff'] {
+  --st-nav: 0px;
+}
+
+:root[data-st~='wide'][data-st~='rightoff'] {
+  --st-aside: 0px;
+}
+
+/* web nueva de X: marco data-app-frame con rejilla [navegación | contenido] */
+:root[data-st~='wide'] [data-app-frame] {
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  --x-timeline-max-width: 100% !important;
+}
+
+/* niveles intermedios: el marco y la cronología crecen de forma proporcional entre el ancho por
+ * defecto de X (600 px de cronología) y el ancho completo; los cálculos parten del ancho real de
+ * la ventana y centran el conjunto con las dos barras laterales visibles a la vez */
+:root:is([data-st~='w1'], [data-st~='w2'], [data-st~='w3'], [data-st~='w4']) [data-app-frame] {
+  width: min(
+    100%,
+    calc(
+      var(--st-nav) + var(--st-aside) + 600px +
+        (100% - var(--st-nav) - var(--st-aside) - 600px) * var(--st-f)
+    )
+  ) !important;
+}
+
+:root[data-st~='w1'] {
+  --st-f: 0.2;
+}
+
+:root[data-st~='w2'] {
+  --st-f: 0.4;
+}
+
+:root[data-st~='w3'] {
+  --st-f: 0.6;
+}
+
+:root[data-st~='w4'] {
+  --st-f: 0.8;
+}
+
+/* la rejilla del marco siempre es [navegación fija | contenido flexible], sin columnas sobrantes */
+:root[data-st~='wide'] [data-app-frame] > div:has([data-app-frame-nav]),
+:root[data-st~='wide'] [data-app-frame] > div:has(main) {
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  justify-content: stretch !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+:root[data-st~='wide'] [data-app-frame] [data-app-frame-nav] {
+  justify-self: start !important;
+  margin-left: 0 !important;
+  width: var(--st-nav) !important;
+  max-width: var(--st-nav) !important;
+}
+
+:root[data-st~='wide'] [data-app-frame] [data-app-frame-nav] > * {
+  width: 100% !important;
+}
+
+/* el contenido (cronología y panel derecho) pasa a fila flexible: la cronología ocupa el espacio
+ * que dejan la navegación y el panel derecho, y el panel conserva su anchura junto a ella */
+:root[data-st~='wide'] [data-app-frame] div:has(> main) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  justify-self: stretch !important;
+  grid-column: 2 / -1 !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+:root[data-st~='wide'] [data-app-frame] main {
+  max-width: none !important;
+  width: auto !important;
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 35px !important;
+  padding-right: 35px !important;
+  box-sizing: border-box !important;
+  justify-self: stretch !important;
+}
+
+:root[data-st~='wide'] [data-app-frame] main * {
+  --x-main-column-width: 100% !important;
+}
+
+:root[data-st~='wide'] [data-app-frame] div:has(> main) > :is(aside, [data-st-sidebar]) {
+  flex: 0 0 var(--st-aside) !important;
+  width: var(--st-aside) !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* web clásica de X (data-testid): cronología y contenedor principal */
 :root[data-st~='wide'] #react-root div:has(> main[role='main']),
 :root[data-st~='wide'] main:has([data-testid='primaryColumn']),
-:root[data-st~='wide'] main[role='main'],
-:root[data-st~='wide'] main[data-st-main] {
+:root[data-st~='wide'] main[role='main'] {
   max-width: none !important;
   width: 100% !important;
   flex: 1 1 auto !important;
@@ -38,56 +153,6 @@
   flex-basis: auto !important;
 }
 
-/* web nueva de X: marco data-app-frame con rejilla [navegación | contenido] */
-:root[data-st~='wide'] [data-app-frame] {
-  max-width: none !important;
-  width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  --x-timeline-max-width: 100% !important;
-}
-
-:root[data-st~='wide'] [data-app-frame] :has(> [data-app-frame-nav]) {
-  grid-template-columns: auto minmax(0, 1fr) !important;
-  justify-content: flex-start !important;
-  width: 100% !important;
-  max-width: none !important;
-}
-
-:root[data-st~='wide'] [data-app-frame] [data-app-frame-nav] {
-  justify-self: start !important;
-  margin-left: 0 !important;
-}
-
-/* con el panel derecho oculto, la caja de contenido deja de ser una rejilla de columnas fijas */
-:root[data-st~='wide'][data-st~='rightoff'] [data-app-frame] :has(> [data-app-frame-nav]) > div:has(> main) {
-  grid-column: 2 / -1 !important;
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: stretch !important;
-  width: auto !important;
-  max-width: none !important;
-  min-width: 0 !important;
-}
-
-:root[data-st~='wide'] [data-app-frame] main[data-st-main] {
-  max-width: none !important;
-  width: auto !important;
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  box-sizing: border-box !important;
-  padding-left: 35px !important;
-  padding-right: 35px !important;
-}
-
-:root[data-st~='wide'] [data-app-frame] main[data-st-main] * {
-  --x-main-column-width: 100% !important;
-}
-
 :root[data-st~='wide'] :is([data-testid='primaryColumn'], [data-st-primary]) > div,
 :root[data-st~='wide'] :is([data-testid='primaryColumn'], [data-st-primary]) > div > div,
 :root[data-st~='wide'] :is([data-testid='primaryColumn'], [data-st-primary]) > div > div > div,
@@ -103,6 +168,22 @@
 
 :root[data-st~='wide'] [data-testid='primaryColumn'] article[data-testid='tweet'] {
   overflow: visible !important;
+}
+
+/* ---------- ancho intermedio de la web clásica (data-testid) ----------
+ * los niveles w1..w4 usan el mismo diseño que wide con un tope que crece desde el contenedor
+ * por defecto de X (~1265 px) hasta el ancho de la ventana; la web nueva se calcula arriba.
+ */
+
+:root:is([data-st~='w1'], [data-st~='w2'], [data-st~='w3'], [data-st~='w4']) :is(
+  div:has(> main[role='main']),
+  main[role='main'],
+  main:has([data-testid='primaryColumn'])
+) {
+  max-width: min(100%, calc(1265px + (100vw - 1265px) * var(--st-f))) !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 /* ---------- secciones de la interfaz: navegación y cronología ---------- */
