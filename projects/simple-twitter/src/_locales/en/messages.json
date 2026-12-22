@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Simple Twitter"
+  },
+  "extDescription": {
+    "message": "Cleans up X (Twitter): hides extra sidebar items and the right panel, leaves only “For you” and “Following” and uses the full width."
+  },
+  "tagline": {
+    "message": "For X (Twitter)"
+  },
+  "on": {
+    "message": "On"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "permissionMissing": {
+    "message": "The extension needs access to x.com and twitter.com to clean up the interface."
+  },
+  "permissionGrant": {
+    "message": "Grant access"
+  },
+  "currentPage": {
+    "message": "Current page"
+  },
+  "pageUnavailable": {
+    "message": "Open X to see its status"
+  },
+  "stateOn": {
+    "message": "Cleanup applied"
+  },
+  "stateOff": {
+    "message": "Extension turned off"
+  },
+  "diagNoScript": {
+    "message": "Content script does not respond"
+  },
+  "diagAttr": {
+    "message": "$DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "attr=wide navclean"
+      }
+    }
+  },
+  "design": {
+    "message": "Layout"
+  },
+  "fullWidth": {
+    "message": "Full width"
+  },
+  "showNav": {
+    "message": "Show navigation"
+  },
+  "showFeed": {
+    "message": "Show timeline"
+  },
+  "home": {
+    "message": "Home"
+  },
+  "hideNavItems": {
+    "message": "Remove sidebar items"
+  },
+  "hideRightSidebar": {
+    "message": "Hide right panel"
+  },
+  "hideExtraTabs": {
+    "message": "Remove extra tabs"
+  },
+  "hideFloatingButtons": {
+    "message": "Hide floating buttons (Grok and chat)"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "resetConfirm": {
+    "message": "Press again to confirm"
+  },
+  "resetDone": {
+    "message": "Settings reset"
+  }
+}

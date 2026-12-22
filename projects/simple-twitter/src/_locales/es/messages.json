@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "Simple Twitter"
+  },
+  "extDescription": {
+    "message": "Limpia X (Twitter): oculta elementos sobrantes de la barra lateral y el panel derecho, deja solo «Para ti» y «Siguiendo» y usa todo el ancho."
+  },
+  "tagline": {
+    "message": "Para X (Twitter)"
+  },
+  "on": {
+    "message": "Activado"
+  },
+  "off": {
+    "message": "Desactivado"
+  },
+  "permissionMissing": {
+    "message": "La extensión necesita acceso a x.com y twitter.com para limpiar la interfaz."
+  },
+  "permissionGrant": {
+    "message": "Conceder acceso"
+  },
+  "currentPage": {
+    "message": "Página actual"
+  },
+  "pageUnavailable": {
+    "message": "Abre X para ver su estado"
+  },
+  "stateOn": {
+    "message": "Limpieza aplicada"
+  },
+  "stateOff": {
+    "message": "Extensión desactivada"
+  },
+  "diagNoScript": {
+    "message": "El script de contenido no responde"
+  },
+  "diagAttr": {
+    "message": "$DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "attr=wide navclean"
+      }
+    }
+  },
+  "design": {
+    "message": "Diseño"
+  },
+  "fullWidth": {
+    "message": "Ancho completo"
+  },
+  "showNav": {
+    "message": "Mostrar navegación"
+  },
+  "showFeed": {
+    "message": "Mostrar cronología"
+  },
+  "home": {
+    "message": "Inicio"
+  },
+  "hideNavItems": {
+    "message": "Quitar elementos de la barra lateral"
+  },
+  "hideRightSidebar": {
+    "message": "Ocultar panel derecho"
+  },
+  "hideExtraTabs": {
+    "message": "Quitar pestañas sobrantes"
+  },
+  "hideFloatingButtons": {
+    "message": "Ocultar botones flotantes (Grok y chat)"
+  },
+  "reset": {
+    "message": "Restablecer"
+  },
+  "resetConfirm": {
+    "message": "Pulsa otra vez para confirmar"
+  },
+  "resetDone": {
+    "message": "Ajustes restablecidos"
+  }
+}

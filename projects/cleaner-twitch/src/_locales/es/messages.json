@@ -1,0 +1,110 @@
+{
+  "extName": {
+    "message": "Cleaner Twitch"
+  },
+  "extDescription": {
+    "message": "Limpia Twitch: quita menús y botones sobrantes de la barra superior, deja solo los canales en directo recomendados de la portada en tres columnas, limpia el panel lateral, oculta banners patrocinados, metas y eventos del chat, redondea los avatares y aplica un tema más oscuro."
+  },
+  "tagline": {
+    "message": "Para Twitch"
+  },
+  "on": {
+    "message": "Activado"
+  },
+  "off": {
+    "message": "Desactivado"
+  },
+  "permissionMissing": {
+    "message": "La extensión necesita acceso a www.twitch.tv para limpiar la interfaz y a los dominios de anuncios y analítica para bloquear la red sobrante."
+  },
+  "permissionGrant": {
+    "message": "Conceder acceso"
+  },
+  "currentPage": {
+    "message": "Página actual"
+  },
+  "pageUnavailable": {
+    "message": "Abre Twitch para ver su estado"
+  },
+  "stateOn": {
+    "message": "Limpieza aplicada ($COUNT$ de 14)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "9"
+      }
+    }
+  },
+  "stateNothing": {
+    "message": "Nada que aplicar"
+  },
+  "stateOff": {
+    "message": "Extensión desactivada"
+  },
+  "interface": {
+    "message": "Barra y panel"
+  },
+  "home": {
+    "message": "Portada"
+  },
+  "channelChat": {
+    "message": "Canal y chat"
+  },
+  "design": {
+    "message": "Diseño"
+  },
+  "network": {
+    "message": "Red y rendimiento"
+  },
+  "topBar": {
+    "message": "Menús de la barra superior"
+  },
+  "sidebar": {
+    "message": "Canales y categorías del panel"
+  },
+  "cardMeta": {
+    "message": "Categoría y etiquetas"
+  },
+  "homeOnly": {
+    "message": "Solo canales recomendados"
+  },
+  "promos": {
+    "message": "Banners patrocinados"
+  },
+  "donations": {
+    "message": "Botones de suscripción y bits"
+  },
+  "goals": {
+    "message": "Metas del streamer"
+  },
+  "chatDividers": {
+    "message": "Separadores del chat"
+  },
+  "chatEvents": {
+    "message": "Eventos y avisos del chat"
+  },
+  "squareAvatars": {
+    "message": "Avatares cuadrados"
+  },
+  "roundedThumbs": {
+    "message": "Miniaturas redondeadas"
+  },
+  "darkTheme": {
+    "message": "Tema oscuro zreader"
+  },
+  "optimize": {
+    "message": "Optimizar carga y animaciones"
+  },
+  "blockNetwork": {
+    "message": "Bloquear telemetría y anuncios"
+  },
+  "reset": {
+    "message": "Restablecer"
+  },
+  "resetConfirm": {
+    "message": "Pulsa otra vez para confirmar"
+  },
+  "resetDone": {
+    "message": "Ajustes restablecidos"
+  }
+}

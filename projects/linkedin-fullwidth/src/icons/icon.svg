@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048" width="2048" height="2048">
-  <rect width="2048" height="2048" fill="#080808"/>
-  <path fill="#ECEBEB" d="M400 531H580V1517H400ZM1468 531H1648V1517H1468ZM690 1024L920 794V944H1128V794L1358 1024L1128 1254V1104H920V1254Z"/>
+  <rect width="2048" height="2048" rx="320" fill="#080808"/>
+  <polygon fill="#ECEBEB" points="360,860 360,950 150,1024 360,1098 360,1188 70,1024"/>
+  <polygon fill="#ECEBEB" points="1688,860 1688,950 1898,1024 1688,1098 1688,1188 1978,1024"/>
+  <rect x="400" y="400" width="1248" height="1248" rx="200" fill="#0A66C2"/>
+  <g fill="#FFFFFF">
+    <circle cx="752" cy="700" r="92"/>
+    <rect x="662" y="830" width="180" height="520" rx="14"/>
+    <path d="M940 830H1120V925C1165 860 1235 820 1330 820C1475 820 1550 910 1550 1060V1350H1360V1085C1360 1005 1315 965 1250 965C1175 965 1125 1015 1125 1095V1350H940Z"/>
+  </g>
 </svg>

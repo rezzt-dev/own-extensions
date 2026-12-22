@@ -1,6 +1,6 @@
 {
   "name": "github-suite",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "GitHub a ancho completo, iconos Material para ficheros y carpetas, y tamaño, descarga y copia de cada fichero.",
   "type": "module",

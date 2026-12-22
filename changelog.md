@@ -5,7 +5,19 @@
 ### CASTELLANO
 
 #### NUEVO
+- añadir `projects/cleaner-twitch`, la extensión que limpia Twitch para Chrome y Firefox: quita los menús y botones sobrantes de la barra superior, deja en la portada solo la sección de canales en directo recomendados sin título y en tres columnas, quita canales en directo y categorías recomendadas del panel lateral, oculta banners patrocinados, botones de suscripción y bits, metas del streamer y avisos y eventos del chat, separa los mensajes del chat con una línea, redondea los avatares en cuadrado, aplica un tema más oscuro a juego con `zreader` y bloquea telemetría y anuncios con una hoja de reglas estáticas de `declarativeNetRequest`
+- añadir a `cleaner-twitch` un popup con el estilo de `zreader` para activar cada limpieza por separado
+- añadir `scripts/cleaner-twitch/` con los scripts de Linux y Windows (`setup`, `build`, `dev`, `run`, `package`, `release`, `sign-firefox` y `clean`) apuntando a `projects/cleaner-twitch`
+- añadir `scripts/release-all.sh`, que genera la release firmada de todas las extensiones o de las indicadas: sube la version si la actual ya esta publicada, comprueba tipos, pasa `lint:firefox`, empaqueta y firma
+- añadir las capturas de referencia de `cleaner-youtube`, `simple-twitter` y `cleaner-twitch` en `.docs/resources/`
+- añadir a `cleaner-youtube` el bloqueo de telemetria, anuncios y peticiones de red sobrantes de youtube con una hoja de reglas estaticas de `declarativeNetRequest` y un interruptor en el popup
+- añadir a `simple-twitter` un ajuste para ocultar los botones flotantes de la esquina inferior derecha de X (Grok y chat)
+- añadir `projects/simple-twitter`, la extensión que limpia X (Twitter) para Chrome y Firefox: oculta los elementos sobrantes de la barra lateral izquierda y el panel derecho, deja solo «Para ti» y «Siguiendo», pone la interfaz a ancho completo y permite mostrar u ocultar la navegación y la cronología por separado, con permisos solo de `storage`, `https://x.com/*` y `https://twitter.com/*`
+- añadir `scripts/simple-twitter/` con los scripts de Linux y Windows (`setup`, `build`, `dev`, `run`, `package`, `release`, `sign-firefox` y `clean`) apuntando a `projects/simple-twitter`
 - añadir `projects/zreader`, la extension de tema oscuro para chrome y firefox, con sus scripts en `scripts/zreader/`
+- añadir `projects/cleaner-youtube`, la extensión que limpia YouTube en inicio y en la página del vídeo (barra lateral, búsqueda por voz, botón Crear, notificaciones, filtros de recomendados, botones junto a like y fondo plano) para Chrome y Firefox, con permisos solo de `storage` y `https://www.youtube.com/*`
+- añadir a `cleaner-youtube` un popup con el estilo de `zreader` para activar cada limpieza por separado
+- añadir `scripts/cleaner-youtube/` con los scripts de Linux y Windows (`setup`, `build`, `dev`, `run`, `package`, `release`, `sign-firefox` y `clean`) apuntando a `projects/cleaner-youtube`
 - añadir `projects/linkedin-fullwidth`, la extension que pone todo linkedin a ancho completo (inicio, mensajes, perfiles, empleos, busqueda y mas) para chrome y firefox, con permisos solo de `storage` y `https://www.linkedin.com/*`
 - añadir a `linkedin-fullwidth` un popup con el estilo de `zreader` para elegir el ancho maximo, las secciones afectadas, la barra superior y las ventanas de chat
 - añadir `scripts/linkedin-fullwidth/` con los scripts de linux y windows (`setup`, `build`, `dev`, `run`, `package`, `sign-firefox` y `clean`) apuntando a `projects/linkedin-fullwidth`
@@ -28,7 +40,24 @@
 - añadir `scripts/bump-version.mjs` y el script `npm run bump` en cada extension para subir la version en `0.0.1` con acarreo a las cifras de 0 a 9
 - añadir `release.sh` y `release.bat` en `scripts/<nombre>/{linux,windows}/` que encadenan `typecheck`, `lint:firefox`, `package` y `sign:firefox`; el de `zreader` sube antes la version si la actual ya esta publicada
 
+#### CORREGIDO
+- corregir en `cleaner-twitch` el avatar de la barra superior: se conserva siempre el control de perfil visible más a la derecha aunque la imagen aún no haya cargado ni tenga clase de avatar
+- quitar de `simple-twitter` las reglas de ancho de la `0.1.6` que aplastaban el texto de los posts en la web nueva de X
+- pegar la navegación al borde izquierdo y hacer que la cronología de `simple-twitter` ocupe todo el ancho libre en la web nueva de X, aunque la página use un contenedor centrado o una rejilla con columnas
+- corregir en `simple-twitter` las marcas que desaparecían al ocultarse: ahora el panel derecho y los botones flotantes se reconocen aunque su tamaño sea 0, y las marcas existentes se conservan en las siguientes pasadas
+- reforzar `simple-twitter` en la web nueva de X: detecta las pestañas aunque no haya `role="tablist"`, busca el panel derecho por su buscador o sus títulos y el diagnóstico del popup muestra la versión y el número de elementos marcados
+- hacer que `simple-twitter` funcione también en la nueva web de X (sin `data-testid`): `mark.ts` marca la navegación, las pestañas, el panel derecho y los botones flotantes por estructura, enlace, texto y posición, y `twitter.css` aplica las reglas a las dos versiones
+- corregir `simple-twitter` para que aplique los cambios: el script de contenido espera a que exista `<html>` en `document_start` antes de escribir `data-st` y refuerza los selectores de la barra lateral, el panel derecho, las pestañas y el ancho completo
+
 #### CAMBIOS
+- igualar en `cleaner-twitch` el fondo del panel lateral con el de la zona de directos en el tema oscuro y mantener el fondo de la barra superior
+- evitar en `cleaner-twitch` que el auto-clic de «Mostrar más» se repita cuando Twitch reemplaza el botón por otro con la misma etiqueta y limitar los intentos también en el panel lateral
+- quitar en `cleaner-twitch` la categoría y las etiquetas de las tarjetas de los directos con un ajuste nuevo
+- mostrar en `cleaner-twitch` todos los canales seguidos del panel lateral aunque estén inactivos, cargar más canales recomendados en la portada pulsando automáticamente «Mostrar más» y redondear las esquinas de las miniaturas de los directos con un ajuste nuevo
+- rediseñar los iconos de `linkedin-fullwidth`, `simple-twitter`, `github-suite` y `claude-sidebar` para que sean identificativos de cada plataforma y de la función de la extensión
+- subir la version de `zreader` a `0.2.2`, la de `linkedin-fullwidth` y `github-suite` a `0.1.1` y la de `claude-sidebar` a `0.1.2` por el rediseño de iconos
+- actualizar `readme.md` y `agents.md` para documentar `cleaner-youtube`, `simple-twitter` y `cleaner-twitch`, sus scripts y sus ajustes
+- añadir 35 px de margen interior a cada lado de la cronología de `simple-twitter` en la web nueva de X
 - actualizar `readme.md`, `agents.md`, el fichero de instrucciones de la herramienta y `security.md` para listar `linkedin-fullwidth` como implementada
 - usar `projects/.env` como unico `.env` de firma de firefox para todos los proyectos: los scripts `sign-firefox` de `zreader` y `linkedin-fullwidth` leen ahi las claves y `.env.example` pasa a `projects/.env.example`
 - documentar el `.env` compartido en `agents.md`, en el fichero de instrucciones de la herramienta y en los readme de `zreader` y `linkedin-fullwidth`
@@ -42,7 +71,19 @@
 ### ENGLISH
 
 #### ADDED
+- add `projects/cleaner-twitch`, the extension that cleans up Twitch for Chrome and Firefox: it removes the extra menus and buttons from the top bar, leaves only the recommended live channels section on the home page without its title and in three columns, removes live channels and recommended categories from the side panel, hides sponsored banners, subscription and Bits buttons, streamer goals and chat notices and events, separates chat messages with a line, squares the avatars with rounded corners, applies a darker theme matching `zreader` and blocks telemetry and ads with a `declarativeNetRequest` static ruleset
+- add a `zreader`-style popup to `cleaner-twitch` to toggle each cleanup separately
+- add `scripts/cleaner-twitch/` with the Linux and Windows scripts (`setup`, `build`, `dev`, `run`, `package`, `release`, `sign-firefox` and `clean`) pointing to `projects/cleaner-twitch`
+- add `scripts/release-all.sh`, which generates the signed release of every extension or of the given ones: it raises the version if the current one is already published, checks types, runs `lint:firefox`, packages and signs
+- add the reference screenshots of `cleaner-youtube`, `simple-twitter` and `cleaner-twitch` under `.docs/resources/`
+- add to `cleaner-youtube` the blocking of YouTube telemetry, ads and unnecessary network requests with a `declarativeNetRequest` static ruleset and a switch in the popup
+- add to `simple-twitter` a setting to hide the floating buttons in the bottom-right corner of X (Grok and chat)
+- add `projects/simple-twitter`, the extension that cleans up X (Twitter) for Chrome and Firefox: it hides the extra items from the left sidebar and the right panel, leaves only “For you” and “Following”, makes the interface full width and allows showing or hiding the navigation and the timeline separately, with only the `storage`, `https://x.com/*` and `https://twitter.com/*` permissions
+- add `scripts/simple-twitter/` with the Linux and Windows scripts (`setup`, `build`, `dev`, `run`, `package`, `release`, `sign-firefox` and `clean`) pointing to `projects/simple-twitter`
 - add `projects/zreader`, the dark theme extension for Chrome and Firefox, with its scripts under `scripts/zreader/`
+- add `projects/cleaner-youtube`, the extension that cleans up YouTube on the home page and on the video page (sidebar, voice search, Create button, notifications, recommended filters, buttons next to like and flat background) for Chrome and Firefox, with only the `storage` and `https://www.youtube.com/*` permissions
+- add a `zreader`-style popup to `cleaner-youtube` to toggle each cleanup separately
+- add `scripts/cleaner-youtube/` with the Linux and Windows scripts (`setup`, `build`, `dev`, `run`, `package`, `release`, `sign-firefox` and `clean`) pointing to `projects/cleaner-youtube`
 - add `projects/linkedin-fullwidth`, the extension that makes all of LinkedIn full width (feed, messaging, profiles, jobs, search and more) for Chrome and Firefox, with only the `storage` and `https://www.linkedin.com/*` permissions
 - add a `zreader`-style popup to `linkedin-fullwidth` to choose the maximum width, the affected sections, the top bar and the chat windows
 - add `scripts/linkedin-fullwidth/` with the Linux and Windows scripts (`setup`, `build`, `dev`, `run`, `package`, `sign-firefox` and `clean`) pointing to `projects/linkedin-fullwidth`
@@ -65,7 +106,24 @@
 - add `scripts/bump-version.mjs` and the `npm run bump` script in each extension to raise the version by `0.0.1`, carrying over digits from 0 to 9
 - add `release.sh` and `release.bat` under `scripts/<name>/{linux,windows}/` chaining `typecheck`, `lint:firefox`, `package` and `sign:firefox`; the `zreader` one first raises the version if the current one is already published
 
+#### FIXED
+- fix in `cleaner-twitch` the top bar avatar: the rightmost visible profile control is always kept, even before the image has loaded or when it has no avatar class
+- remove from `simple-twitter` the `0.1.6` width rules that squashed post text on X's new web app
+- pin the navigation to the left edge and make the `simple-twitter` timeline fill all the free width on X's new web app, even when the page uses a centered container or a column grid
+- fix in `simple-twitter` the marks that disappeared once hidden: the right panel and floating buttons are now recognized even when their size is 0, and existing marks are kept on later passes
+- harden `simple-twitter` on X's new web app: it finds the tabs even without `role="tablist"`, finds the right panel by its search box or headings, and the popup diagnostic shows the version and the number of marked elements
+- make `simple-twitter` work on X's new web app (no `data-testid`) too: `mark.ts` marks the navigation, tabs, right panel and floating buttons by structure, link, text and position, and `twitter.css` applies the rules to both versions
+- fix `simple-twitter` so the changes apply: the content script waits for `<html>` to exist at `document_start` before writing `data-st`, and the sidebar, right panel, tab and full-width selectors are stronger
+
 #### CHANGED
+- match the `cleaner-twitch` side panel background to the streams area background in the dark theme and keep the top bar background
+- stop the `cleaner-twitch` “Show more” auto-click from repeating when Twitch replaces the button with another one with the same label, and limit the attempts in the side panel too
+- remove the category and tags from stream cards in `cleaner-twitch` with a new setting
+- show all followed channels in the `cleaner-twitch` side panel even when offline, load more recommended channels on the home page by pressing “Show more” automatically, and round the corners of stream thumbnails with a new setting
+- redesign the icons of `linkedin-fullwidth`, `simple-twitter`, `github-suite` and `claude-sidebar` so they identify each platform and the extension function
+- raise the version of `zreader` to `0.2.2`, `linkedin-fullwidth` and `github-suite` to `0.1.1` and `claude-sidebar` to `0.1.2` for the icon redesign
+- update `readme.md` and `agents.md` to document `cleaner-youtube`, `simple-twitter` and `cleaner-twitch`, their scripts and their settings
+- add 35 px of inner padding on each side of the `simple-twitter` timeline on X's new web app
 - update `readme.md`, `agents.md`, the tool instructions file and `security.md` to list `linkedin-fullwidth` as implemented
 - use `projects/.env` as the single Firefox signing `.env` for all projects: the `sign-firefox` scripts of `zreader` and `linkedin-fullwidth` read the keys from there and `.env.example` moves to `projects/.env.example`
 - document the shared `.env` in `agents.md`, in the tool instructions file and in the `zreader` and `linkedin-fullwidth` readmes

@@ -1,0 +1,369 @@
+/*
+ * cleaner-twitch · estilos de www.twitch.tv que el navegador aplica desde el manifiesto (sin javascript)
+ *
+ * content.js escribe en <html> data-ct con las piezas activas (topbar, side, home, promos,
+ * donations, goals, chat-lines, chat-clean, avatar, dark, perf) y marca con data-ct-* los
+ * elementos que dependen del texto o de la estructura de Twitch (portada, panel lateral,
+ * barra superior, banners, donaciones y metas). todo va bajo ese atributo: con la extensión
+ * apagada, Twitch se ve exactamente igual.
+ *
+ * compatibilidad con zreader: esta hoja no la ve zreader (no está en document.styleSheets de
+ * la página). el tema oscuro pinta colores y bordes con la paleta Better Dark Dev de zreader,
+ * y también redefine las variables --zrbg--*, --zrfg--* y --zrbd--* que genera zreader, para
+ * que su tema y este no se pisen. no se cambia la fuente ni se recolorean miniaturas, badges
+ * ni el reproductor.
+ *
+ * los selectores se revisaron el 2026-12-22 contra el css servido por Twitch y atributos
+ * conocidos, sin navegador; pendiente de comprobar en vivo y anotar la fecha (TODO(owner)).
+ * Twitch cambia estos nombres a menudo: cada bloque está aislado por pieza.
+ */
+
+/* ---------- barra superior: siguiendo, explorar, más, iconos y promociones ---------- */
+
+:root[data-ct~='topbar'] :is(
+  .top-nav a[href='/directory'],
+  .top-nav a[href='/directory/'],
+  .top-nav a[href='/directory/following'],
+  .top-nav a[href^='/directory/following?'],
+  .top-nav a[href^='/directory?'],
+  .top-nav a[href^='/whispers'],
+  .top-nav a[href^='/messages'],
+  .top-nav a[href^='/bits'],
+  .top-nav a[href^='/turbo'],
+  .top-nav a[href*='/turbo'],
+  .top-nav a[href^='/prime'],
+  .top-nav a[href^='/drops'],
+  .top-nav a[href^='/inventory'],
+  .top-nav .top-nav__ellipsis-button,
+  .top-nav .top-nav__overflow-menu,
+  .top-nav [data-a-target='notifications-button'],
+  .top-nav [data-a-target*='notifications' i],
+  .top-nav [data-a-target*='whisper' i],
+  .top-nav [data-a-target='bits-button'],
+  .top-nav [data-a-target*='prime' i],
+  .top-nav [data-a-target*='turbo' i],
+  .top-nav [data-a-target*='no-ads' i],
+  .top-nav .prime-offers,
+  [data-ct-hide~='top']
+) {
+  display: none !important;
+}
+
+/* ---------- panel lateral: canales en directo y categorías recomendadas ---------- */
+
+:root[data-ct~='side'] [data-ct-hide~='side'] {
+  display: none !important;
+}
+
+/* ---------- tarjetas de directos: sin categoría ni etiquetas ---------- */
+
+:root[data-ct~='cardmeta'] [data-ct-card] :is(
+  [data-a-target='preview-card-game-link'],
+  [data-test-selector='preview-card-game-link'],
+  [data-a-target='preview-card-tags'],
+  [data-test-selector='preview-card-tags'],
+  [data-a-target='preview-card-tag'],
+  [data-a-target='preview-card-tag-link'],
+  [class*='preview-card__tags' i],
+  button.tw-tag,
+  .tw-tag,
+  a[href^='/directory/game/'],
+  a[href^='/directory/category/'],
+  a[href*='/directory/game/'],
+  a[href*='/directory/category/']
+),
+:root[data-ct~='cardmeta'] [data-ct-card] :is(p, div, span):has(> a[data-a-target='preview-card-game-link']:only-child),
+:root[data-ct~='cardmeta'] [data-ct-card] :is(div, p):has(> .tw-tag) {
+  display: none !important;
+}
+
+/* ---------- portada: solo los canales recomendados, sin título y en 3 columnas ---------- */
+
+:root[data-ct~='home'] [data-ct-hide~='home'],
+:root[data-ct~='home'] [data-ct-title] {
+  display: none !important;
+}
+
+:root[data-ct~='home'] [data-ct-gridwrap] {
+  overflow: visible !important;
+  max-width: none !important;
+  width: 100% !important;
+  flex: 1 1 auto !important;
+}
+
+:root[data-ct~='home'] [data-ct-grid] {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  column-gap: 12px !important;
+  row-gap: 16px !important;
+  width: 100% !important;
+  max-width: none !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+
+:root[data-ct~='home'] [data-ct-grid] > * {
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* ---------- banners patrocinados y promociones ---------- */
+
+:root[data-ct~='promos'] :is(
+  [data-ct-hide~='promo'],
+  .prime-offers,
+  .prime-offers__pill,
+  [data-a-target='prime-offers'],
+  [data-test-selector='prime-sub-upsell'],
+  [class*='sponsored' i],
+  [data-a-target*='sponsor' i],
+  [data-test-selector*='sponsor' i],
+  [data-a-target*='promo-banner' i],
+  [class*='channel-skin' i]
+) {
+  display: none !important;
+}
+
+/* ---------- canal: botones de suscripción, regalo de subs y bits ---------- */
+
+:root[data-ct~='donations'] :is(
+  [data-ct-hide~='donation'],
+  [data-a-target='subscribe-button'],
+  [data-test-selector='subscribe-button'],
+  [data-a-target='gift-sub-button'],
+  [data-a-target*='gift-sub' i],
+  [data-a-target='bits-button'],
+  [data-a-target*='buy-bits' i],
+  [data-a-target='cheer-button'],
+  a[href^='/bits'],
+  a[href*='/bits?'],
+  .prime-offers,
+  .prime-offers__pill,
+  [data-test-selector='prime-sub-upsell']
+) {
+  display: none !important;
+}
+
+/* ---------- canal: metas del streamer y objetivo plus ---------- */
+
+:root[data-ct~='goals'] :is(
+  [data-ct-hide~='goal'],
+  [data-a-target*='channel-goal' i],
+  [data-test-selector*='channel-goal' i],
+  [class*='channel-goal' i],
+  [class*='goal-component' i],
+  [class*='stream-goal' i]
+) {
+  display: none !important;
+}
+
+/* ---------- chat: separador entre mensajes ---------- */
+
+:root[data-ct~='chat-lines'] :is([data-a-target='chat-line-message'], .chat-line__message) {
+  border-bottom: 1px solid var(--ct-border, rgb(128 128 128 / 0.25)) !important;
+  padding-bottom: 6px !important;
+  margin-bottom: 6px !important;
+}
+
+/* ---------- chat: avisos, eventos, tren del hype y banners de eventos ---------- */
+
+:root[data-ct~='chat-clean'] :is(
+  [data-test-selector='user-notice-line'],
+  [data-a-target='user-notice-line'],
+  .user-notice-line,
+  [data-test-selector*='community-highlight' i],
+  [class*='community-highlight' i],
+  .sticky-community-highlight,
+  [class*='hype-train' i],
+  [data-a-target*='hype-train' i],
+  [data-test-selector*='hype-train' i],
+  [data-a-target='chat-line-announcement'],
+  [data-test-selector*='chat-event' i],
+  [class*='chat-event' i]
+) {
+  display: none !important;
+}
+
+/* ---------- avatares cuadrados con esquinas redondeadas ---------- */
+
+:root[data-ct~='avatar'] :is(
+  img[src*='jtv_user_pictures'],
+  img[src*='profile_image-'],
+  img[src*='user-default-pictures'],
+  img[class*='avatar' i],
+  img[data-a-target*='avatar' i],
+  [class*='avatar' i] img,
+  [data-a-target*='avatar' i] img,
+  .chat-author__display-name img,
+  img.chat-line__message--avatar
+) {
+  border-radius: 7px !important;
+}
+
+:root[data-ct~='avatar'] :is([class*='avatar' i], [data-a-target*='avatar' i]),
+:root[data-ct~='avatar'] :is(div, span, figure, a, button):has(> :is(img[src*='jtv_user_pictures'], img[src*='profile_image-'], img[src*='user-default-pictures'])) {
+  border-radius: 7px !important;
+}
+
+/* ---------- miniaturas de los directos con las esquinas redondeadas ---------- */
+
+:root[data-ct~='thumbs'] :is(
+  img[src*='previews-ttv'],
+  [data-a-target='preview-card-image-link'] :is(img, video),
+  [data-a-target='preview-card'] :is(img, video):not([class*='badge' i]):not([class*='avatar' i]),
+  a[data-a-target='preview-card-channel-link'] img:not([class*='badge' i]):not([class*='avatar' i]),
+  [class*='preview-card' i] :is(img, video):not([class*='badge' i]):not([class*='avatar' i]),
+  [class*='thumbnail' i]:not([class*='avatar' i])
+) {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+:root[data-ct~='thumbs'] :is(
+  a[data-a-target='preview-card-image-link'],
+  [data-a-target='preview-card-image-link'],
+  [class*='preview-card' i] [class*='thumbnail' i]
+) {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+/* ---------- tema oscuro a juego con zreader (paleta Better Dark Dev) ---------- */
+
+:root[data-ct~='dark'] {
+  --ct-bg: #080808;
+  --ct-surface: #0d0d0d;
+  --ct-panel: #101010;
+  --ct-panel-hover: #181818;
+  --ct-input: #0c0c0c;
+  --ct-row: #0c0c0c;
+  --ct-text: #eeeeee;
+  --ct-text-2: #929292;
+  --ct-text-3: #585858;
+  --ct-border: rgb(238 238 238 / 0.1);
+  --ct-border-strong: rgb(238 238 238 / 0.2);
+
+  /* variables propias de Twitch (Core UI) */
+  --color-background-body: #080808 !important;
+  --color-background-base: #0d0d0d !important;
+  --color-background-alt: #101010 !important;
+  --color-background-alt-2: #181818 !important;
+  --color-background-float: #0d0d0d !important;
+  --color-background-input: #0c0c0c !important;
+  --color-background-info: #101010 !important;
+  --color-background-button-secondary-default: #181818 !important;
+  --color-background-button-secondary-hover: #222222 !important;
+  --color-text-base: #eeeeee !important;
+  --color-text-alt: #929292 !important;
+  --color-text-alt-2: #585858 !important;
+  --color-text-overlay: #eeeeee !important;
+  --color-text-overlay-alt: #929292 !important;
+  --color-border-base: rgb(238 238 238 / 0.1) !important;
+  --color-border-alt: rgb(238 238 238 / 0.2) !important;
+  --color-fill-base: #0d0d0d !important;
+
+  /* variables adaptadas que genera zreader al procesar las hojas de Twitch */
+  --zrbg--color-background-body: #080808 !important;
+  --zrbg--color-background-base: #0d0d0d !important;
+  --zrbg--color-background-alt: #101010 !important;
+  --zrbg--color-background-alt-2: #181818 !important;
+  --zrbg--color-background-float: #0d0d0d !important;
+  --zrbg--color-background-input: #0c0c0c !important;
+  --zrbg--color-background-info: #101010 !important;
+  --zrbg--color-background-button-secondary-default: #181818 !important;
+  --zrbg--color-background-button-secondary-hover: #222222 !important;
+  --zrfg--color-text-base: #eeeeee !important;
+  --zrfg--color-text-alt: #929292 !important;
+  --zrfg--color-text-alt-2: #585858 !important;
+  --zrfg--color-text-overlay: #eeeeee !important;
+  --zrfg--color-text-overlay-alt: #929292 !important;
+  --zrbd--color-border-base: rgb(238 238 238 / 0.1) !important;
+  --zrbd--color-border-alt: rgb(238 238 238 / 0.2) !important;
+}
+
+:root[data-ct~='dark'] :is(html, body, #root, .root, .tw-root--theme-dark) {
+  background-color: var(--ct-bg) !important;
+  color: var(--ct-text) !important;
+}
+
+:root[data-ct~='dark'] :is(
+  .top-nav,
+  .top-nav__menu,
+  [data-a-target='top-nav-container'],
+  [data-test-selector='top-nav']
+) {
+  background-color: var(--ct-surface) !important;
+  border-color: var(--ct-border) !important;
+  box-shadow: none !important;
+}
+
+:root[data-ct~='dark'] :is(.side-nav, [data-a-target='side-nav-bar'], [data-a-target='side-nav']) {
+  background-color: var(--ct-bg) !important;
+  border-color: var(--ct-border) !important;
+}
+
+:root[data-ct~='dark'] :is(
+  .stream-chat,
+  .chat-shell,
+  .chat-room,
+  .chat-scrollable-area__message-container,
+  [data-a-target='chat-room-component-layout'],
+  [data-test-selector='chat-room__content']
+) {
+  background-color: var(--ct-surface) !important;
+  border-color: var(--ct-border) !important;
+}
+
+:root[data-ct~='dark'] :is(input, textarea, select, [contenteditable='true'], [data-a-target='chat-input'], .chat-input) {
+  background-color: var(--ct-input) !important;
+  color: var(--ct-text) !important;
+  border-color: var(--ct-border) !important;
+}
+
+:root[data-ct~='dark'] :is(.modal__content, [role='dialog'], [data-a-target='modal']) {
+  background-color: var(--ct-panel) !important;
+  border-color: var(--ct-border) !important;
+}
+
+:root[data-ct~='dark'] :is(
+  .side-nav-card__link:hover,
+  .side-nav-card__link:focus-visible,
+  [data-a-target='preview-card']:hover
+) {
+  background-color: var(--ct-panel-hover) !important;
+}
+
+/* ---------- rendimiento: sin desenfoques, animaciones más cortas y solo lo visible ---------- */
+
+:root[data-ct~='perf'] {
+  scroll-behavior: auto !important;
+}
+
+:root[data-ct~='perf'] :is(.top-nav, .top-nav__menu, [data-a-target='top-nav-container'], [class*='top-nav' i]) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:root[data-ct~='perf'] :is([data-ct-grid] > *, [data-a-target='preview-card'], .tw-media-card) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+:root[data-ct~='perf'] :is(.top-nav *, .side-nav *, [data-ct-grid] > *) {
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ct~='perf'] *,
+  :root[data-ct~='perf'] *::before,
+  :root[data-ct~='perf'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

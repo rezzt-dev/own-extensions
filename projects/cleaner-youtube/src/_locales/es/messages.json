@@ -1,0 +1,98 @@
+{
+  "extName": {
+    "message": "Cleaner YouTube"
+  },
+  "extDescription": {
+    "message": "Limpia YouTube: oculta la barra lateral, la búsqueda por voz, crear, notificaciones, los filtros de recomendados y los botones sobrantes del vídeo, y deja el fondo plano."
+  },
+  "tagline": {
+    "message": "Para YouTube"
+  },
+  "on": {
+    "message": "Activado"
+  },
+  "off": {
+    "message": "Desactivado"
+  },
+  "permissionMissing": {
+    "message": "La extensión necesita acceso a www.youtube.com para ocultar los elementos y aplanar el fondo, y a los dominios de anuncios y analítica para bloquear la red sobrante."
+  },
+  "permissionGrant": {
+    "message": "Conceder acceso"
+  },
+  "currentPage": {
+    "message": "Página actual"
+  },
+  "pageUnavailable": {
+    "message": "Abre YouTube para ver su estado"
+  },
+  "stateOn": {
+    "message": "Limpieza aplicada ($COUNT$ de 9)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "stateNothing": {
+    "message": "Nada que aplicar"
+  },
+  "stateOff": {
+    "message": "Extensión desactivada"
+  },
+  "interface": {
+    "message": "Interfaz"
+  },
+  "columns": {
+    "message": "Columnas"
+  },
+  "columnsN": {
+    "message": "$COUNT$ columnas en la portada",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "sidebar": {
+    "message": "Barra lateral y botón"
+  },
+  "voiceSearch": {
+    "message": "Búsqueda por voz"
+  },
+  "createButton": {
+    "message": "Botón Crear"
+  },
+  "notifications": {
+    "message": "Notificaciones"
+  },
+  "recommendedFilters": {
+    "message": "Filtros de recomendados"
+  },
+  "videoPage": {
+    "message": "Página del vídeo"
+  },
+  "videoButtons": {
+    "message": "Botones junto a like"
+  },
+  "flatBackground": {
+    "message": "Fondo plano"
+  },
+  "network": {
+    "message": "Red y carga"
+  },
+  "blockTracking": {
+    "message": "Bloquear telemetría y anuncios"
+  },
+  "reset": {
+    "message": "Restablecer"
+  },
+  "resetConfirm": {
+    "message": "Pulsa otra vez para confirmar"
+  },
+  "resetDone": {
+    "message": "Ajustes restablecidos"
+  }
+}

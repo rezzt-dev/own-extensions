@@ -1,0 +1,110 @@
+{
+  "extName": {
+    "message": "Cleaner Twitch"
+  },
+  "extDescription": {
+    "message": "Cleans up Twitch: removes extra menus and buttons from the top bar, leaves only the recommended live channels on the home page in three columns, cleans up the side panel, hides sponsored banners, goals and chat events, squares the avatars and applies a darker theme."
+  },
+  "tagline": {
+    "message": "For Twitch"
+  },
+  "on": {
+    "message": "On"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "permissionMissing": {
+    "message": "The extension needs access to www.twitch.tv to clean up the interface and to the ads and analytics domains to block the extra network traffic."
+  },
+  "permissionGrant": {
+    "message": "Grant access"
+  },
+  "currentPage": {
+    "message": "Current page"
+  },
+  "pageUnavailable": {
+    "message": "Open Twitch to see its status"
+  },
+  "stateOn": {
+    "message": "Cleanup applied ($COUNT$ of 14)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "9"
+      }
+    }
+  },
+  "stateNothing": {
+    "message": "Nothing to apply"
+  },
+  "stateOff": {
+    "message": "Extension turned off"
+  },
+  "interface": {
+    "message": "Top bar and panel"
+  },
+  "home": {
+    "message": "Home page"
+  },
+  "channelChat": {
+    "message": "Channel and chat"
+  },
+  "design": {
+    "message": "Design"
+  },
+  "network": {
+    "message": "Network and performance"
+  },
+  "topBar": {
+    "message": "Top bar menus"
+  },
+  "sidebar": {
+    "message": "Side panel channels and categories"
+  },
+  "cardMeta": {
+    "message": "Category and tags"
+  },
+  "homeOnly": {
+    "message": "Recommended channels only"
+  },
+  "promos": {
+    "message": "Sponsored banners"
+  },
+  "donations": {
+    "message": "Subscription and Bits buttons"
+  },
+  "goals": {
+    "message": "Streamer goals"
+  },
+  "chatDividers": {
+    "message": "Chat dividers"
+  },
+  "chatEvents": {
+    "message": "Chat events and notices"
+  },
+  "squareAvatars": {
+    "message": "Square avatars"
+  },
+  "roundedThumbs": {
+    "message": "Rounded thumbnails"
+  },
+  "darkTheme": {
+    "message": "zreader dark theme"
+  },
+  "optimize": {
+    "message": "Optimise loading and animations"
+  },
+  "blockNetwork": {
+    "message": "Block telemetry and ads"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "resetConfirm": {
+    "message": "Press again to confirm"
+  },
+  "resetDone": {
+    "message": "Settings reset"
+  }
+}

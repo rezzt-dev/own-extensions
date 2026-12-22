@@ -1,0 +1,163 @@
+/*
+ * cleaner-youtube · estilos de www.youtube.com que el navegador aplica desde el manifiesto (sin javascript)
+ *
+ * content.js escribe en <html> data-cy con las piezas activas (sidebar, voice, create, notif, filters,
+ * actions, flat) y el numero de columnas (cols2, cols3 o cols4). todo va bajo ese atributo: con la extension apagada, youtube se ve exactamente igual.
+ *
+ * compatibilidad con zreader: esta hoja no la ve zreader (no esta en document.styleSheets de la pagina).
+ * aqui solo se ocultan elementos y se quita el fondo que depende del video; el fondo plano usa la variable
+ * propia de youtube (--yt-spec-base-background), asi que respeta el tema claro, el oscuro y zreader.
+ * ningun color, fuente ni control de youtube se pinta a mano.
+ *
+ * los selectores se comprobaron contra la estructura de youtube el 2026-12-21 sin navegador;
+ * pendiente de comprobar en vivo y anotar la fecha (TODO(owner)). youtube cambia estos nombres a menudo.
+ */
+
+/* ---------- columnas de la portada ---------- */
+
+:root[data-cy~='cols2'] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 2 !important;
+}
+
+:root[data-cy~='cols3'] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 3 !important;
+}
+
+:root[data-cy~='cols4'] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 4 !important;
+}
+
+/* ---------- barra lateral y boton que la muestra ---------- */
+
+:root[data-cy~='sidebar'] {
+  --ytd-guide-width: 0px !important;
+  --ytd-mini-guide-width: 0px !important;
+  --app-drawer-width: 0px !important;
+}
+
+:root[data-cy~='sidebar'] :is(
+  #guide-button,
+  ytd-mini-guide-renderer,
+  tp-yt-app-drawer#guide,
+  ytd-guide-renderer,
+  #guide
+) {
+  display: none !important;
+}
+
+/* el contenido deja el hueco que reservaba la barra lateral */
+:root[data-cy~='sidebar'] ytd-page-manager {
+  margin-left: 0 !important;
+  width: auto !important;
+}
+
+:root[data-cy~='sidebar'] #content.ytd-app {
+  padding-left: 0 !important;
+}
+
+/* ---------- busqueda por voz ---------- */
+
+:root[data-cy~='voice'] :is(
+  #voice-search-button,
+  ytd-voice-search-dialog,
+  ytd-masthead #voice-search-button
+) {
+  display: none !important;
+}
+
+/* ---------- boton «+ crear» ---------- */
+
+:root[data-cy~='create'] :is(
+  #create,
+  #create-icon,
+  #button-shape-create,
+  ytd-creator-button-renderer,
+  #masthead #end #buttons > :is(ytd-button-renderer, yt-button-view-model),
+  ytd-masthead #end #buttons > :is(ytd-button-renderer, yt-button-view-model),
+  ytd-masthead #end #buttons > ytd-topbar-menu-button-renderer:not(:has(#avatar-btn, img)),
+  ytd-masthead ytd-topbar-menu-button-renderer:has(#create),
+  ytd-masthead ytd-topbar-menu-button-renderer:has(#button-shape-create),
+  ytd-masthead ytd-topbar-menu-button-renderer:has(a[aria-label*='Create']),
+  ytd-masthead ytd-topbar-menu-button-renderer:has(a[aria-label*='Crear']),
+  ytd-masthead ytd-topbar-menu-button-renderer:has(a[href*='studio.youtube.com']),
+  ytd-masthead ytd-button-renderer:has(#create),
+  ytd-masthead ytd-button-renderer:has([aria-label*='Create']),
+  ytd-masthead ytd-button-renderer:has([aria-label*='Crear']),
+  ytd-masthead ytd-button-renderer:has(a[href*='studio.youtube.com']),
+  ytd-masthead ytd-button-renderer:has(a[href*='/upload'])
+) {
+  display: none !important;
+}
+
+/* ---------- notificaciones ---------- */
+
+:root[data-cy~='notif'] :is(
+  ytd-notification-topbar-button-renderer,
+  #notifications-button,
+  ytd-masthead ytd-topbar-menu-button-renderer:has(ytd-notification-topbar-button-renderer)
+) {
+  display: none !important;
+}
+
+/* ---------- lista de filtros de recomendados y de inicio ---------- */
+
+:root[data-cy~='filters'] :is(
+  ytd-feed-filter-chip-bar-renderer,
+  yt-related-chip-cloud-renderer,
+  ytd-chip-cloud-renderer,
+  #chips-wrapper,
+  #chip-bar,
+  ytd-watch-flexy #related ytd-feed-filter-chip-bar-renderer,
+  ytd-rich-grid-renderer #header:has(ytd-feed-filter-chip-bar-renderer),
+  ytd-browse #header:has(ytd-feed-filter-chip-bar-renderer),
+  ytd-watch-next-secondary-results-renderer #header:has(yt-related-chip-cloud-renderer)
+) {
+  display: none !important;
+}
+
+/* al quitar los filtros, la cabecera translucida no debe reservar la altura de la barra de chips */
+:root[data-cy~='filters'] #frosted-glass.with-chipbar {
+  height: var(--ytd-toolbar-height) !important;
+  min-height: var(--ytd-toolbar-height) !important;
+}
+
+/* ---------- botones a la derecha de like y dislike ---------- */
+
+:root[data-cy~='actions'] :is(
+  ytd-watch-metadata #actions #share-button,
+  ytd-watch-metadata #actions #button-shape-share,
+  ytd-watch-metadata #actions ytd-download-button-renderer,
+  ytd-watch-metadata #actions ytd-thanks-button-renderer,
+  ytd-watch-metadata #actions ytd-clip-button-renderer,
+  ytd-watch-metadata #actions #button-shape-clip,
+  ytd-watch-metadata #actions #button-shape-remix,
+  ytd-watch-metadata #actions #extra-buttons,
+  ytd-watch-metadata #actions ytd-menu-renderer
+) {
+  display: none !important;
+}
+
+/* ---------- fondo plano, sin el color que saca del video ---------- */
+
+:root[data-cy~='flat'] :is(
+  #cinematics,
+  #cinematics-container,
+  ytd-watch-flexy #cinematics,
+  ytd-watch-flexy #cinematics-container,
+  ytd-watch-flexy ytd-ambient-mode-background
+) {
+  display: none !important;
+}
+
+:root[data-cy~='flat'] :is(
+  ytd-watch-flexy,
+  ytd-watch-flexy #columns,
+  ytd-watch-flexy #primary,
+  ytd-watch-flexy #secondary,
+  ytd-watch-flexy #below,
+  ytd-watch-flexy #single-column-container,
+  ytd-app
+) {
+  background-color: var(--yt-spec-base-background, #0f0f0f) !important;
+  background-image: none !important;
+}

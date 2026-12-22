@@ -37,6 +37,9 @@ coleccion de extensiones propias para navegador, ligeras y con permisos minimos,
 | `projects/github-suite` | implementada, version `0.1.0`, sin probar en el navegador | github a ancho completo, iconos material de ficheros y carpetas, y tamaño, descarga y copia de cada fichero del listado | wide github, material icons for github, github folders, enhanced github |
 | `projects/linkedin-fullwidth` | implementada, version `0.1.0`, comprobada en feed y mensajes | todo linkedin a ancho completo (mensajes, inicio, perfiles, empleos...), css estatico con ajustes por seccion | fullwidth messaging for linkedin |
 | `projects/claude-sidebar` | implementada, version `0.1.0`, sin probar en el navegador | el sitio web del asistente en la barra lateral (`sidebar_action` en firefox, `side_panel` en chrome), con barra propia, ultimo chat, menu contextual y atajo | claude in sidebar |
+| `projects/cleaner-youtube` | implementada, sin probar en el navegador | limpia youtube en inicio y en la pagina del video (barra lateral, busqueda por voz, boton crear, notificaciones, filtros de recomendados, botones junto a like y fondo plano), con css estatico, y bloquea telemetria, anuncios y peticiones de red sobrantes con reglas estaticas de `declarativeNetRequest` | extensiones para limpiar youtube |
+| `projects/simple-twitter` | implementada, versión `0.1.8`, probada en la web nueva de X | limpia x (twitter): quita elementos de la barra lateral y el panel derecho, deja solo «para ti» y «siguiendo», usa todo el ancho y separa navegación y cronología, con css estático y un adaptador para la web nueva | extensiones para limpiar twitter |
+| `projects/cleaner-twitch` | implementada, versión `0.1.4`, sin probar en el navegador | limpia twitch: quita menús y botones de la barra superior, deja solo los canales recomendados de la portada en 3 columnas, limpia el panel lateral, oculta banners patrocinados, donaciones, metas y eventos del chat, redondea los avatares, aplica un tema oscuro a juego con `zreader` y bloquea telemetría y anuncios | extensiones para limpiar twitch |
 
 las extensiones nuevas que se planifiquen tendran su carpeta en `projects/<nombre>/`, `scripts/<nombre>/` y `.docs/resources/<nombre>-src/`. git no versiona directorios vacios.
 
@@ -87,6 +90,37 @@ fuera de alcance, por decision de viabilidad: adblock plus (sustituir por ublock
 - permisos: `storage`, `contextMenus`, `declarativeNetRequestWithHostAccess`, `sidePanel` (solo chrome) y `https://claude.ai/*`. `data_collection_permissions` declara `none` para firefox.
 - comprobado el 2026-12-16 sin navegador: `tsc --noEmit` y `web-ext lint` (0 errores, 2 avisos de `data_collection_permissions`) con dependencias de otro proyecto. pendiente: instalar dependencias y probar en un perfil temporal (sesion en el marco, cloudflare, `?q=`, csp, artefactos, microfono) (`TODO(owner)`); `package-lock.json` se creara con el primer `setup`.
 
+### 2.5. SIMPLE-TWITTER (LO VERIFICADO EN EL CODIGO)
+
+- `src/content/twitter.css` lo aplica el navegador desde el manifiesto (`https://x.com/*` y `https://twitter.com/*`, `document_start`, solo el marco superior). solo oculta elementos y ajusta la maquetación, sin colores ni fuentes, para convivir con `zreader`.
+- `src/content/index.ts` escribe `data-st` en `<html>` con las piezas activas (`wide`, `navoff`, `feedoff`, `navclean`, `rightoff`, `tabs`, `float`) y escucha los cambios de ajustes; sin `setInterval`.
+- `src/content/mark.ts` adapta la web nueva de X (sin `data-testid`, con `data-app-version` y marco `data-app-frame`): marca con atributos propios la navegación, la cronología (`main`), el panel derecho, las pestañas sobrantes y los botones flotantes; un único `MutationObserver` hace como mucho una pasada por fotograma y conserva las marcas aunque el elemento ya esté oculto.
+- `src/popup/` (preact) reutiliza la paleta y los componentes del popup de `zreader`; `src/shared/settings.ts` tiene el interruptor general, ancho completo, mostrar navegación y cronología, y quitar elementos de la barra lateral, el panel derecho, las pestañas sobrantes y los botones flotantes. El diagnóstico muestra la versión, el tipo de web (`app=new` o `classic`), las marcas y los atributos.
+- permisos: `storage`, `https://x.com/*` y `https://twitter.com/*`. sin página de fondo ni peticiones de red. `data_collection_permissions` declara `none` para firefox.
+- `tools/build.mjs` genera `dist/chrome` y `dist/firefox`; `tools/bin.mjs` y `tools/clean.mjs` son copia de los de `zreader`.
+- comprobado el 2026-12-21: `typecheck`, `build` y `lint:firefox` (0 errores, 3 avisos) y prueba en Firefox con una página que imita la web nueva (marco `data-app-frame`, rejilla de columnas y `main` de 600 px); pendiente comprobar en X real con `zreader` (`TODO(owner)`).
+
+### 2.6. CLEANER-YOUTUBE (LO VERIFICADO EN EL CODIGO)
+
+- `src/content/youtube.css` lo aplica el navegador desde el manifiesto (`https://www.youtube.com/*`, `document_start`, solo el marco superior). todo va bajo `:root[data-cy~=...]`; oculta la barra lateral y su boton, la busqueda por voz, el boton de crear, las notificaciones, los filtros de recomendados y los botones a la derecha de like y dislike, y deja el fondo plano de la pagina del video con la variable propia de youtube (`--yt-spec-base-background`). no pinta colores ni fuentes, para convivir con `zreader`.
+- `src/content/index.ts` solo escribe `data-cy` en `<html>` con las piezas activas y escucha los cambios de ajustes; sin observador del dom, sin eventos de navegacion y sin `setInterval`.
+- `src/popup/` (preact) reutiliza la paleta y los componentes del popup de `zreader`; `src/shared/settings.ts` tiene el interruptor general y siete ajustes (barra lateral, busqueda por voz, boton crear, notificaciones, filtros de recomendados, botones junto a like y fondo plano).
+- `src/rules.json` es una hoja de reglas estaticas de `declarativeNetRequest` (activa por defecto, con interruptor en el popup) que bloquea `youtubei/v1/log_event`, las metricas `api/stats` (`qoe`, `atr`, `ads`, `playback`, `delayplay`), `ptracking`, `pagead`, `get_midroll_info`, `csi_204`, `generate_204`, `error_204`, `play.google.com/log` y los dominios de anuncios y analitica (`doubleclick.net`, `googlesyndication.com`, `google-analytics.com`, `googletagmanager.com`); no bloquea `api/stats/watchtime` para no romper el historial ni la reanudacion. el popup la activa o apaga con `updateEnabledRulesets`.
+- permisos: `storage`, `declarativeNetRequest`, `https://www.youtube.com/*` y los dominios de anuncios y analitica que bloquea la hoja de reglas. sin pagina de fondo ni peticiones de red propias. `data_collection_permissions` declara `none` para firefox.
+- `tools/build.mjs` genera `dist/chrome` y `dist/firefox`; `tools/bin.mjs` y `tools/clean.mjs` son copia de los de `zreader`.
+- comprobado el 2026-12-21: `typecheck`, `build` y `lint:firefox` (0 errores, 3 avisos, los mismos que en las demas extensiones). pendiente: probar en un perfil temporal en inicio y en un video, con y sin `zreader` (`TODO(owner)`).
+
+### 2.7. CLEANER-TWITCH (LO VERIFICADO EN EL CODIGO)
+
+- `src/content/twitch.css` lo aplica el navegador desde el manifiesto (`https://www.twitch.tv/*`, `document_start`, solo el marco superior). todo va bajo `:root[data-ct~=...]`; quita los menús y botones de la barra superior, oculta las secciones de canales en directo y categorías recomendadas del panel lateral, deja en la portada solo la sección de canales recomendados en 3 columnas y sin título, oculta banners patrocinados, botones de suscripción y bits, metas del streamer y avisos y eventos del chat, pone una línea entre mensajes del chat, redondea los avatares en cuadrado y redondea las miniaturas de los directos. el tema oscuro usa la paleta Better Dark Dev de `zreader` y redefine también sus variables `--zrbg--*`, `--zrfg--*` y `--zrbd--*`; no cambia fuentes ni recolorea miniaturas, badges o el reproductor.
+- `src/content/index.ts` escribe `data-ct` en `<html>` con las piezas activas (`topbar`, `side`, `cardmeta`, `home`, `promos`, `donations`, `goals`, `chat-lines`, `chat-clean`, `avatar`, `thumbs`, `dark`, `perf`) y arranca o para el marcador según `needsMarks`; sin `setInterval`.
+- `src/content/mark.ts` marca con `data-ct-hide`, `data-ct-keep`, `data-ct-title`, `data-ct-grid` y `data-ct-card` lo que depende del texto o de la estructura (portada, panel lateral, tarjetas de directos, barra superior, banners, donaciones y metas), y pulsa «Mostrar más» en «Canales que sigo» (como mucho 2 intentos) y hasta 4 veces en la sección de recomendados de la portada para cargar más miniaturas; no repite si Twitch reemplaza el botón por otro con la misma etiqueta sin que aumente el contenido. un único `MutationObserver` sobre `<html>` hace como mucho una pasada por fotograma, ignora los cambios del chat, del reproductor y de los avisos flotantes, y escucha `popstate` y `visibilitychange`.
+- `src/popup/` (preact) reutiliza la paleta y los componentes del popup de `zreader`; `src/shared/settings.ts` tiene el interruptor general y catorce ajustes (barra superior, panel lateral, categoría y etiquetas de las tarjetas, portada, banners, donaciones, metas, separadores del chat, eventos del chat, avatares, miniaturas redondeadas, tema oscuro, rendimiento y red).
+- `src/rules.json` es una hoja de reglas estáticas de `declarativeNetRequest` (activa por defecto, con interruptor en el popup) que bloquea la telemetría de Twitch (`spade.twitch.tv`, `countess.twitch.tv`, `client-event-reporter.twitch.tv`) y los dominios de anuncios y analítica (`amazon-adsystem.com`, `doubleclick.net`, `googlesyndication.com`); no bloquea los dominios de vídeo (`*.ttvnw.net`) ni los anuncios insertados dentro del propio vídeo. el popup la activa o apaga con `updateEnabledRulesets`.
+- permisos: `storage`, `declarativeNetRequest`, `https://www.twitch.tv/*` y los dominios de telemetría, anuncios y analítica que bloquea la hoja de reglas. sin página de fondo ni peticiones de red propias. `data_collection_permissions` declara `none` para firefox.
+- `tools/build.mjs` genera `dist/chrome` y `dist/firefox`; `tools/bin.mjs`, `tools/clean.mjs` y `scripts/cleaner-twitch/` son copia de los de `zreader`; `scripts/cleaner-twitch/{linux,windows}/` apunta a `projects/cleaner-twitch`.
+- selectores revisados el 2026-12-22 contra el css servido por Twitch, sin navegador; pendiente de probar en un perfil temporal en inicio, canal y chat, con y sin `zreader` (`TODO(owner)`).
+
 ---
 
 ## 3. ESTRUCTURA
@@ -124,7 +158,7 @@ pila en uso en `zreader`: typescript, esbuild, preact, `web-ext`, node.js 20 o s
 
 ## 5. COMANDOS
 
-en `projects/zreader/`, `projects/linkedin-fullwidth/`, `projects/github-suite/` y `projects/claude-sidebar/` (scripts de `package.json`, iguales en las cuatro):
+en `projects/zreader/`, `projects/linkedin-fullwidth/`, `projects/github-suite/`, `projects/claude-sidebar/`, `projects/cleaner-youtube/`, `projects/simple-twitter/` y `projects/cleaner-twitch/` (scripts de `package.json`, iguales en las siete):
 
 ```bash
 npm install --no-audit --no-fund   # dependencias

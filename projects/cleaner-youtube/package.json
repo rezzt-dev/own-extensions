@@ -1,0 +1,31 @@
+{
+  "name": "cleaner-youtube",
+  "version": "0.1.5",
+  "private": true,
+  "description": "Limpia YouTube: oculta la barra lateral, la búsqueda por voz, crear, notificaciones, los filtros de recomendados y los botones sobrantes del vídeo, y deja el fondo plano.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --watch --dev",
+    "typecheck": "node tools/bin.mjs typescript --noEmit",
+    "lint:firefox": "node tools/bin.mjs web-ext lint -s dist/firefox",
+    "package": "node ../../scripts/release.mjs package",
+    "sign:firefox": "node ../../scripts/release.mjs sign",
+    "start:firefox": "node tools/bin.mjs web-ext run -s dist/firefox --start-url https://www.youtube.com/",
+    "start:chrome": "node tools/bin.mjs web-ext run -t chromium -s dist/chrome --start-url https://www.youtube.com/",
+    "bump": "node ../../scripts/bump-version.mjs",
+    "clean": "node tools/clean.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "web-ext": "^10.10.0"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  }
+}

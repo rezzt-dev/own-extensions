@@ -1,0 +1,146 @@
+# simple-twitter
+
+> **Versión `0.1.8`, sin publicar / unreleased.** Selectores comprobados el 2026-12-21 sin navegador; pendiente de probar en vivo: ver [Estado](#estado). / Selectors checked on 2026-12-21 without a browser; live test pending: see [Status](#status).
+
+## CASTELLANO
+
+Extensión para Chrome y Firefox que **limpia X (Twitter)** y lo pone a ancho completo: quita los elementos sobrantes de la barra lateral izquierda, oculta por completo el panel lateral derecho, deja solo las pestañas «Para ti» y «Siguiendo» en la cabecera de inicio y permite mostrar u ocultar por separado la navegación y la cronología.
+
+### Qué elimina y qué cambia
+
+| Elemento | Interruptor | Por defecto |
+| --- | --- | --- |
+| Explorar, seguir, llamadas, grok, historia, estudio para crear…, artículos, premium y más opciones | Quitar elementos de la barra lateral | Activado |
+| Panel lateral derecho completo (tendencias, a quién seguir, pie…) | Ocultar panel derecho | Activado |
+| Pestañas «NBA» y «+» de la cabecera de inicio (solo quedan «Para ti» y «Siguiendo») | Quitar pestañas sobrantes | Activado |
+| Botones flotantes de la esquina inferior derecha (Grok y chat) | Ocultar botones flotantes | Activado |
+| Interfaz a ancho completo | Ancho completo | Activado |
+| Mostrar la barra de navegación izquierda | Mostrar navegación | Activado |
+| Mostrar la cronología central | Mostrar cronología | Activado |
+
+La navegación y la cronología son las dos secciones de la interfaz: se pueden dejar las dos visibles o solo una de ellas.
+
+### Cómo funciona
+
+```text
+src/
+├── content/
+│   ├── twitter.css  estilos y selectores de x.com; los aplica el navegador desde el manifiesto
+│   ├── mark.ts      marca elementos de la web nueva y clásica de X (nav, pestañas, panel, flotantes)
+│   └── index.ts     escribe data-st en <html> con las piezas activas
+├── popup/           interfaz (Preact) con el estilo Enki, igual que zreader
+├── shared/          modelo de ajustes
+├── _locales/        textos en castellano e inglés
+└── icons/
+```
+
+- **CSS estático:** el navegador aplica `twitter.css` en `document_start`. `index.ts` escribe `data-st` en `<html>` con los ajustes activos. `mark.ts` marca los elementos de la web clásica y de la nueva por estructura, enlace, texto y posición (como mucho una pasada por fotograma, sin `setInterval`).
+- **Todo bajo atributo:** cada regla empieza por `:root[data-st~=...]`. Con la extensión apagada o un interruptor desactivado, X se ve exactamente igual que sin ella.
+- **Ancho completo:** ensancha `main[role='main']` y `[data-testid='primaryColumn']`, y en la web nueva ajusta el marco `data-app-frame` para pegar la navegación a la izquierda y dar todo el ancho libre a la cronología.
+- **Web clásica y nueva de X:** X está desplegando una web nueva sin `data-testid` (Tailwind, `nav`, `role="tab"`, `div[id^="urt:"]`). `mark.ts` marca los elementos por estructura, enlace, texto y posición (una pasada por fotograma como mucho, sin `setInterval`), y `twitter.css` aplica las reglas a las dos versiones.
+- **Sin sondeos ni fondo:** no hay `background`, ni peticiones de red, ni `setInterval`. Los selectores están en `twitter.css` y `mark.ts`, con la fecha de comprobación.
+
+### Compatibilidad con zreader
+
+- `twitter.css` no lo ve `zreader` (no está en `document.styleSheets` de la página) y no pinta colores, fuentes ni controles de X: solo oculta elementos y ajusta la maquetación (anchos, flex, alineación).
+- El popup usa la misma paleta Better Dark Dev, tipografías, interruptores y botones que el de `zreader` ([`.docs/tema-diseno-estilo-enki.md`](../../.docs/tema-diseno-estilo-enki.md)).
+
+### Permisos
+
+| Permiso | Motivo |
+| --- | --- |
+| `storage` | Guardar los ajustes en `chrome.storage.local`. |
+| `https://x.com/*` | Aplicar `twitter.css` y el script en X, y que el popup sepa si la pestaña activa es X. |
+| `https://twitter.com/*` | Lo mismo en el dominio antiguo, que redirige a `x.com`. |
+
+Sin página de fondo, sin peticiones de red, sin telemetría y sin código remoto. En Firefox, `data_collection_permissions` declara `none`.
+
+### Desarrollo
+
+Requisitos: Node.js 20 o superior. Los scripts están en [`scripts/simple-twitter/`](../../scripts/simple-twitter/) y se ejecutan desde la raíz del repositorio.
+
+| Acción | Linux | Windows |
+| --- | --- | --- |
+| Instalar dependencias | `scripts/simple-twitter/linux/setup.sh` | `scripts\simple-twitter\windows\setup.bat` |
+| Compilar (ambos navegadores o uno) | `scripts/simple-twitter/linux/build.sh [chrome\|firefox]` | `scripts\simple-twitter\windows\build.bat [chrome\|firefox]` |
+| Compilar al guardar cambios | `scripts/simple-twitter/linux/dev.sh [chrome\|firefox]` | `scripts\simple-twitter\windows\dev.bat [chrome\|firefox]` |
+| Abrir un navegador de pruebas en X | `scripts/simple-twitter/linux/run.sh [firefox\|chrome]` | `scripts\simple-twitter\windows\run.bat [firefox\|chrome]` |
+| Generar los `.zip` en `releases/` | `scripts/simple-twitter/linux/package.sh` | `scripts\simple-twitter\windows\package.bat` |
+| Firmar para Firefox (no listada) | `scripts/simple-twitter/linux/sign-firefox.sh` | `scripts\simple-twitter\windows\sign-firefox.bat` |
+| Release completa | `scripts/simple-twitter/linux/release.sh` | `scripts\simple-twitter\windows\release.bat` |
+| Borrar `dist/` y `web-ext-artifacts/` | `scripts/simple-twitter/linux/clean.sh` | `scripts\simple-twitter\windows\clean.bat` |
+
+Desde esta carpeta también sirven `npm run build`, `npm run dev`, `npm run typecheck`, `npm run lint:firefox`, `npm run start:firefox` y `npm run package`. `run.sh` y `start:firefox` usan un perfil temporal de `web-ext` y abren `https://x.com/`.
+
+- **Discos exFAT / FAT32:** los scripts lanzan `typescript` y `web-ext` con `node tools/bin.mjs`, igual que en `zreader`, para no depender de `node_modules/.bin`.
+- **Firma:** las claves de la API de AMO se leen de `projects/.env` (ignorado en git, compartido por todos los proyectos).
+
+### Estado
+
+- Selectores escritos y revisados el 2026-12-21 contra la estructura conocida de X, sin navegador. `TODO(owner)`: probar en un perfil temporal en inicio, con y sin `zreader`, y anotar la fecha en [`src/content/twitter.css`](src/content/twitter.css).
+- X cambia los nombres de sus elementos a menudo: si algo no se oculta, el selector afectado está aislado en `twitter.css`.
+- `package-lock.json` se crea con el primer `setup`; las versiones de desarrollo son las mismas que en `zreader`.
+
+---
+
+## ENGLISH
+
+A Chrome and Firefox extension that **cleans up X (Twitter)** and puts it at full width: it removes the extra items from the left sidebar, hides the whole right sidebar, leaves only the “For you” and “Following” tabs in the home header and allows showing or hiding the navigation and the timeline separately.
+
+### What it removes and changes
+
+| Element | Switch | Default |
+| --- | --- | --- |
+| Explore, follow, calls, grok, history, studio to create…, articles, premium and more options | Remove sidebar items | On |
+| Whole right sidebar (trends, who to follow, footer…) | Hide right panel | On |
+| “NBA” and “+” tabs in the home header (only “For you” and “Following” remain) | Remove extra tabs | On |
+| Floating buttons in the bottom-right corner (Grok and chat) | Hide floating buttons | On |
+| Full-width interface | Full width | On |
+| Show the left navigation sidebar | Show navigation | On |
+| Show the central timeline | Show timeline | On |
+
+The navigation and the timeline are the two sections of the interface: both can stay visible, or only one of them.
+
+### How it works
+
+```text
+src/
+├── content/
+│   ├── twitter.css  X styles and selectors; applied by the browser from the manifest
+│   ├── mark.ts      marks elements of the new and classic X web app (nav, tabs, panel, floating buttons)
+│   └── index.ts     writes data-st on <html> with the active settings
+├── popup/           UI (Preact) in the Enki style, same as zreader
+├── shared/          settings model
+├── _locales/        Spanish and English strings
+└── icons/
+```
+
+- **Static CSS:** the browser applies `twitter.css` at `document_start`. The script writes `data-st` on `<html>` with the active settings. `mark.ts` marks elements of the classic and new X web app by structure, link, text and position (at most one pass per frame, no `setInterval`), and `twitter.css` applies the rules to both.
+- **Everything behind an attribute:** every rule starts with `:root[data-st~=...]`. With the extension off or a switch disabled, X looks exactly as it does without it.
+- **Full width:** widens `main[role='main']` and `[data-testid='primaryColumn']`, and on the new web app it adjusts the `data-app-frame` frame to pin the navigation to the left and give all the free width to the timeline.
+- **No polling, no background:** no `background`, no network requests, no `setInterval`. The selectors live in a single file (`twitter.css`) with the check date.
+
+### Compatibility with zreader
+
+- `twitter.css` is not visible to `zreader` (it is not in the page's `document.styleSheets`) and paints no X colors, fonts or controls: it only hides elements and adjusts the layout (widths, flex, alignment).
+- The popup uses the same Better Dark Dev palette, typefaces, switches and buttons as the `zreader` popup ([`.docs/tema-diseno-estilo-enki.md`](../../.docs/tema-diseno-estilo-enki.md)).
+
+### Permissions
+
+| Permission | Reason |
+| --- | --- |
+| `storage` | Store the settings in `chrome.storage.local`. |
+| `https://x.com/*` | Apply `twitter.css` and the script on X, and let the popup know whether the active tab is X. |
+| `https://twitter.com/*` | The same on the old domain, which redirects to `x.com`. |
+
+No background page, no network requests, no telemetry and no remote code. On Firefox, `data_collection_permissions` declares `none`.
+
+### Development
+
+Requirements: Node.js 20 or later. The scripts live in [`scripts/simple-twitter/`](../../scripts/simple-twitter/) and run from the repository root; see the table in the Spanish section. From this folder, `npm run build`, `npm run dev`, `npm run typecheck`, `npm run lint:firefox`, `npm run start:firefox` and `npm run package` also work. `run.sh` and `start:firefox` use a temporary `web-ext` profile and open `https://x.com/`.
+
+### Status
+
+- Selectors written and reviewed on 2026-12-21 against X's known structure, without a browser. `TODO(owner)`: test in a temporary profile on the home page, with and without `zreader`, and record the date in [`src/content/twitter.css`](src/content/twitter.css).
+- X changes its element names often: if something is not hidden, the affected selector is isolated in `twitter.css`.
+- `package-lock.json` is created by the first `setup`; the development versions are the same as in `zreader`.

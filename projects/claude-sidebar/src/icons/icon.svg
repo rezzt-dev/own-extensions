@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048" width="2048" height="2048">
-  <rect width="2048" height="2048" fill="#080808"/>
-  <path fill="#ECEBEB" fill-rule="evenodd" d="M352 448H1696V1600H352ZM512 608V1440H1120V608Z"/>
+  <rect width="2048" height="2048" rx="320" fill="#080808"/>
+  <g stroke="#D97757" stroke-width="130" stroke-linecap="round">
+    <line x1="290" y1="1024" x2="1110" y2="1024"/>
+    <line x1="401" y1="807" x2="999" y2="1241"/>
+    <line x1="573" y1="634" x2="827" y2="1414"/>
+    <line x1="814" y1="672" x2="586" y2="1376"/>
+    <line x1="1032" y1="783" x2="368" y2="1265"/>
+  </g>
+  <rect x="1280" y="300" width="480" height="1448" rx="110" fill="#ECEBEB"/>
+  <rect x="1350" y="480" width="340" height="64" rx="32" fill="#080808"/>
+  <rect x="1350" y="640" width="340" height="64" rx="32" fill="#080808"/>
+  <rect x="1350" y="800" width="220" height="64" rx="32" fill="#080808"/>
 </svg>

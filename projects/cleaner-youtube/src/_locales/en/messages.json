@@ -1,0 +1,98 @@
+{
+  "extName": {
+    "message": "Cleaner YouTube"
+  },
+  "extDescription": {
+    "message": "Cleans up YouTube: hides the sidebar, voice search, create, notifications, recommended filters and the extra video buttons, and makes the background flat."
+  },
+  "tagline": {
+    "message": "For YouTube"
+  },
+  "on": {
+    "message": "On"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "permissionMissing": {
+    "message": "The extension needs access to www.youtube.com to hide the elements and flatten the background, and to the ads and analytics domains to block the extra network traffic."
+  },
+  "permissionGrant": {
+    "message": "Grant access"
+  },
+  "currentPage": {
+    "message": "Current page"
+  },
+  "pageUnavailable": {
+    "message": "Open YouTube to see its status"
+  },
+  "stateOn": {
+    "message": "Cleanup applied ($COUNT$ of 9)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "stateNothing": {
+    "message": "Nothing to apply"
+  },
+  "stateOff": {
+    "message": "Extension turned off"
+  },
+  "interface": {
+    "message": "Interface"
+  },
+  "columns": {
+    "message": "Columns"
+  },
+  "columnsN": {
+    "message": "$COUNT$ columns on the home page",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "sidebar": {
+    "message": "Sidebar and button"
+  },
+  "voiceSearch": {
+    "message": "Voice search"
+  },
+  "createButton": {
+    "message": "Create button"
+  },
+  "notifications": {
+    "message": "Notifications"
+  },
+  "recommendedFilters": {
+    "message": "Recommended filters"
+  },
+  "videoPage": {
+    "message": "Video page"
+  },
+  "videoButtons": {
+    "message": "Buttons next to like"
+  },
+  "flatBackground": {
+    "message": "Flat background"
+  },
+  "network": {
+    "message": "Network and loading"
+  },
+  "blockTracking": {
+    "message": "Block telemetry and ads"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "resetConfirm": {
+    "message": "Press again to confirm"
+  },
+  "resetDone": {
+    "message": "Settings reset"
+  }
+}

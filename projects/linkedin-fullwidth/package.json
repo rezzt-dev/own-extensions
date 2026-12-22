@@ -1,6 +1,6 @@
 {
   "name": "linkedin-fullwidth",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Ancho completo para todo LinkedIn: mensajes, inicio, perfiles, empleos y más.",
   "type": "module",

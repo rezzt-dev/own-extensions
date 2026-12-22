@@ -1,0 +1,31 @@
+{
+  "name": "cleaner-twitch",
+  "version": "0.1.5",
+  "private": true,
+  "description": "Limpia Twitch: quita menús y botones sobrantes de la barra superior, deja solo los canales recomendados de la portada en 3 columnas, limpia el panel lateral, oculta banners patrocinados, metas y eventos del chat, redondea los avatares y aplica un tema más oscuro.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --watch --dev",
+    "typecheck": "node tools/bin.mjs typescript --noEmit",
+    "lint:firefox": "node tools/bin.mjs web-ext lint -s dist/firefox",
+    "package": "node ../../scripts/release.mjs package",
+    "sign:firefox": "node ../../scripts/release.mjs sign",
+    "start:firefox": "node tools/bin.mjs web-ext run -s dist/firefox --start-url https://www.twitch.tv/",
+    "start:chrome": "node tools/bin.mjs web-ext run -t chromium -s dist/chrome --start-url https://www.twitch.tv/",
+    "bump": "node ../../scripts/bump-version.mjs",
+    "clean": "node tools/clean.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "web-ext": "^10.10.0"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  }
+}
