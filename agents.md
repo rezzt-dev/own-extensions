@@ -247,7 +247,7 @@ las guias de `.docs/` proceden de otro proyecto (una aplicacion android) y aun n
 - la organizacion de la raiz con una unica carpeta `extension/` y `.docs/github-docs/`: este repositorio usa `projects/` y `scripts/<nombre>/`.
 - los ficheros comunitarios en `.github/`: aqui `security.md` y `license.md` estan en la raiz por decision del propietario.
 - el nombre de rama `changes/repo-management-complete` y la rama base de `branching-guide.md`: verificar con `git branch -a` antes de usarlos.
-- `projects/zreader/README.md` y `projects/zreader/docs/firefox-android.md` conservan rutas antiguas (`extension/`, `scripts/linux/`) y mencionan `.npmrc` y `.env.example`, que no existen en esa carpeta.
+- `projects/zreader/readme.md` y `projects/zreader/docs/firefox-android.md` conservan rutas antiguas (`extension/`, `scripts/linux/`) y mencionan `.npmrc` y `.env.example`, que no existen en esa carpeta.
 - `.docs/tema-diseno-estilo-enki.md` enlaza `../resources/better-dark-dev.css`, que no existe.
 
 el procedimiento de `.docs/repo-audit-and-fix.md` corrige estos puntos; no ejecutarlo sin peticion expresa.

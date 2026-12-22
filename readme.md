@@ -1,105 +1,212 @@
+<div align="center">
+
 # OWN EXTENSIONS
 
-> **Versión temporal / Temporary version.** Este documento describe el estado y el plan del proyecto; todavía no hay versiones publicadas. / This document describes the project status and plan; no versions have been published yet.
+**Extensiones de navegador propias, ligeras y con permisos mínimos.**<br>
+Sustituyen a extensiones de terceros más pesadas o con más permisos de los necesarios.
 
-## CASTELLANO
+<p align="center" style="text-align:center">
+  <a href="projects/zreader/readme.md"><img style="display:inline-block; margin:0 6px; vertical-align:middle" src="projects/zreader/src/icons/icon-128.png" width="48" alt="zreader" title="zreader"></a>&nbsp;<a href="projects/github-suite/readme.md"><img style="display:inline-block; margin:0 6px; vertical-align:middle" src="projects/github-suite/src/icons/icon-128.png" width="48" alt="github-suite" title="github-suite"></a>&nbsp;<a href="projects/linkedin-fullwidth/readme.md"><img style="display:inline-block; margin:0 6px; vertical-align:middle" src="projects/linkedin-fullwidth/src/icons/icon-128.png" width="48" alt="linkedin-fullwidth" title="linkedin-fullwidth"></a>&nbsp;<a href="projects/claude-sidebar/readme.md"><img style="display:inline-block; margin:0 6px; vertical-align:middle" src="projects/claude-sidebar/src/icons/icon-128.png" width="48" alt="claude-sidebar" title="claude-sidebar"></a>&nbsp;<a href="projects/cleaner-youtube/readme.md"><img style="display:inline-block; margin:0 6px; vertical-align:middle" src="projects/cleaner-youtube/src/icons/icon-128.png" width="48" alt="cleaner-youtube" title="cleaner-youtube"></a>&nbsp;<a href="projects/simple-twitter/readme.md"><img style="display:inline-block; margin:0 6px; vertical-align:middle" src="projects/simple-twitter/src/icons/icon-128.png" width="48" alt="simple-twitter" title="simple-twitter"></a>&nbsp;<a href="projects/cleaner-twitch/readme.md"><img style="display:inline-block; margin:0 6px; vertical-align:middle" src="projects/cleaner-twitch/src/icons/icon-128.png" width="48" alt="cleaner-twitch" title="cleaner-twitch"></a>
+</p>
 
-Colección de extensiones propias para navegador (Firefox como objetivo principal), ligeras y con permisos mínimos, que sustituyen a extensiones de terceros más pesadas o con más permisos de los necesarios.
+<p align="center" style="text-align:center">
+  <img style="display:inline-block; margin:0 6px; vertical-align:middle" src="https://img.shields.io/badge/Firefox-128%2B-FF7139?logo=firefoxbrowser&logoColor=white" alt="Firefox 128+">&nbsp;<img style="display:inline-block; margin:0 6px; vertical-align:middle" src="https://img.shields.io/badge/Chrome-120%2B-4285F4?logo=googlechrome&logoColor=white" alt="Chrome 120+">&nbsp;<img style="display:inline-block; margin:0 6px; vertical-align:middle" src="https://img.shields.io/badge/Manifest-V3-6E40C9" alt="Manifest V3">&nbsp;<a href="license.md"><img style="display:inline-block; margin:0 6px; vertical-align:middle" src="https://img.shields.io/badge/Licencia-MIT-2EA44F" alt="Licencia MIT"></a>&nbsp;<img style="display:inline-block; margin:0 6px; vertical-align:middle" src="https://img.shields.io/badge/Extensiones-7-0A66C2" alt="7 extensiones">
+</p>
 
-### Estado
+[Español](#español) · [English](#english) · [Documentación](#documentación)
 
-Fase inicial. `zreader` (versión `0.2.1`), `linkedin-fullwidth` (versión `0.1.0`, pendiente de comprobar en LinkedIn), `github-suite`, `claude-sidebar`, `cleaner-youtube`, `simple-twitter` y `cleaner-twitch` (versión `0.1.0`, pendientes de probar en el navegador) están implementadas para Chrome y Firefox y en desarrollo. No hay versiones publicadas.
-
-### Extensiones
-
-| Carpeta | Estado | Qué hace | Sustituye a |
-| --- | --- | --- | --- |
-| `projects/zreader` | Implementada | Tema oscuro para cualquier web (colores, fuente, contraste) | Dark Reader |
-| `projects/github-suite` | Implementada | GitHub a ancho completo, iconos Material de ficheros y carpetas, y tamaño, descarga y copia de cada fichero | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
-| `projects/linkedin-fullwidth` | Implementada | Todo LinkedIn a ancho completo (mensajes, inicio, perfiles, empleos…), CSS estático con ajustes por sección | Fullwidth messaging for LinkedIn |
-| `projects/claude-sidebar` | Implementada | claude.ai en la barra lateral, con barra propia, último chat, menú contextual «Preguntar a Claude» y atajo de teclado | Claude in Sidebar |
-| `projects/cleaner-youtube` | Implementada | Limpia YouTube: oculta barra lateral, búsqueda por voz, Crear, notificaciones, filtros de recomendados y botones junto a like, y deja el fondo plano | Extensiones para limpiar YouTube |
-| `projects/simple-twitter` | Implementada | Limpia X (Twitter): quita elementos de la barra lateral y el panel derecho, deja «Para ti» y «Siguiendo», usa todo el ancho y separa navegación y cronología | Extensiones para limpiar Twitter |
-| `projects/cleaner-twitch` | Implementada | Limpia Twitch: quita menús y botones de la barra superior, deja solo los canales recomendados de la portada en 3 columnas, limpia el panel lateral, oculta banners patrocinados, donaciones, metas y eventos del chat, redondea los avatares y aplica un tema oscuro a juego con `zreader` | Extensiones para limpiar Twitch |
-
-### Principios
-
-- Permisos mínimos y acotados a los dominios necesarios.
-- Sin telemetría, sin código remoto y sin servicios de terceros; solo las peticiones de red que exige la función de cada extensión.
-- CSS estático antes que JavaScript; si hace falta JavaScript, con observadores acotados y sin sondeos.
-- Código propio, legible y verificado con `web-ext lint` antes de cada versión.
-
-### Documentación
-
-- [`agents.md`](agents.md): contexto técnico y reglas del proyecto.
-- [`projects/zreader/README.md`](projects/zreader/README.md): compilación y funcionamiento de `zreader`.
-- [`projects/linkedin-fullwidth/README.md`](projects/linkedin-fullwidth/README.md): compilación, permisos y funcionamiento de `linkedin-fullwidth`.
-- [`projects/github-suite/README.md`](projects/github-suite/README.md): compilación, permisos, iconos de terceros y funcionamiento de `github-suite`.
-- [`projects/claude-sidebar/README.md`](projects/claude-sidebar/README.md): compilación, permisos y funcionamiento de `claude-sidebar`, y cómo evita el bloqueo del iframe.
-- [`projects/cleaner-youtube/README.md`](projects/cleaner-youtube/README.md): compilación, permisos y funcionamiento de `cleaner-youtube`.
-- [`projects/simple-twitter/README.md`](projects/simple-twitter/README.md): compilación, permisos y funcionamiento de `simple-twitter`.
-- [`projects/cleaner-twitch/README.md`](projects/cleaner-twitch/README.md): compilación, permisos y funcionamiento de `cleaner-twitch`.
-- [`changelog.md`](changelog.md): historial de cambios.
-- [`security.md`](security.md): política de seguridad.
-- [`license.md`](license.md): licencia MIT.
-- [`.docs/`](.docs/): guías de gestión del repositorio.
-
-### Licencia y terceros
-
-Código bajo licencia MIT (ver [`license.md`](license.md)). Si se incorpora material de terceros (iconos, listas de reglas, código), se indicará su origen y licencia en el aviso correspondiente antes de publicarlo. `github-suite` empaqueta los iconos de [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) (MIT), con su aviso en el paquete y en [`projects/github-suite/README.md`](projects/github-suite/README.md).
-
-### Contacto
-
-`contacto@rezzt.dev`
+</div>
 
 ---
 
-## ENGLISH
+## Español
 
-A collection of own browser extensions (Firefox as the main target): lightweight, minimal-permission replacements for heavier third-party extensions or ones that request more access than they need.
+**Own Extensions** es una colección de extensiones para Firefox y Chrome que limpian y mejoran webs concretas sin añadir peso ni pedir permisos de más. Cada extensión hace una sola cosa, va por separado y tiene su propio estilo.
 
-### Status
+> [!NOTE]
+> Todavía **no hay versiones publicadas** en las tiendas. Las siete están implementadas y se pueden compilar y cargar manualmente. Algunas están pendientes de una prueba final en el navegador; cada una lo indica en `agents.md` y en su propio `readme`.
 
-Initial phase. `zreader` (version `0.2.1`), `linkedin-fullwidth` (version `0.1.0`, pending a check on LinkedIn), `github-suite`, `claude-sidebar`, `cleaner-youtube`, `simple-twitter` and `cleaner-twitch` (version `0.1.0`, pending a browser test) are implemented for Chrome and Firefox and under development. No versions have been published.
+### Extensiones
+
+| Extensión | Versión | Qué hace | Sustituye a |
+| --- | :---: | --- | --- |
+| [**zreader**](projects/zreader/readme.md) | `0.2.2` | Tema oscuro para cualquier web. Ajusta colores, fuente y contraste. | Dark Reader |
+| [**github-suite**](projects/github-suite/readme.md) | `0.1.1` | GitHub a ancho completo, iconos de ficheros y carpetas, y tamaño, descarga y copia de cada fichero. | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
+| [**linkedin-fullwidth**](projects/linkedin-fullwidth/readme.md) | `0.1.1` | Todo LinkedIn a ancho completo, con ajustes por sección. | Fullwidth messaging for LinkedIn |
+| [**claude-sidebar**](projects/claude-sidebar/readme.md) | `0.1.2` | claude.ai en la barra lateral, con barra propia, último chat, menú «Preguntar a Claude» y atajo de teclado. | Claude in Sidebar |
+| [**cleaner-youtube**](projects/cleaner-youtube/readme.md) | `0.1.5` | Quita la barra lateral, la búsqueda por voz, Crear, notificaciones, filtros y botones junto a like; fondo plano y bloqueo de telemetría y anuncios. | Extensiones para limpiar YouTube |
+| [**simple-twitter**](projects/simple-twitter/readme.md) | `0.1.9` | Limpia la barra lateral y el panel derecho de X, deja «Para ti» y «Siguiendo», usa todo el ancho y separa navegación y cronología. | Extensiones para limpiar Twitter |
+| [**cleaner-twitch**](projects/cleaner-twitch/readme.md) | `0.1.5` | Limpia la barra superior, el panel lateral y el chat; canales recomendados en 3 columnas, avatares redondeados, tema oscuro y bloqueo de telemetría y anuncios. | Extensiones para limpiar Twitch |
+
+### Privacidad y permisos
+
+- **Permisos mínimos.** Cada extensión solo pide acceso a la web para la que sirve. La única excepción es `zreader`, que aplica el tema oscuro a cualquier página.
+- **Sin telemetría.** No hay analítica, código remoto ni servicios de terceros.
+- **Sin peticiones de más.** Solo las conexiones que exige la función de cada extensión.
+- **Ajustes locales.** Tus preferencias se guardan únicamente en el navegador.
+- **Sin sondeos.** Los cambios se vigilan con observadores acotados, sin `setInterval`.
+
+### Instalación manual
+
+Necesitas **Node.js 20 o superior** y **npm**. Sustituye `zreader` por la extensión que quieras.
+
+**Firefox**
+
+```bash
+cd projects/zreader
+npm install
+npm run start:firefox   # abre un perfil temporal con la extensión cargada
+```
+
+**Chrome**
+
+```bash
+cd projects/zreader
+npm install
+npm run build           # genera dist/chrome y dist/firefox
+```
+
+Después abre `chrome://extensions`, activa el **modo de desarrollador**, pulsa **Cargar descomprimida** y elige `projects/<nombre>/dist/chrome`.
+
+Para crear los paquetes `.zip` usa `npm run package`. El resultado queda en `releases/<nombre>/v-<version>/`.
+
+---
+
+## English
+
+**Own Extensions** is a collection of Firefox and Chrome extensions that clean up and improve specific websites without extra weight or unnecessary permissions. Each extension does one thing, stays separate, and has its own style.
+
+> [!NOTE]
+> There are **no published versions** yet. All seven are implemented and can be built and loaded manually. Some are still pending a final browser test; each one states this in `agents.md` and in its own `readme`.
 
 ### Extensions
 
-| Folder | Status | What it does | Replaces |
-| --- | --- | --- | --- |
-| `projects/zreader` | Implemented | Dark theme for any website (colors, font, contrast) | Dark Reader |
-| `projects/github-suite` | Implemented | Full-width GitHub, Material icons for files and folders, and size, download and copy for each file | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
-| `projects/linkedin-fullwidth` | Implemented | All of LinkedIn at full width (messaging, feed, profiles, jobs…), static CSS with per-section settings | Fullwidth messaging for LinkedIn |
-| `projects/claude-sidebar` | Implemented | claude.ai in the sidebar, with its own toolbar, last chat, “Ask Claude” context menu and keyboard shortcut | Claude in Sidebar |
-| `projects/cleaner-youtube` | Implemented | Cleans up YouTube: hides sidebar, voice search, Create, notifications, recommended filters and buttons next to like, and makes the background flat | YouTube cleanup extensions |
-| `projects/simple-twitter` | Implemented | Cleans up X (Twitter): removes sidebar items and the right panel, leaves “For you” and “Following”, uses full width and separates navigation and timeline | Twitter cleanup extensions |
-| `projects/cleaner-twitch` | Implemented | Cleans up Twitch: removes top bar menus and buttons, leaves only the recommended channels on the home page in 3 columns, cleans up the side panel, hides sponsored banners, donations, goals and chat events, squares the avatars and applies a dark theme matching `zreader` | Twitch cleanup extensions |
+| Extension | Version | What it does | Replaces |
+| --- | :---: | --- | --- |
+| [**zreader**](projects/zreader/readme.md) | `0.2.2` | Dark theme for any website. Adjusts colors, font and contrast. | Dark Reader |
+| [**github-suite**](projects/github-suite/readme.md) | `0.1.1` | Full-width GitHub, file and folder icons, and size, download and copy for each file. | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
+| [**linkedin-fullwidth**](projects/linkedin-fullwidth/readme.md) | `0.1.1` | All of LinkedIn at full width, with per-section settings. | Fullwidth messaging for LinkedIn |
+| [**claude-sidebar**](projects/claude-sidebar/readme.md) | `0.1.2` | claude.ai in the sidebar, with its own toolbar, last chat, “Ask Claude” menu and keyboard shortcut. | Claude in Sidebar |
+| [**cleaner-youtube**](projects/cleaner-youtube/readme.md) | `0.1.5` | Hides the sidebar, voice search, Create, notifications, filters and buttons next to like; flat background, blocks telemetry and ads. | YouTube cleanup extensions |
+| [**simple-twitter**](projects/simple-twitter/readme.md) | `0.1.9` | Cleans up X's sidebar and right panel, leaves “For you” and “Following”, uses full width and separates navigation and timeline. | Twitter cleanup extensions |
+| [**cleaner-twitch**](projects/cleaner-twitch/readme.md) | `0.1.5` | Cleans up the top bar, side panel and chat; recommended channels in 3 columns, rounded avatars, dark theme, blocks telemetry and ads. | Twitch cleanup extensions |
 
-### Principles
+### Privacy and permissions
 
-- Minimal permissions, limited to the domains that are needed.
-- No telemetry, no remote code and no third-party services; only the network requests each extension's function requires.
-- Static CSS before JavaScript; when JavaScript is needed, scoped observers and no polling.
-- Own, readable code, checked with `web-ext lint` before every release.
+- **Minimal permissions.** Each extension asks only for access to the website it serves. The only exception is `zreader`, which applies the dark theme to any page.
+- **No telemetry.** No analytics, remote code or third-party services.
+- **No extra requests.** Only the connections each extension's function requires.
+- **Local settings.** Your preferences are stored only in the browser.
+- **No polling.** Changes are watched with scoped observers, without `setInterval`.
 
-### Documentation
+### Manual install
 
-- [`agents.md`](agents.md): technical context and project rules.
-- [`projects/zreader/README.md`](projects/zreader/README.md): build and internals of `zreader`.
-- [`projects/linkedin-fullwidth/README.md`](projects/linkedin-fullwidth/README.md): build, permissions and internals of `linkedin-fullwidth`.
-- [`projects/github-suite/README.md`](projects/github-suite/README.md): build, permissions, third-party icons and internals of `github-suite`.
-- [`projects/claude-sidebar/README.md`](projects/claude-sidebar/README.md): build, permissions and internals of `claude-sidebar`, and how it gets around the iframe block.
-- [`projects/cleaner-youtube/README.md`](projects/cleaner-youtube/README.md): build, permissions and internals of `cleaner-youtube`.
-- [`projects/simple-twitter/README.md`](projects/simple-twitter/README.md): build, permissions and internals of `simple-twitter`.
-- [`projects/cleaner-twitch/README.md`](projects/cleaner-twitch/README.md): build, permissions and internals of `cleaner-twitch`.
-- [`changelog.md`](changelog.md): change history.
-- [`security.md`](security.md): security policy.
-- [`license.md`](license.md): MIT license.
-- [`.docs/`](.docs/): repository management guides.
+You need **Node.js 20 or higher** and **npm**. Replace `zreader` with the extension you want.
 
-### License and third parties
+**Firefox**
 
-Code under the MIT license (see [`license.md`](license.md)). If third-party material (icons, rule lists, code) is incorporated, its origin and license will be stated in the corresponding notice before publishing it. `github-suite` bundles the [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) icons (MIT), with its notice in the package and in [`projects/github-suite/README.md`](projects/github-suite/README.md).
+```bash
+cd projects/zreader
+npm install
+npm run start:firefox   # opens a temporary profile with the extension loaded
+```
 
-### Contact
+**Chrome**
 
-`contacto@rezzt.dev`
+```bash
+cd projects/zreader
+npm install
+npm run build           # builds dist/chrome and dist/firefox
+```
+
+Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose `projects/<name>/dist/chrome`.
+
+To create the `.zip` packages, run `npm run package`. The output goes to `releases/<name>/v-<version>/`.
+
+---
+
+## Documentación
+
+- [**agents.md**](agents.md): contexto técnico, estado verificado de cada extensión y reglas del proyecto.
+- [**changelog.md**](changelog.md): historial de cambios.
+- [**security.md**](security.md): cómo informar de una vulnerabilidad.
+- [**license.md**](license.md): licencia MIT.
+- **`readme.md` de cada extensión:** pulsa su icono o su nombre.
+
+## Información técnica
+
+<details>
+<summary><strong>Estructura del repositorio</strong></summary>
+
+```text
+projects/<nombre>/                   una extensión independiente (package.json, src/, tools/, readme)
+scripts/<nombre>/{linux,windows}/    envoltorios de build, dev, run, package, sign, release y clean
+scripts/release.mjs                  empaqueta y firma cualquier extensión hacia releases/
+scripts/bump-version.mjs             sube la versión en 0.0.1 con acarreo
+scripts/package-all.sh               genera los .zip sin firmar de todas las extensiones
+scripts/sign-all.sh                  firma todas las extensiones (Firefox y Chrome)
+scripts/sign-chrome.mjs              sube y publica un .zip en Chrome Web Store
+releases/<nombre>/v-<version>/       salida final (ignorada en git)
+.docs/                               guías de gestión y recursos de referencia
+```
+
+Cada extensión es independiente: tiene su propio `package.json` y su propio `package-lock.json`. No hay espacio de trabajo compartido.
+
+</details>
+
+<details>
+<summary><strong>Pila y decisiones técnicas</strong></summary>
+
+| Dato | Valor |
+| --- | --- |
+| Manifiesto | Manifest V3; en Firefox, `background.scripts` no persistente y sin página de fondo permanente |
+| Lenguaje | TypeScript + CSS estático |
+| Compilación | esbuild |
+| Popups | Preact en `zreader`, `linkedin-fullwidth`, `github-suite`, `cleaner-youtube`, `simple-twitter` y `cleaner-twitch` (`claude-sidebar` sin dependencias) |
+| Iconos | `material-icon-theme` (MIT), generados en compilación para `github-suite` |
+| Verificación | `npm run typecheck`, `npm run lint:firefox` (`web-ext lint`) y `npm run build` |
+| Navegadores | Firefox 128+ (objetivo principal) y Chrome 120+ |
+
+- El **CSS estático** del manifiesto se aplica antes que el JavaScript. Cuando hace falta JavaScript, se usan observadores acotados a un contenedor y nunca `setInterval`.
+- Los selectores de webs de terceros se aíslan en un módulo por sitio y se documenta la fecha de la última comprobación.
+- Las extensiones que aplican colores propios no modifican la maquetación de otras; así `zreader` convive con todas ellas.
+
+</details>
+
+<details>
+<summary><strong>Comandos</strong></summary>
+
+Ejecutados desde `projects/<nombre>/`:
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm install --no-audit --no-fund` | Instala las dependencias |
+| `npm run build` | Compila `dist/chrome` y `dist/firefox` |
+| `npm run dev` | Compila al guardar |
+| `npm run typecheck` | Comprueba los tipos |
+| `npm run lint:firefox` | Pasa `web-ext lint` sobre `dist/firefox` |
+| `npm run start:firefox` | Abre Firefox con un perfil temporal |
+| `npm run package` | Genera los `.zip` en `releases/<nombre>/v-<version>/` |
+| `npm run clean` | Borra `dist/` y `web-ext-artifacts/` (nunca `releases/`) |
+
+</details>
+
+<details>
+<summary><strong>Versiones y releases</strong></summary>
+
+- Cada cambio entregado sube la versión en `0.0.1` (por ejemplo, `0.1.9` → `0.2.0`). `npm run bump` actualiza `package.json`, el manifiesto y `package-lock.json`.
+- La salida final va a `releases/<nombre>/v-<version>/`: `.zip` de Chrome, `.zip` sin firmar de Firefox y `.xpi` firmado por addons.mozilla.org.
+- `releases/` no se versiona y `clean` nunca lo borra, porque los `.xpi` firmados no se pueden regenerar para la misma versión.
+- La firma de Firefox lee las credenciales de `projects/.env`, que nunca se versiona.
+
+</details>
+
+---
+
+## Licencia y terceros
+
+Código bajo licencia **MIT** (ver [`license.md`](license.md)). El material de terceros conserva su aviso y su licencia; `github-suite` empaqueta los iconos de [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) (MIT), con su aviso en el paquete y en su `readme.md`.
+
+## Contacto
+
+`contacto@rezzt.dev` · [github.com/rezzt-dev/own-extensions](https://github.com/rezzt-dev/own-extensions)

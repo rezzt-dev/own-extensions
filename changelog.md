@@ -9,6 +9,8 @@
 - añadir a `cleaner-twitch` un popup con el estilo de `zreader` para activar cada limpieza por separado
 - añadir `scripts/cleaner-twitch/` con los scripts de Linux y Windows (`setup`, `build`, `dev`, `run`, `package`, `release`, `sign-firefox` y `clean`) apuntando a `projects/cleaner-twitch`
 - añadir `scripts/release-all.sh`, que genera la release firmada de todas las extensiones o de las indicadas: sube la version si la actual ya esta publicada, comprueba tipos, pasa `lint:firefox`, empaqueta y firma
+- añadir `scripts/package-all.sh` para generar los `.zip` sin firmar de todas las extensiones o de las indicadas en `releases/<nombre>/v-<version>/`, con `--chrome` para generar solo el de Chrome
+- añadir `scripts/sign-all.sh` y `scripts/sign-chrome.mjs` para firmar las versiones actuales: Firefox en addons.mozilla.org y Chrome subiendo el `.zip` y publicandolo en Chrome Web Store con la API v2 (OAuth), con `--firefox`, `--chrome` y nombres de extension
 - añadir las capturas de referencia de `cleaner-youtube`, `simple-twitter` y `cleaner-twitch` en `.docs/resources/`
 - añadir a `cleaner-youtube` el bloqueo de telemetria, anuncios y peticiones de red sobrantes de youtube con una hoja de reglas estaticas de `declarativeNetRequest` y un interruptor en el popup
 - añadir a `simple-twitter` un ajuste para ocultar los botones flotantes de la esquina inferior derecha de X (Grok y chat)
@@ -50,6 +52,8 @@
 - corregir `simple-twitter` para que aplique los cambios: el script de contenido espera a que exista `<html>` en `document_start` antes de escribir `data-st` y refuerza los selectores de la barra lateral, el panel derecho, las pestañas y el ancho completo
 
 #### CAMBIOS
+- renovar `readme.md` con una presentacion de las extensiones, la privacidad y la instalacion manual en castellano e ingles, y la informacion tecnica resumida en desplegables, con los scripts `scripts/package-all.sh`, `scripts/sign-all.sh` y `scripts/sign-chrome.mjs`
+- renombrar `README.md` a `readme.md` en los siete proyectos y actualizar los enlaces de `readme.md` y `agents.md`
 - igualar en `cleaner-twitch` el fondo del panel lateral con el de la zona de directos en el tema oscuro y mantener el fondo de la barra superior
 - evitar en `cleaner-twitch` que el auto-clic de «Mostrar más» se repita cuando Twitch reemplaza el botón por otro con la misma etiqueta y limitar los intentos también en el panel lateral
 - quitar en `cleaner-twitch` la categoría y las etiquetas de las tarjetas de los directos con un ajuste nuevo
@@ -75,6 +79,8 @@
 - add a `zreader`-style popup to `cleaner-twitch` to toggle each cleanup separately
 - add `scripts/cleaner-twitch/` with the Linux and Windows scripts (`setup`, `build`, `dev`, `run`, `package`, `release`, `sign-firefox` and `clean`) pointing to `projects/cleaner-twitch`
 - add `scripts/release-all.sh`, which generates the signed release of every extension or of the given ones: it raises the version if the current one is already published, checks types, runs `lint:firefox`, packages and signs
+- add `scripts/package-all.sh` to generate the unsigned `.zip` files of every extension or of the given ones in `releases/<name>/v-<version>/`, with `--chrome` to generate only the Chrome one
+- add `scripts/sign-all.sh` and `scripts/sign-chrome.mjs` to sign the current versions: Firefox on addons.mozilla.org and Chrome by uploading the `.zip` and publishing it to the Chrome Web Store with the v2 API (OAuth), with `--firefox`, `--chrome` and extension names
 - add the reference screenshots of `cleaner-youtube`, `simple-twitter` and `cleaner-twitch` under `.docs/resources/`
 - add to `cleaner-youtube` the blocking of YouTube telemetry, ads and unnecessary network requests with a `declarativeNetRequest` static ruleset and a switch in the popup
 - add to `simple-twitter` a setting to hide the floating buttons in the bottom-right corner of X (Grok and chat)
@@ -116,6 +122,8 @@
 - fix `simple-twitter` so the changes apply: the content script waits for `<html>` to exist at `document_start` before writing `data-st`, and the sidebar, right panel, tab and full-width selectors are stronger
 
 #### CHANGED
+- overhaul `readme.md` with a presentation of the extensions, privacy and manual install in Spanish and English, and the summarized technical information in collapsible sections, with the `scripts/package-all.sh`, `scripts/sign-all.sh` and `scripts/sign-chrome.mjs` scripts
+- rename `README.md` to `readme.md` in the seven projects and update the links in `readme.md` and `agents.md`
 - match the `cleaner-twitch` side panel background to the streams area background in the dark theme and keep the top bar background
 - stop the `cleaner-twitch` “Show more” auto-click from repeating when Twitch replaces the button with another one with the same label, and limit the attempts in the side panel too
 - remove the category and tags from stream cards in `cleaner-twitch` with a new setting
