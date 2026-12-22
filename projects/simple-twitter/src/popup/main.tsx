@@ -1,10 +1,37 @@
 import { render, type ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { DEFAULTS, loadSettings, saveSettings, sanitize, STORAGE_KEY, WIDTH_MAX, WIDTH_MIN, type Settings } from '../shared/settings';
+import {
+  DEFAULTS,
+  loadSettings,
+  NAV_ITEMS,
+  saveSettings,
+  sanitize,
+  STORAGE_KEY,
+  WIDTH_MAX,
+  WIDTH_MIN,
+  type NavItem,
+  type Settings,
+} from '../shared/settings';
 import './popup.css';
 
 const t = (key: string, sub?: string | string[]) => chrome.i18n.getMessage(key, sub) || key;
 const ORIGINS = ['https://x.com/*', 'https://twitter.com/*'];
+
+const NAV_LABEL: Record<NavItem, string> = {
+  home: 'navHome',
+  explore: 'navExplore',
+  notifications: 'navNotifications',
+  follow: 'navFollow',
+  chat: 'navChat',
+  calls: 'navCalls',
+  grok: 'navGrok',
+  history: 'navHistory',
+  studio: 'navStudio',
+  articles: 'navArticles',
+  premium: 'navPremium',
+  profile: 'navProfile',
+  more: 'navMore',
+};
 
 /** la pestana activa es x o twitter, o null si no lo es */
 function isX(url: string | undefined): boolean {
@@ -130,12 +157,20 @@ function App() {
     flash(t('resetDone'));
   };
 
+  const toggleNavItem = (key: NavItem) => {
+    const cur = ref.current;
+    if (!cur) return;
+    update({ navItems: { ...cur.navItems, [key]: !cur.navItems[key] } });
+  };
+
   const off = !s.enabled;
+  const visibleNav = NAV_ITEMS.filter((key) => s.navItems[key]).length;
+  const navHidden = visibleNav < NAV_ITEMS.length;
   const activeCount = [
     s.width > WIDTH_MIN,
     s.showNav,
     s.showFeed,
-    s.hideNavItems,
+    navHidden,
     s.hideRightSidebar,
     s.hideExtraTabs,
     s.hideFloatingButtons,
@@ -219,10 +254,29 @@ function App() {
           </Row>
         </Group>
 
-        <Group title={t('home')} aside={<span class="count mono">{`${[s.hideNavItems, s.hideRightSidebar, s.hideExtraTabs, s.hideFloatingButtons].filter(Boolean).length}/4`}</span>}>
-          <Row label={t('hideNavItems')} id="navclean">
-            <Switch id="navclean" checked={s.hideNavItems} onChange={(v) => update({ hideNavItems: v })} />
-          </Row>
+        <Group title={t('home')} aside={<span class="count mono">{`${[navHidden, s.hideRightSidebar, s.hideExtraTabs, s.hideFloatingButtons].filter(Boolean).length}/4`}</span>}>
+          <div class="subhead">
+            <span class="label" id="nav-items-label">
+              {t('sidebarItems')}
+            </span>
+            <span class="count mono">{`${visibleNav}/${NAV_ITEMS.length}`}</span>
+          </div>
+          <div class="nav-list" role="group" aria-labelledby="nav-items-label">
+            {NAV_ITEMS.map((key) => (
+              <button
+                type="button"
+                key={key}
+                class="nav-item"
+                role="switch"
+                aria-checked={s.navItems[key]}
+                title={t(NAV_LABEL[key])}
+                onClick={() => toggleNavItem(key)}
+              >
+                <span class="nav-item-label">{t(NAV_LABEL[key])}</span>
+                <span class="nav-dot" aria-hidden="true" />
+              </button>
+            ))}
+          </div>
           <Row label={t('hideRightSidebar')} id="right">
             <Switch id="right" checked={s.hideRightSidebar} onChange={(v) => update({ hideRightSidebar: v })} />
           </Row>

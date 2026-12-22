@@ -40,7 +40,7 @@
     "placeholders": {
       "detail": {
         "content": "$1",
-        "example": "attr=wide navclean"
+        "example": "attr=wide nh-explore nh-more"
       }
     }
   },
@@ -65,8 +65,47 @@
   "home": {
     "message": "Home"
   },
-  "hideNavItems": {
-    "message": "Remove sidebar items"
+  "sidebarItems": {
+    "message": "Sidebar"
+  },
+  "navHome": {
+    "message": "Home"
+  },
+  "navExplore": {
+    "message": "Explore"
+  },
+  "navNotifications": {
+    "message": "Notifications"
+  },
+  "navFollow": {
+    "message": "Follow"
+  },
+  "navChat": {
+    "message": "Chat"
+  },
+  "navCalls": {
+    "message": "Calls"
+  },
+  "navGrok": {
+    "message": "Grok"
+  },
+  "navHistory": {
+    "message": "History"
+  },
+  "navStudio": {
+    "message": "Creator studio"
+  },
+  "navArticles": {
+    "message": "Articles"
+  },
+  "navPremium": {
+    "message": "Premium"
+  },
+  "navProfile": {
+    "message": "Profile"
+  },
+  "navMore": {
+    "message": "More options"
   },
   "hideRightSidebar": {
     "message": "Hide right panel"

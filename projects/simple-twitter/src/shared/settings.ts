@@ -1,6 +1,41 @@
 export const WIDTH_MIN = 0;
 export const WIDTH_MAX = 5;
 
+export const NAV_ITEMS = [
+  'home',
+  'explore',
+  'notifications',
+  'follow',
+  'chat',
+  'calls',
+  'grok',
+  'history',
+  'studio',
+  'articles',
+  'premium',
+  'profile',
+  'more',
+] as const;
+
+export type NavItem = (typeof NAV_ITEMS)[number];
+export type NavItems = Record<NavItem, boolean>;
+
+const NAV_DEFAULTS: Readonly<NavItems> = Object.freeze({
+  home: true,
+  explore: false,
+  notifications: true,
+  follow: false,
+  chat: true,
+  calls: false,
+  grok: false,
+  history: false,
+  studio: false,
+  articles: false,
+  premium: false,
+  profile: true,
+  more: false,
+});
+
 export interface Settings {
   enabled: boolean;
   /** ancho de la interfaz: 0 = ancho por defecto de X, 5 = ancho completo, con 4 pasos intermedios */
@@ -9,8 +44,8 @@ export interface Settings {
   showNav: boolean;
   /** muestra la cronología central */
   showFeed: boolean;
-  /** oculta explorar, seguir, llamadas, grok, historia, estudio, artículos, premium y más opciones */
-  hideNavItems: boolean;
+  /** visibilidad de cada elemento de la barra lateral izquierda */
+  navItems: NavItems;
   /** oculta por completo el panel lateral derecho (tendencias, a quien seguir...) */
   hideRightSidebar: boolean;
   /** deja solo las pestañas «Para ti» y «Siguiendo» en la cabecera de la cronología */
@@ -24,7 +59,7 @@ export const DEFAULTS: Readonly<Settings> = Object.freeze({
   width: WIDTH_MAX,
   showNav: true,
   showFeed: true,
-  hideNavItems: true,
+  navItems: NAV_DEFAULTS,
   hideRightSidebar: true,
   hideExtraTabs: true,
   hideFloatingButtons: true,
@@ -34,7 +69,18 @@ export const STORAGE_KEY = 'settings';
 
 const bool = (v: unknown, d: boolean) => (typeof v === 'boolean' ? v : d);
 
-type RawSettings = Partial<Record<keyof Settings, unknown>> & { fullWidth?: unknown };
+type RawSettings = {
+  enabled?: unknown;
+  width?: unknown;
+  fullWidth?: unknown;
+  showNav?: unknown;
+  showFeed?: unknown;
+  hideNavItems?: unknown;
+  navItems?: unknown;
+  hideRightSidebar?: unknown;
+  hideExtraTabs?: unknown;
+  hideFloatingButtons?: unknown;
+};
 
 const width = (raw: RawSettings): number => {
   if (typeof raw.width === 'number' && Number.isFinite(raw.width)) {
@@ -45,6 +91,20 @@ const width = (raw: RawSettings): number => {
   return DEFAULTS.width;
 };
 
+const navItems = (raw: RawSettings): NavItems => {
+  const out = { ...NAV_DEFAULTS };
+  if (raw.navItems && typeof raw.navItems === 'object') {
+    const stored = raw.navItems as Partial<Record<NavItem, unknown>>;
+    for (const key of NAV_ITEMS) out[key] = bool(stored[key], NAV_DEFAULTS[key]);
+    return out;
+  }
+  // migración: hideNavItems ocultaba los elementos secundarios; apagado dejaba verlos todos
+  if (raw.hideNavItems === false) {
+    for (const key of NAV_ITEMS) out[key] = true;
+  }
+  return out;
+};
+
 export function sanitize(raw: unknown): Settings {
   const r = (raw && typeof raw === 'object' ? raw : {}) as RawSettings;
   return {
@@ -52,7 +112,7 @@ export function sanitize(raw: unknown): Settings {
     width: width(r),
     showNav: bool(r.showNav, DEFAULTS.showNav),
     showFeed: bool(r.showFeed, DEFAULTS.showFeed),
-    hideNavItems: bool(r.hideNavItems, DEFAULTS.hideNavItems),
+    navItems: navItems(r),
     hideRightSidebar: bool(r.hideRightSidebar, DEFAULTS.hideRightSidebar),
     hideExtraTabs: bool(r.hideExtraTabs, DEFAULTS.hideExtraTabs),
     hideFloatingButtons: bool(r.hideFloatingButtons, DEFAULTS.hideFloatingButtons),
@@ -76,7 +136,7 @@ export function tokensFor(s: Settings): string {
   if (s.width > WIDTH_MIN && s.width < WIDTH_MAX) out.push(`w${s.width}`);
   if (!s.showNav) out.push('navoff');
   if (!s.showFeed) out.push('feedoff');
-  if (s.hideNavItems) out.push('navclean');
+  for (const key of NAV_ITEMS) if (!s.navItems[key]) out.push(`nh-${key}`);
   if (s.hideRightSidebar) out.push('rightoff');
   if (s.hideExtraTabs) out.push('tabs');
   if (s.hideFloatingButtons) out.push('float');

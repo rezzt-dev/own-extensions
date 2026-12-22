@@ -3,21 +3,63 @@
 // donde solo hay pistas estables: nav, href, role=tab, article, div[id^="urt:"] y la posición.
 // una sola pasada por fotograma como mucho, sin setInterval.
 
+import type { NavItem } from '../shared/settings';
+
 const MARK_ATTRS = [
   'data-st-main',
   'data-st-primary',
   'data-st-sidebar',
   'data-st-nav',
-  'data-st-hide-nav',
+  'data-st-nav-item',
   'data-st-hide-tab',
   'data-st-hide-float',
 ] as const;
 type MarkAttr = (typeof MARK_ATTRS)[number];
+type AddMark = (attr: MarkAttr, el: Element | null, value?: string) => void;
 
-const marked = new Map<MarkAttr, Set<Element>>();
+const marked = new Map<MarkAttr, Map<Element, string>>();
 
-const BAD_HREF = /(^|\/)(explore|connect_people|calls|grok|history|studio|articles|premium|verified|settings)(\/|$|[?])/i;
-const BAD_LABEL = /^(explorar|explore|seguir|follow|llamadas|calls|grok|historia|history|estudio para crear.*|creator studio|studio|art[ií]culos|articles|premium|m[aá]s opciones|more options|more)$/i;
+const TESTID_NAV: ReadonlyArray<readonly [NavItem, string]> = [
+  ['explore', 'AppTabBar_Explore_Link'],
+  ['follow', 'AppTabBar_Follow_Link'],
+  ['premium', 'premium-signup-tab'],
+  ['premium', 'premium-business-signup-tab'],
+  ['premium', 'vo-signup-tab'],
+  ['premium', 'jobs-tab-item'],
+  ['profile', 'AppTabBar_Profile_Link'],
+  ['more', 'AppTabBar_More_Menu'],
+];
+
+const HREF_NAV: ReadonlyArray<readonly [NavItem, RegExp]> = [
+  ['home', /^\/(home)(\/|$|[?])/i],
+  ['explore', /(^|\/)explore(\/|$|[?])/i],
+  ['notifications', /(^|\/)notifications(\/|$|[?])/i],
+  ['follow', /(^|\/)connect_people(\/|$|[?])/i],
+  ['chat', /(^|\/)(messages|chat)(\/|$|[?])/i],
+  ['calls', /(^|\/)calls(\/|$|[?])/i],
+  ['grok', /(^|\/)grok(\/|$|[?])/i],
+  ['history', /(^|\/)history(\/|$|[?])/i],
+  ['studio', /(^|\/)studio(\/|$|[?])/i],
+  ['articles', /(^|\/)articles(\/|$|[?])/i],
+  ['premium', /(^|\/)(premium[^/]*|verified|jobs|vo-signup)(\/|$|[?])/i],
+];
+
+const LABEL_NAV: ReadonlyArray<readonly [NavItem, RegExp]> = [
+  ['home', /^(inicio|home)(\s*\(.*\))?$/i],
+  ['explore', /^(explorar|explore)$/i],
+  ['notifications', /^(notificaciones|notifications)(\s*\(.*\))?$/i],
+  ['follow', /^(seguir|follow)$/i],
+  ['chat', /^(chat|mensajes|messages)$/i],
+  ['calls', /^(llamadas|calls)$/i],
+  ['grok', /^grok$/i],
+  ['history', /^(historia|history)$/i],
+  ['studio', /^(estudio para crear.*|creator studio|studio)$/i],
+  ['articles', /^(art[ií]culos|articles)$/i],
+  ['premium', /^premium$/i],
+  ['profile', /^(perfil|profile)(\s*\(.*\))?$/i],
+  ['more', /^(m[aá]s opciones|m[aá]s|more options|more)$/i],
+];
+
 const HOME_TAB = /^(para ti|for you|siguiendo|following)$/i;
 const SIDEBAR_TEXT = /suscr[ií]bete a premium|subscribe to premium|qu[eé] est[aá] pasando|what'?s happening|a qui[eé]n seguir|who to follow|tendencias|trending/i;
 
@@ -120,20 +162,31 @@ function findSidebar(primary: Element | null, main: Element | null): Element[] {
   return Array.from(out);
 }
 
-function markNav(nav: Element | null, add: (a: MarkAttr, el: Element) => void): void {
+function navKey(item: Element): NavItem | null {
+  const testid = item.getAttribute('data-testid') || '';
+  for (const [key, id] of TESTID_NAV) if (testid === id) return key;
+  const href = item.getAttribute('href') || '';
+  if (href) for (const [key, re] of HREF_NAV) if (re.test(href)) return key;
+  const labels = new Set([labelOf(item), (item.textContent || '').replace(/\s+/g, ' ').trim()]);
+  for (const label of labels) {
+    if (!label) continue;
+    for (const [key, re] of LABEL_NAV) if (re.test(label)) return key;
+  }
+  return null;
+}
+
+function markNav(nav: Element | null, add: AddMark): void {
   if (!nav) return;
   add('data-st-nav', nav);
   for (const item of Array.from(nav.querySelectorAll('a[href], button, [role="button"]'))) {
-    const href = item.getAttribute('href') || '';
-    const label = labelOf(item);
-    if (BAD_HREF.test(href) || BAD_LABEL.test(label)) {
-      const row = item.closest('li, [role="listitem"]') || item;
-      add('data-st-hide-nav', row);
-    }
+    const key = navKey(item);
+    if (!key) continue;
+    const row = item.closest('li, [role="listitem"]') || item;
+    add('data-st-nav-item', row, key);
   }
 }
 
-function markTabs(main: Element | null, primary: Element | null, add: (a: MarkAttr, el: Element) => void): void {
+function markTabs(main: Element | null, primary: Element | null, add: AddMark): void {
   const scope = primary || main || document;
   let tabs = Array.from(scope.querySelectorAll('[role="tab"]'));
   if (!tabs.length) tabs = Array.from(document.querySelectorAll('[role="tab"]'));
@@ -187,7 +240,7 @@ function fixedAncestor(el: Element): Element | null {
   return null;
 }
 
-function markFloating(nav: Element | null, add: (a: MarkAttr, el: Element) => void): void {
+function markFloating(nav: Element | null, add: AddMark): void {
   const selectors = [
     '[data-testid="GrokDrawer"]',
     '[data-testid="DMDrawer"]',
@@ -249,10 +302,10 @@ function markFloating(nav: Element | null, add: (a: MarkAttr, el: Element) => vo
 }
 
 function scan(): void {
-  const next = new Map<MarkAttr, Set<Element>>();
-  for (const attr of MARK_ATTRS) next.set(attr, new Set());
-  const add = (attr: MarkAttr, el: Element | null) => {
-    if (el) next.get(attr)!.add(el);
+  const next = new Map<MarkAttr, Map<Element, string>>();
+  for (const attr of MARK_ATTRS) next.set(attr, new Map());
+  const add: AddMark = (attr, el, value = '') => {
+    if (el) next.get(attr)!.set(el, value);
   };
 
   const main = document.querySelector('main[role="main"], main');
@@ -266,10 +319,13 @@ function scan(): void {
   markFloating(nav, add);
 
   for (const attr of MARK_ATTRS) {
-    const prev = marked.get(attr) || new Set<Element>();
+    const prev = marked.get(attr) || new Map<Element, string>();
     const now = next.get(attr)!;
-    for (const el of prev) if (!now.has(el)) el.removeAttribute(attr);
-    for (const el of now) if (!prev.has(el)) el.setAttribute(attr, '');
+    for (const [el, value] of prev) {
+      if (!now.has(el)) el.removeAttribute(attr);
+      else if (now.get(el) !== value) el.setAttribute(attr, now.get(el)!);
+    }
+    for (const [el, value] of now) if (!prev.has(el)) el.setAttribute(attr, value);
     marked.set(attr, now);
   }
 }
@@ -286,7 +342,7 @@ function schedule(): void {
 
 export function markCount(): number {
   return document.querySelectorAll(
-    '[data-st-main], [data-st-primary], [data-st-sidebar], [data-st-nav], [data-st-hide-nav], [data-st-hide-tab], [data-st-hide-float]',
+    '[data-st-main], [data-st-primary], [data-st-sidebar], [data-st-nav], [data-st-nav-item], [data-st-hide-tab], [data-st-hide-float]',
   ).length;
 }
 

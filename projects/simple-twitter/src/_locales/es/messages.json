@@ -40,7 +40,7 @@
     "placeholders": {
       "detail": {
         "content": "$1",
-        "example": "attr=wide navclean"
+        "example": "attr=wide nh-explore nh-more"
       }
     }
   },
@@ -65,8 +65,47 @@
   "home": {
     "message": "Inicio"
   },
-  "hideNavItems": {
-    "message": "Quitar elementos de la barra lateral"
+  "sidebarItems": {
+    "message": "Barra lateral"
+  },
+  "navHome": {
+    "message": "Inicio"
+  },
+  "navExplore": {
+    "message": "Explorar"
+  },
+  "navNotifications": {
+    "message": "Notificaciones"
+  },
+  "navFollow": {
+    "message": "Seguir"
+  },
+  "navChat": {
+    "message": "Chat"
+  },
+  "navCalls": {
+    "message": "Llamadas"
+  },
+  "navGrok": {
+    "message": "Grok"
+  },
+  "navHistory": {
+    "message": "Historia"
+  },
+  "navStudio": {
+    "message": "Estudio para crear"
+  },
+  "navArticles": {
+    "message": "Artículos"
+  },
+  "navPremium": {
+    "message": "Premium"
+  },
+  "navProfile": {
+    "message": "Perfil"
+  },
+  "navMore": {
+    "message": "Más opciones"
   },
   "hideRightSidebar": {
     "message": "Ocultar panel derecho"

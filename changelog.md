@@ -54,6 +54,8 @@
 - corregir `simple-twitter` para que aplique los cambios: el script de contenido espera a que exista `<html>` en `document_start` antes de escribir `data-st` y refuerza los selectores de la barra lateral, el panel derecho, las pestañas y el ancho completo
 
 #### CAMBIOS
+- cambiar en `simple-twitter` el interruptor unico de la barra lateral por una lista compacta con los trece elementos (inicio, explorar, notificaciones, seguir, chat, llamadas, grok, historia, estudio para crear, articulos, premium, perfil y mas opciones), con visibilidad individual por elemento mediante los tokens `nh-*` y las marcas `data-st-nav-item`, y migrar `hideNavItems` para conservar la visibilidad anterior
+- subir la version de `simple-twitter` a `0.2.2` y actualizar `readme.md`, `agents.md` y su readme para documentar la lista compacta de la barra lateral
 - sustituir el interruptor de ancho completo de `simple-twitter` por un deslizante de 6 posiciones (de `0` = ancho por defecto de X a `5` = ancho completo, con 4 pasos intermedios que ensanchan la cronología de forma proporcional y centrada, manteniendo el panel derecho a su lado) y migrar el ajuste anterior `fullWidth` a los nuevos niveles
 - actualizar `readme.md`, `agents.md` y el readme de `simple-twitter` para documentar el deslizante de ancho, la versión `0.2.1` y la prueba en Chromium
 - renovar `readme.md` con una presentacion de las extensiones, la privacidad y la instalacion manual en castellano e ingles, y la informacion tecnica resumida en desplegables, con los scripts `scripts/package-all.sh`, `scripts/sign-all.sh` y `scripts/sign-chrome.mjs`
@@ -128,6 +130,8 @@
 - fix `simple-twitter` so the changes apply: the content script waits for `<html>` to exist at `document_start` before writing `data-st`, and the sidebar, right panel, tab and full-width selectors are stronger
 
 #### CHANGED
+- replace the single `simple-twitter` sidebar switch with a compact list of all thirteen items (home, explore, notifications, follow, chat, calls, grok, history, creator studio, articles, premium, profile and more options), with individual visibility per item through the `nh-*` tokens and the `data-st-nav-item` marks, and migrate `hideNavItems` to keep the previous visibility
+- raise the version of `simple-twitter` to `0.2.2` and update `readme.md`, `agents.md` and its readme to document the compact sidebar list
 - replace the `simple-twitter` full-width switch with a 6-position slider (`0` = X's default width to `5` = full width, with 4 intermediate steps that widen the timeline proportionally and centered, keeping the right panel next to it) and migrate the previous `fullWidth` setting to the new levels
 - update `readme.md`, `agents.md` and the `simple-twitter` readme to document the width slider, version `0.2.1` and the Chromium test
 - overhaul `readme.md` with a presentation of the extensions, privacy and manual install in Spanish and English, and the summarized technical information in collapsible sections, with the `scripts/package-all.sh`, `scripts/sign-all.sh` and `scripts/sign-chrome.mjs` scripts

@@ -1,9 +1,10 @@
 /*
  * simple-twitter · estilos de x.com y twitter.com que el navegador aplica desde el manifiesto (sin javascript)
  *
- * content.js escribe en <html> data-st con las piezas activas (wide, w1..w4, navoff, feedoff, navclean,
- * rightoff, tabs, float). wide activa el diseño de ancho completo y w1..w4 le ponen un tope de
- * anchura creciente para los cuatro pasos intermedios; el nivel 0 no lleva wide y deja el ancho de X.
+ * content.js escribe en <html> data-st con las piezas activas (wide, w1..w4, navoff, feedoff,
+ * nh-home..nh-more, rightoff, tabs, float). wide activa el diseño de ancho completo y w1..w4 le
+ * ponen un tope de anchura creciente para los cuatro pasos intermedios; el nivel 0 no lleva wide y
+ * deja el ancho de X. cada nh-* oculta su elemento de la barra lateral izquierda.
  * mark.ts marca los elementos de la web nueva de x (sin data-testid) con atributos data-st-*; los
  * selectores clásicos se conservan para la web antigua.
  *
@@ -200,32 +201,21 @@
   justify-content: center !important;
 }
 
-/* ---------- elementos sobrantes de la barra lateral izquierda ---------- */
+/* ---------- elementos de la barra lateral izquierda (visibilidad individual) ---------- */
 
-:root[data-st~='navclean'] :is(header[role='banner'], [data-st-nav]) :is(
-  a[data-testid='AppTabBar_Explore_Link'],
-  a[data-testid='AppTabBar_Follow_Link'],
-  a[data-testid='premium-signup-tab'],
-  a[data-testid='premium-business-signup-tab'],
-  a[data-testid='vo-signup-tab'],
-  a[data-testid='jobs-tab-item'],
-  a[aria-label='Creator Studio'],
-  a[aria-label='Grok'],
-  a[aria-label='Premium'],
-  a[href*='explore'],
-  a[href*='connect_people'],
-  a[href*='calls'],
-  a[href*='grok'],
-  a[href*='history'],
-  a[href*='studio'],
-  a[href*='articles'],
-  a[href*='premium'],
-  a[href*='verified'],
-  a[href*='settings'],
-  button[data-testid='AppTabBar_More_Menu'],
-  [data-testid='AppTabBar_More_Menu']
-),
-:root[data-st~='navclean'] [data-st-hide-nav] {
+:root[data-st~='nh-home'] [data-st-nav-item='home'],
+:root[data-st~='nh-explore'] [data-st-nav-item='explore'],
+:root[data-st~='nh-notifications'] [data-st-nav-item='notifications'],
+:root[data-st~='nh-follow'] [data-st-nav-item='follow'],
+:root[data-st~='nh-chat'] [data-st-nav-item='chat'],
+:root[data-st~='nh-calls'] [data-st-nav-item='calls'],
+:root[data-st~='nh-grok'] [data-st-nav-item='grok'],
+:root[data-st~='nh-history'] [data-st-nav-item='history'],
+:root[data-st~='nh-studio'] [data-st-nav-item='studio'],
+:root[data-st~='nh-articles'] [data-st-nav-item='articles'],
+:root[data-st~='nh-premium'] [data-st-nav-item='premium'],
+:root[data-st~='nh-profile'] [data-st-nav-item='profile'],
+:root[data-st~='nh-more'] [data-st-nav-item='more'] {
   display: none !important;
 }
 
