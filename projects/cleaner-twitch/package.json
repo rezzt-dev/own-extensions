@@ -1,6 +1,6 @@
 {
   "name": "cleaner-twitch",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "description": "Limpia Twitch: quita menús y botones sobrantes de la barra superior, deja solo los canales recomendados de la portada en 3 columnas, limpia el panel lateral, oculta banners patrocinados, metas y eventos del chat, redondea los avatares y aplica un tema más oscuro.",
   "type": "module",

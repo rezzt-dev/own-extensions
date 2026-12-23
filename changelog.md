@@ -54,6 +54,9 @@
 - corregir `simple-twitter` para que aplique los cambios: el script de contenido espera a que exista `<html>` en `document_start` antes de escribir `data-st` y refuerza los selectores de la barra lateral, el panel derecho, las pestañas y el ancho completo
 
 #### CAMBIOS
+- unificar los iconos de `linkedin-fullwidth`, `simple-twitter`, `github-suite`, `claude-sidebar`, `cleaner-youtube` y `cleaner-twitch` en un mismo estilo minimalista de icono material: fondo oscuro con esquinas redondeadas y el simbolo monocromo de cada plataforma, sin elementos añadidos
+- subir la version de `linkedin-fullwidth` y `github-suite` a `0.1.2`, la de `claude-sidebar` a `0.1.3`, la de `cleaner-youtube` y `cleaner-twitch` a `0.1.6` y la de `simple-twitter` a `0.2.3` por el cambio de iconos
+- actualizar `readme.md`, `agents.md` y los readmes de `cleaner-youtube` y `simple-twitter` con las versiones nuevas
 - cambiar en `simple-twitter` el interruptor unico de la barra lateral por una lista compacta con los trece elementos (inicio, explorar, notificaciones, seguir, chat, llamadas, grok, historia, estudio para crear, articulos, premium, perfil y mas opciones), con visibilidad individual por elemento mediante los tokens `nh-*` y las marcas `data-st-nav-item`, y migrar `hideNavItems` para conservar la visibilidad anterior
 - subir la version de `simple-twitter` a `0.2.2` y actualizar `readme.md`, `agents.md` y su readme para documentar la lista compacta de la barra lateral
 - sustituir el interruptor de ancho completo de `simple-twitter` por un deslizante de 6 posiciones (de `0` = ancho por defecto de X a `5` = ancho completo, con 4 pasos intermedios que ensanchan la cronología de forma proporcional y centrada, manteniendo el panel derecho a su lado) y migrar el ajuste anterior `fullWidth` a los nuevos niveles
@@ -130,6 +133,9 @@
 - fix `simple-twitter` so the changes apply: the content script waits for `<html>` to exist at `document_start` before writing `data-st`, and the sidebar, right panel, tab and full-width selectors are stronger
 
 #### CHANGED
+- unify the icons of `linkedin-fullwidth`, `simple-twitter`, `github-suite`, `claude-sidebar`, `cleaner-youtube` and `cleaner-twitch` in the same minimalist Material icon style: dark rounded background and the monochrome symbol of each platform, with no added elements
+- raise the version of `linkedin-fullwidth` and `github-suite` to `0.1.2`, `claude-sidebar` to `0.1.3`, `cleaner-youtube` and `cleaner-twitch` to `0.1.6` and `simple-twitter` to `0.2.3` for the icon change
+- update `readme.md`, `agents.md` and the `cleaner-youtube` and `simple-twitter` readmes with the new versions
 - replace the single `simple-twitter` sidebar switch with a compact list of all thirteen items (home, explore, notifications, follow, chat, calls, grok, history, creator studio, articles, premium, profile and more options), with individual visibility per item through the `nh-*` tokens and the `data-st-nav-item` marks, and migrate `hideNavItems` to keep the previous visibility
 - raise the version of `simple-twitter` to `0.2.2` and update `readme.md`, `agents.md` and its readme to document the compact sidebar list
 - replace the `simple-twitter` full-width switch with a 6-position slider (`0` = X's default width to `5` = full width, with 4 intermediate steps that widen the timeline proportionally and centered, keeping the right panel next to it) and migrate the previous `fullWidth` setting to the new levels

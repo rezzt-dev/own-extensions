@@ -1,6 +1,6 @@
 # simple-twitter
 
-> **Versión `0.2.2`, sin publicar / unreleased.** Comprobada el 2026-12-22 en Chromium sobre `https://x.com/X` sin sesión; pendiente probar con sesión y con `zreader`: ver [Estado](#estado). / Checked on 2026-12-22 in Chromium on `https://x.com/X` logged out; logged-in and `zreader` tests pending: see [Status](#status).
+> **Versión `0.2.3`, sin publicar / unreleased.** Comprobada el 2026-12-22 en Chromium sobre `https://x.com/X` sin sesión; pendiente probar con sesión y con `zreader`: ver [Estado](#estado). / Checked on 2026-12-22 in Chromium on `https://x.com/X` logged out; logged-in and `zreader` tests pending: see [Status](#status).
 
 ## CASTELLANO
 

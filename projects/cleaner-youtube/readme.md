@@ -1,6 +1,6 @@
 # cleaner-youtube
 
-> **Versión `0.1.5`, sin publicar / unreleased.** Selectores comprobados el 2026-12-21 sin navegador; pendiente de probar en vivo: ver [Estado](#estado). / Selectors checked on 2026-12-21 without a browser; live test pending: see [Status](#status).
+> **Versión `0.1.6`, sin publicar / unreleased.** Selectores comprobados el 2026-12-21 sin navegador; pendiente de probar en vivo: ver [Estado](#estado). / Selectors checked on 2026-12-21 without a browser; live test pending: see [Status](#status).
 
 ## CASTELLANO
 
