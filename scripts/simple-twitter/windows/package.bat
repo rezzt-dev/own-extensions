@@ -1,8 +1,16 @@
 @echo off
-rem compila y genera los .zip instalables en releases\simple-twitter\v-<version>\
+chcp 65001 >nul
+rem compila y genera los .zip instalables en releases\simple-twitter\v-^<version^>\
+rem uso: scripts\simple-twitter\windows\package.bat
 setlocal
-cd /d "%~dp0..\..\..\projects\simple-twitter"
+cd /d "%~dp0..\..\..\projects\simple-twitter" || exit /b 1
 call "%~dp0_common.bat" need_deps || exit /b 1
 call npm run typecheck || exit /b 1
 call npm run package || exit /b 1
-echo paquetes generados en releases\simple-twitter\v-<version>\
+set "VERSION="
+for /f "delims=" %%v in ('node -e "console.log(require(process.argv[1]).version)" ./package.json') do set "VERSION=%%v"
+if defined VERSION (
+  echo paquetes generados en releases\simple-twitter\v-%VERSION%\
+) else (
+  echo paquetes generados en releases\simple-twitter\
+)

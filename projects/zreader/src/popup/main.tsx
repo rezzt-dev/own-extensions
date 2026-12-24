@@ -1,16 +1,20 @@
 import { render, type ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
+  DEFAULT_THEME,
   DEFAULTS,
+  findProfileHost,
   isExcluded,
   loadSettings,
   normalizeHost,
   sanitize,
   saveSettings,
+  themeOf,
   type ScrollbarMode,
   type SelectionMode,
   type Settings,
   type TextCase,
+  type ThemeSettings,
 } from '../shared/settings';
 import { isFontAvailable, listFonts, type FontOption } from './fonts';
 import './popup.css';
@@ -169,28 +173,35 @@ function ColorInput({ id, value, def, onChange }: { id: string; value: string; d
 function App() {
   const [s, setS] = useState<Settings | null>(null);
   const [host, setHost] = useState<string | null>(null);
+  const [editingHost, setEditingHost] = useState<string | null>(null);
   const [granted, setGranted] = useState(true);
   const [fonts, setFonts] = useState<FontOption[]>([]);
   const [status, setStatus] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
   const [newSite, setNewSite] = useState('');
+  const [newProfile, setNewProfile] = useState('');
   const ref = useRef<Settings | null>(null);
   const timer = useRef(0);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    loadSettings().then((v) => {
+    Promise.all([
+      loadSettings(),
+      chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) => (IS_TAB ? null : hostOf(tab?.url))),
+    ]).then(([v, h]) => {
       ref.current = v;
       setS(v);
+      setHost(h);
+      if (h && !isExcluded(h, v.excluded)) {
+        const match = findProfileHost(h, v.profiles);
+        if (match) setEditingHost(match);
+      }
     });
-    chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) => setHost(IS_TAB ? null : hostOf(tab?.url)));
     chrome.permissions.contains({ origins: ['<all_urls>'] }).then(setGranted);
     listFonts().then(setFonts);
   }, []);
 
-  const update = (patch: Partial<Settings>, delay = 150) => {
-    if (!ref.current) return;
-    const next = { ...ref.current, ...patch };
+  const persist = (next: Settings, delay = 150) => {
     ref.current = next;
     setS(next);
     clearTimeout(timer.current);
@@ -198,11 +209,34 @@ function App() {
     else timer.current = window.setTimeout(() => void saveSettings(next), delay);
   };
 
-  const fontOk = useMemo(() => (s ? isFontAvailable(s.fontFamily) : true), [s?.fontFamily, fonts]);
+  const updateGlobal = (patch: Partial<Settings>, delay = 150) => {
+    if (!ref.current) return;
+    persist({ ...ref.current, ...patch }, delay);
+  };
 
-  if (!s) return <main class="app" aria-busy="true" />;
+  const activeProfileHost = s && editingHost && Object.prototype.hasOwnProperty.call(s.profiles, editingHost) ? editingHost : null;
+  const theme: ThemeSettings | null = s ? (activeProfileHost ? s.profiles[activeProfileHost] : s) : null;
+
+  const updateTheme = (patch: Partial<ThemeSettings>, delay = 150) => {
+    if (!ref.current) return;
+    const cur = ref.current;
+    if (activeProfileHost && Object.prototype.hasOwnProperty.call(cur.profiles, activeProfileHost)) {
+      const nextProfile: ThemeSettings = { ...cur.profiles[activeProfileHost], ...patch };
+      persist({ ...cur, profiles: { ...cur.profiles, [activeProfileHost]: nextProfile } }, delay);
+    } else {
+      persist({ ...cur, ...patch }, delay);
+    }
+  };
+
+  const fontOk = useMemo(() => (theme ? isFontAvailable(theme.fontFamily) : true), [theme?.fontFamily, fonts]);
+
+  if (!s || !theme) return <main class="app" aria-busy="true" />;
 
   const excluded = host ? isExcluded(host, s.excluded) : false;
+  const matchedProfileHost = host ? findProfileHost(host, s.profiles) : null;
+  const profileHosts = Object.keys(s.profiles).sort();
+  const refTheme: ThemeSettings = activeProfileHost ? s : DEFAULT_THEME;
+
   const flash = (msg: string) => {
     setStatus(msg);
     window.setTimeout(() => setStatus(''), 2500);
@@ -211,15 +245,43 @@ function App() {
   const toggleSite = () => {
     if (!host) return;
     const list = excluded ? s.excluded.filter((e) => !(host === e || host.endsWith(`.${e}`))) : [...s.excluded, host];
-    update({ excluded: list }, 0);
+    updateGlobal({ excluded: list }, 0);
+  };
+
+  const createOrEditProfile = (rawHost: string) => {
+    const h = normalizeHost(rawHost);
+    if (!h) {
+      flash(t('siteInvalid'));
+      return false;
+    }
+    if (!Object.prototype.hasOwnProperty.call(s.profiles, h)) {
+      updateGlobal({ profiles: { ...s.profiles, [h]: themeOf(s) } }, 0);
+      flash(t('profileCreated', h));
+    }
+    setEditingHost(h);
+    return true;
+  };
+
+  const deleteProfile = (target: string) => {
+    if (!Object.prototype.hasOwnProperty.call(s.profiles, target)) return;
+    const nextProfiles = { ...s.profiles };
+    delete nextProfiles[target];
+    updateGlobal({ profiles: nextProfiles }, 0);
+    if (editingHost === target) setEditingHost(null);
+    flash(t('profileDeleted'));
   };
 
   const addSite = (e: Event) => {
     e.preventDefault();
     const h = normalizeHost(newSite);
     if (!h) return flash(t('siteInvalid'));
-    if (!s.excluded.includes(h)) update({ excluded: [...s.excluded, h] }, 0);
+    if (!s.excluded.includes(h)) updateGlobal({ excluded: [...s.excluded, h] }, 0);
     setNewSite('');
+  };
+
+  const addProfileForm = (e: Event) => {
+    e.preventDefault();
+    if (createOrEditProfile(newProfile)) setNewProfile('');
   };
 
   const exportJson = () => {
@@ -253,6 +315,7 @@ function App() {
       const next = sanitize(raw);
       ref.current = next;
       setS(next);
+      if (editingHost && !Object.prototype.hasOwnProperty.call(next.profiles, editingHost)) setEditingHost(null);
       await saveSettings(next);
       flash(t('imported'));
     } catch {
@@ -268,11 +331,24 @@ function App() {
       return;
     }
     setConfirmReset(false);
-    update({ ...DEFAULTS, excluded: s.excluded, enabled: s.enabled }, 0);
-    flash(t('resetDone'));
+    if (activeProfileHost) {
+      updateGlobal({ profiles: { ...s.profiles, [activeProfileHost]: themeOf(s) } }, 0);
+      flash(t('profileResetDone'));
+    } else {
+      updateGlobal({ ...DEFAULTS, excluded: s.excluded, profiles: s.profiles, enabled: s.enabled }, 0);
+      flash(t('resetDone'));
+    }
   };
 
   const off = !s.enabled;
+  const siteState = () => {
+    if (off) return { cls: 'state is-off', text: t('stateOff') };
+    if (excluded) return { cls: 'state is-off', text: t('stateExcluded') };
+    if (matchedProfileHost === host) return { cls: 'state is-profile', text: t('stateProfile') };
+    if (matchedProfileHost) return { cls: 'state is-profile', text: t('stateProfileParent', matchedProfileHost) };
+    return { cls: 'state', text: t('stateOn') };
+  };
+  const st = host ? siteState() : null;
 
   return (
     <main class={`app${IS_TAB ? ' is-tab' : ''}${s.textCase !== 'none' ? ` case-${s.textCase}` : ''}`}>
@@ -285,7 +361,7 @@ function App() {
           type="button"
           class={`pill${s.enabled ? ' pill-primary' : ''}`}
           aria-pressed={s.enabled}
-          onClick={() => update({ enabled: !s.enabled }, 0)}
+          onClick={() => updateGlobal({ enabled: !s.enabled }, 0)}
         >
           {s.enabled ? t('on') : t('off')}
         </button>
@@ -310,7 +386,7 @@ function App() {
           <p class="host mono" title={host ?? ''}>
             {host ?? t('siteUnavailable')}
           </p>
-          {host && <p class={`state${excluded || off ? ' is-off' : ''}`}>{off ? t('stateOff') : excluded ? t('stateExcluded') : t('stateOn')}</p>}
+          {st && <p class={st.cls}>{st.text}</p>}
         </div>
         {host && (
           <button type="button" class="pill" onClick={toggleSite}>
@@ -319,82 +395,121 @@ function App() {
         )}
       </section>
 
+      {activeProfileHost ? (
+        <div class="scope scope-profile">
+          <div class="scope-info">
+            <p class="eyebrow">{t('editingProfile')}</p>
+            <p class="scope-host mono" title={activeProfileHost}>
+              {activeProfileHost}
+            </p>
+          </div>
+          <div class="scope-actions">
+            <button type="button" class="pill pill-sm" onClick={() => setEditingHost(null)}>
+              {t('scopeGlobal')}
+            </button>
+            <button type="button" class="pill pill-sm pill-ghost" onClick={() => deleteProfile(activeProfileHost)}>
+              {t('deleteProfile')}
+            </button>
+          </div>
+        </div>
+      ) : (
+        host &&
+        !excluded && (
+          <div class="scope">
+            <div class="seg" role="tablist" aria-label={t('currentSite')}>
+              <button type="button" role="tab" aria-selected="true" class="seg-btn">
+                {t('scopeGlobal')}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="seg-btn"
+                onClick={() => createOrEditProfile(matchedProfileHost ?? host)}
+              >
+                {matchedProfileHost ? t('scopeSite') : t('createProfile')}
+              </button>
+            </div>
+          </div>
+        )
+      )}
+
       <div class={off ? 'dim' : ''}>
         <Section title={t('colors')}>
           <Row label={t('changeColors')} id="ce">
-            <Switch id="ce" checked={s.colorsEnabled} onChange={(v) => update({ colorsEnabled: v }, 0)} />
+            <Switch id="ce" checked={theme.colorsEnabled} onChange={(v) => updateTheme({ colorsEnabled: v }, 0)} />
           </Row>
-          <div class={s.colorsEnabled ? '' : 'dim'}>
+          <div class={theme.colorsEnabled ? '' : 'dim'}>
             <Row label={t('background')} id="bg">
-              <ColorInput id="bg" value={s.background} def={DEFAULTS.background} onChange={(v) => update({ background: v })} />
+              <ColorInput id="bg" value={theme.background} def={refTheme.background} onChange={(v) => updateTheme({ background: v })} />
             </Row>
             <Row label={t('text')} id="fg">
-              <ColorInput id="fg" value={s.text} def={DEFAULTS.text} onChange={(v) => update({ text: v })} />
+              <ColorInput id="fg" value={theme.text} def={refTheme.text} onChange={(v) => updateTheme({ text: v })} />
             </Row>
             <Row label={t('selection')} id="sel">
               <Segmented<SelectionMode>
                 id="sel"
-                value={s.selectionMode}
+                value={theme.selectionMode}
                 options={[
                   { value: 'auto', label: t('auto') },
                   { value: 'custom', label: t('custom') },
                 ]}
-                onChange={(v) => update({ selectionMode: v }, 0)}
+                onChange={(v) => updateTheme({ selectionMode: v }, 0)}
               />
             </Row>
-            {s.selectionMode === 'custom' && (
+            {theme.selectionMode === 'custom' && (
               <Row label={t('selectionColor')} id="selc">
-                <ColorInput id="selc" value={s.selection} def={DEFAULTS.selection} onChange={(v) => update({ selection: v })} />
+                <ColorInput id="selc" value={theme.selection} def={refTheme.selection} onChange={(v) => updateTheme({ selection: v })} />
               </Row>
             )}
             <Row label={t('scrollbar')} id="sb">
               <Segmented<ScrollbarMode>
                 id="sb"
-                value={s.scrollbarMode}
+                value={theme.scrollbarMode}
                 options={[
                   { value: 'native', label: t('native') },
                   { value: 'auto', label: t('auto') },
                   { value: 'custom', label: t('custom') },
                 ]}
-                onChange={(v) => update({ scrollbarMode: v }, 0)}
+                onChange={(v) => updateTheme({ scrollbarMode: v }, 0)}
               />
             </Row>
-            {s.scrollbarMode === 'custom' && (
+            {theme.scrollbarMode === 'custom' && (
               <Row label={t('scrollbarColor')} id="sbc">
-                <ColorInput id="sbc" value={s.scrollbar} def={DEFAULTS.scrollbar} onChange={(v) => update({ scrollbar: v })} />
+                <ColorInput id="sbc" value={theme.scrollbar} def={refTheme.scrollbar} onChange={(v) => updateTheme({ scrollbar: v })} />
               </Row>
             )}
             <Row label={t('styleControls')} id="sc">
-              <Switch id="sc" checked={s.styleControls} onChange={(v) => update({ styleControls: v }, 0)} />
+              <Switch id="sc" checked={theme.styleControls} onChange={(v) => updateTheme({ styleControls: v }, 0)} />
             </Row>
             <Row label={t('hideBackdrops')} id="hb">
-              <Switch id="hb" checked={s.hideBackdrops} onChange={(v) => update({ hideBackdrops: v }, 0)} />
+              <Switch id="hb" checked={theme.hideBackdrops} onChange={(v) => updateTheme({ hideBackdrops: v }, 0)} />
             </Row>
           </div>
         </Section>
 
         <Section title={t('font')}>
           <Row label={t('changeFont')} id="fe">
-            <Switch id="fe" checked={s.fontEnabled} onChange={(v) => update({ fontEnabled: v }, 0)} />
+            <Switch id="fe" checked={theme.fontEnabled} onChange={(v) => updateTheme({ fontEnabled: v }, 0)} />
           </Row>
           <Row
             label={t('fontName')}
             id="ff"
             hint={
-              s.fontEnabled &&
-              s.fontFamily && <span class={fontOk ? 'ok' : 'warn'}>{fontOk ? t('fontInstalled') : t('fontMissing')}</span>
+              theme.fontEnabled &&
+              theme.fontFamily && <span class={fontOk ? 'ok' : 'warn'}>{fontOk ? t('fontInstalled') : t('fontMissing')}</span>
             }
           >
             <input
               type="text"
               class="field"
               list="font-list"
-              value={s.fontFamily}
-              disabled={!s.fontEnabled}
+              value={theme.fontFamily}
+              disabled={!theme.fontEnabled}
               spellcheck={false}
               aria-labelledby="ff-label"
-              style={{ fontFamily: `"${s.fontFamily}", var(--font)` }}
-              onInput={(e) => update({ fontFamily: e.currentTarget.value.replace(/["'\\;{}<>]/g, '').slice(0, 100) }, 500)}
+              style={{ fontFamily: `"${theme.fontFamily}", var(--font)` }}
+              onInput={(e) => updateTheme({ fontFamily: e.currentTarget.value.replace(/["'\\;{}<>]/g, '').slice(0, 100) }, 500)}
             />
             <datalist id="font-list">
               {fonts.map((f) => (
@@ -409,27 +524,82 @@ function App() {
                 min="0"
                 max="1"
                 step="0.1"
-                value={s.textStroke}
+                value={theme.textStroke}
                 aria-labelledby="ts-label"
-                onInput={(e) => update({ textStroke: Number(e.currentTarget.value) })}
+                onInput={(e) => updateTheme({ textStroke: Number(e.currentTarget.value) })}
               />
-              <output class="mono">{s.textStroke.toFixed(1)}</output>
+              <output class="mono">{theme.textStroke.toFixed(1)}</output>
             </div>
           </Row>
           <Row label={t('textCase')} id="tc">
             <Segmented<TextCase>
               id="tc"
-              value={s.textCase}
+              value={theme.textCase}
               options={[
                 { value: 'none', label: 'Aa', title: t('caseNone'), raw: true },
                 { value: 'lower', label: 'abc', title: t('caseLower'), raw: true },
                 { value: 'upper', label: 'ABC', title: t('caseUpper'), raw: true },
               ]}
-              onChange={(v) => update({ textCase: v }, 0)}
+              onChange={(v) => updateTheme({ textCase: v }, 0)}
             />
           </Row>
         </Section>
       </div>
+
+      <Section title={t('siteProfiles')} aside={<span class="count mono">{profileHosts.length}</span>}>
+        <form class="add" onSubmit={addProfileForm}>
+          <input
+            type="text"
+            class="field mono"
+            placeholder="twitch.tv"
+            value={newProfile}
+            aria-label={t('addProfile')}
+            spellcheck={false}
+            onInput={(e) => setNewProfile(e.currentTarget.value)}
+          />
+          <button type="submit" class="pill">
+            {t('add')}
+          </button>
+        </form>
+        {profileHosts.length === 0 ? (
+          <p class="empty">{t('noProfiles')}</p>
+        ) : (
+          <ul class="sites">
+            {profileHosts.map((h) => {
+              const p = s.profiles[h];
+              const active = activeProfileHost === h;
+              return (
+                <li key={h} class={active ? 'is-active' : ''}>
+                  <button
+                    type="button"
+                    class="site-pick mono"
+                    title={t('editProfile', h)}
+                    onClick={() => setEditingHost(active ? null : h)}
+                  >
+                    {h}
+                  </button>
+                  <div class="profile-item-actions">
+                    <span
+                      class="site-badge"
+                      title={p.colorsEnabled ? p.background : t('off')}
+                      style={{ backgroundColor: p.colorsEnabled ? p.background : 'transparent' }}
+                    />
+                    <button
+                      type="button"
+                      class="icon-btn"
+                      aria-label={t('removeProfile', h)}
+                      title={t('removeProfile', h)}
+                      onClick={() => deleteProfile(h)}
+                    >
+                      <CloseIcon />
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Section>
 
       <Section title={t('excludedSites')} aside={<span class="count mono">{s.excluded.length}</span>}>
         <form class="add" onSubmit={addSite}>
@@ -458,7 +628,7 @@ function App() {
                   class="icon-btn"
                   aria-label={t('removeSite', h)}
                   title={t('removeSite', h)}
-                  onClick={() => update({ excluded: s.excluded.filter((e) => e !== h) }, 0)}
+                  onClick={() => updateGlobal({ excluded: s.excluded.filter((e) => e !== h) }, 0)}
                 >
                   <CloseIcon />
                 </button>

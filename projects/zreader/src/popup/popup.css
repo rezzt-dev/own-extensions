@@ -216,6 +216,65 @@ input {
   color: var(--text-2);
 }
 
+.state.is-profile {
+  color: var(--highlight);
+}
+
+/* ---------- selector de ambito (global / perfil) ---------- */
+
+.scope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--ink10);
+  background: var(--surface);
+}
+
+.scope-profile {
+  border-left: 3px solid var(--highlight);
+}
+
+.scope-info {
+  min-width: 0;
+}
+
+.scope-host {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--highlight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scope-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.pill-sm {
+  min-height: 26px;
+  padding: 4px 10px;
+  font-size: 10px;
+  letter-spacing: 0.9px;
+}
+
+.pill-ghost {
+  border-color: var(--ink20);
+  color: var(--text-2);
+}
+
+.pill-ghost:hover {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--ink-on);
+}
+
 /* ---------- secciones y filas ---------- */
 
 .dim {
@@ -547,6 +606,43 @@ input[type='range']::-moz-range-thumb {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.sites li.is-active {
+  border-left: 2px solid var(--highlight);
+  background: var(--panel-hover);
+}
+
+.site-pick {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.site-pick:hover {
+  color: var(--highlight);
+}
+
+.profile-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.site-badge {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 1px solid var(--ink20);
 }
 
 .empty {

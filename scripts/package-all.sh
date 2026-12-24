@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # genera los .zip instalables de las extensiones en releases/<nombre>/v-<version>/ sin firmar nada
 # uso (desde cualquier ruta):
-#   scripts/package-all.sh                  todas las extensiones: .zip de chrome y de firefox
-#   scripts/package-all.sh --chrome         solo el .zip de chrome de todas las extensiones
+#   scripts/package-all.sh                        todas las extensiones: .zip de chrome y de firefox
+#   scripts/package-all.sh --chrome               solo el .zip de chrome de todas las extensiones
 #   scripts/package-all.sh --chrome zreader ...   solo el .zip de chrome de las indicadas
-#   scripts/package-all.sh zreader ...      .zip de chrome y de firefox de las indicadas
+#   scripts/package-all.sh zreader ...            .zip de chrome y de firefox de las indicadas
 # la version sale de projects/<nombre>/package.json; no necesita credenciales
-set -u
+set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 projects="$root/projects"
@@ -44,19 +44,32 @@ else
   done
 fi
 
+read_version() {
+  node -e 'console.log(require(process.argv[1]).version)' "$1/package.json"
+}
+
+ensure_deps() {
+  if [ ! -f node_modules/.package-lock.json ] || [ ! -d node_modules/esbuild ] || [ ! -d node_modules/typescript ] || [ ! -d node_modules/web-ext ]; then
+    echo "instalando dependencias..."
+    npm install --no-audit --no-fund
+  fi
+}
+
 failed=()
 for name in "${names[@]}"; do
   echo
   echo "=== $name ==="
   cwd="$projects/$name"
-  version="$(node -p "require('$cwd/package.json').version")"
+  version="$(read_version "$cwd")"
   outDir="$root/releases/$name/v-$version"
   if [ "$chrome_only" -eq 1 ]; then
     if (
-      cd "$cwd" || exit 1
-      mkdir -p "$outDir" || exit 1
-      node tools/build.mjs chrome || exit 1
-      node tools/bin.mjs web-ext build -s dist/chrome -a "$outDir" -n "$name-chrome-$version.zip" -o || exit 1
+      cd "$cwd"
+      ensure_deps
+      npm run typecheck
+      mkdir -p "$outDir"
+      node tools/build.mjs chrome
+      node tools/bin.mjs web-ext build -s dist/chrome -a "$outDir" -n "$name-chrome-$version.zip" -o
     ); then
       echo "paquete generado en releases/$name/v-$version/"
     else
@@ -65,8 +78,10 @@ for name in "${names[@]}"; do
     fi
   else
     if (
-      cd "$cwd" || exit 1
-      npm run package || exit 1
+      cd "$cwd"
+      ensure_deps
+      npm run typecheck
+      npm run package
     ); then
       echo "paquetes generados en releases/$name/v-$version/"
     else

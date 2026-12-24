@@ -7,10 +7,11 @@
 //   CHROME_EXT_REFRESH_TOKEN refresh token con alcance chromewebstore
 //   CHROME_EXT_PUBLISHER_ID  publisher id (uuid) del Chrome Web Store
 //   CHROME_EXT_ID_<NOMBRE>   id de la extension (guiones bajos; por ejemplo CHROME_EXT_ID_CLEANER_TWITCH)
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadEnv } from './check-env.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const name = process.argv[2];
@@ -28,16 +29,6 @@ if (!existsSync(pkgFile)) {
 const pkg = JSON.parse(readFileSync(pkgFile, 'utf8'));
 const version = pkg.version;
 
-// carga projects/.env sin sobrescribir lo que ya este en el entorno
-function loadEnv() {
-  const file = path.join(repo, 'projects', '.env');
-  if (!existsSync(file)) return;
-  for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
-    if (!m || line.trimStart().startsWith('#')) continue;
-    process.env[m[1]] ??= m[2].replace(/^(['"])(.*)\1$/, '$2');
-  }
-}
 loadEnv();
 
 const clientId = process.env.CHROME_EXT_API_KEY;
@@ -69,6 +60,7 @@ const zipFile = path.join(outDir, `${name}-chrome-${version}.zip`);
 
 if (!existsSync(zipFile)) {
   console.log(`[chrome] no existe ${path.relative(repo, zipFile)}: se genera`);
+  mkdirSync(outDir, { recursive: true });
   const build = spawnSync(process.execPath, ['tools/build.mjs', 'chrome'], { stdio: 'inherit', cwd: projectDir });
   if (build.status !== 0) process.exit(build.status ?? 1);
   const pack = spawnSync(

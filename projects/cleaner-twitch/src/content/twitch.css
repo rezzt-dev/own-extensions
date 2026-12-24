@@ -234,7 +234,8 @@
 
 /* ---------- tema oscuro a juego con zreader (paleta Better Dark Dev) ---------- */
 
-:root[data-ct~='dark'] {
+:root[data-ct~='dark'],
+:root[data-ct~='dark'] .tw-root--theme-dark {
   --ct-bg: #080808;
   --ct-surface: #0d0d0d;
   --ct-panel: #101010;
@@ -283,9 +284,11 @@
   --zrfg--color-text-overlay-alt: #929292 !important;
   --zrbd--color-border-base: rgb(238 238 238 / 0.1) !important;
   --zrbd--color-border-alt: rgb(238 238 238 / 0.2) !important;
+  --zrbg--color-fill-base: #0d0d0d !important;
 }
 
-:root[data-ct~='dark'] :is(html, body, #root, .root, .tw-root--theme-dark) {
+:root[data-ct~='dark'],
+:root[data-ct~='dark'] :is(body, #root, .root, .tw-root--theme-dark) {
   background-color: var(--ct-bg) !important;
   color: var(--ct-text) !important;
 }

@@ -1,5 +1,6 @@
 import type { Settings } from '../shared/settings';
 import { formatColor, hslToRgb, luminance, mix, parseColor, rgbToHsl, type HSLA, type RGBA } from './color';
+import { siteCompatCss } from './site-compat';
 
 export type Kind = 'bg' | 'fg' | 'bd';
 
@@ -136,10 +137,14 @@ const BACKDROP_IMG = ['fondo', 'background', 'wallpaper', 'backdrop', '/bg.', '/
   .join(',');
 
 /** Estilos base de baja prioridad: el resto de reglas de la pagina se superponen. */
-export function buildBase(s: Settings, p: Palette): string {
+export function buildBase(s: Settings, p: Palette, host = ''): string {
   const font = fontCss(s);
   const out: string[] = [];
-  if (s.colorsEnabled) out.push(...colorBase(s, p));
+  if (s.colorsEnabled) {
+    out.push(...colorBase(s, p));
+    const compat = siteCompatCss(host);
+    if (compat) out.push(compat);
+  }
   if (font) out.push(`:where(html){font-family:${font}}`);
   if (font && s.styleControls) out.push(`:where(input,textarea,select,button){font-family:inherit}`);
   if (s.textStroke > 0) out.push(`:root{-webkit-text-stroke-width:${s.textStroke}px}`);

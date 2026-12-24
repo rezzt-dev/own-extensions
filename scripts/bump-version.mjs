@@ -14,7 +14,14 @@ export function next(version) {
   return `${major}.${minor}.${patch}`;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+const isMain = () => {
+  if (!process.argv[1]) return false;
+  const a = path.resolve(process.argv[1]);
+  const b = path.resolve(fileURLToPath(import.meta.url));
+  return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
+};
+
+if (isMain()) {
   const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const root = process.cwd();
   const file = path.join(root, 'package.json');

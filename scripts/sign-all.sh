@@ -11,7 +11,7 @@
 #   firefox: WEB_EXT_API_KEY, WEB_EXT_API_SECRET
 #   chrome:  CHROME_EXT_API_KEY, CHROME_EXT_API_SECRET, CHROME_EXT_REFRESH_TOKEN,
 #            CHROME_EXT_PUBLISHER_ID y CHROME_EXT_ID_<NOMBRE> por extension
-set -u
+set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 projects="$root/projects"
@@ -55,35 +55,33 @@ else
   done
 fi
 
-if [ -f "$projects/.env" ]; then
-  set -a
-  # shellcheck disable=SC1091
-  source "$projects/.env"
-  set +a
-fi
-
 if [ "$do_firefox" -eq 1 ]; then
-  if [ -z "${WEB_EXT_API_KEY:-}" ] || [ -z "${WEB_EXT_API_SECRET:-}" ]; then
-    echo "error: faltan WEB_EXT_API_KEY y WEB_EXT_API_SECRET (entorno o projects/.env)" >&2
-    exit 1
-  fi
+  node "$root/scripts/check-env.mjs" WEB_EXT_API_KEY WEB_EXT_API_SECRET
 fi
 if [ "$do_chrome" -eq 1 ]; then
-  if [ -z "${CHROME_EXT_API_KEY:-}" ] || [ -z "${CHROME_EXT_API_SECRET:-}" ]; then
-    echo "error: faltan CHROME_EXT_API_KEY y CHROME_EXT_API_SECRET (entorno o projects/.env)" >&2
-    exit 1
-  fi
+  node "$root/scripts/check-env.mjs" CHROME_EXT_API_KEY CHROME_EXT_API_SECRET
 fi
+
+read_version() {
+  node -e 'console.log(require(process.argv[1]).version)' "$1/package.json"
+}
+
+ensure_deps() {
+  if [ ! -f node_modules/.package-lock.json ] || [ ! -d node_modules/esbuild ] || [ ! -d node_modules/typescript ] || [ ! -d node_modules/web-ext ]; then
+    echo "instalando dependencias..."
+    npm install --no-audit --no-fund
+  fi
+}
 
 failed=()
 for name in "${names[@]}"; do
   cwd="$projects/$name"
-  version="$(node -p "require('$cwd/package.json').version")"
+  version="$(read_version "$cwd")"
 
   if [ "$do_firefox" -eq 1 ]; then
     echo
     echo "=== $name (firefox) ==="
-    if (cd "$cwd" && npm run sign:firefox); then
+    if (cd "$cwd" && ensure_deps && npm run sign:firefox); then
       echo "xpi firmado en releases/$name/v-$version/"
     else
       echo "error al firmar $name para firefox" >&2
@@ -94,7 +92,7 @@ for name in "${names[@]}"; do
   if [ "$do_chrome" -eq 1 ]; then
     echo
     echo "=== $name (chrome) ==="
-    if node "$root/scripts/sign-chrome.mjs" "$name"; then
+    if (cd "$cwd" && ensure_deps) && node "$root/scripts/sign-chrome.mjs" "$name"; then
       echo "zip subido y publicado en Chrome Web Store ($name v$version)"
     else
       echo "error al firmar $name para chrome" >&2

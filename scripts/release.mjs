@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, readdir, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadEnv } from './check-env.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = process.cwd();
@@ -28,17 +29,6 @@ function run(args) {
   if (res.status !== 0) process.exit(res.status ?? 1);
 }
 const webExt = (...args) => run([path.join(root, 'tools/bin.mjs'), 'web-ext', ...args]);
-
-// carga projects/.env sin sobrescribir lo que ya este en el entorno
-function loadEnv() {
-  const file = path.join(repo, 'projects', '.env');
-  if (!existsSync(file)) return;
-  for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
-    if (!m || line.trimStart().startsWith('#')) continue;
-    process.env[m[1]] ??= m[2].replace(/^(['"])(.*)\1$/, '$2');
-  }
-}
 
 await mkdir(outDir, { recursive: true });
 

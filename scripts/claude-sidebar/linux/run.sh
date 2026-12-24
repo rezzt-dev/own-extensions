@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# abre un navegador de pruebas con la extension cargada (se recarga al recompilar)
+# abre un navegador de pruebas con la extensión cargada (se recarga al recompilar)
 # uso: scripts/claude-sidebar/linux/run.sh [firefox|chrome]
 # para chrome puede indicarse el ejecutable con la variable CHROME_PATH
 source "$(dirname "$0")/_common.sh"

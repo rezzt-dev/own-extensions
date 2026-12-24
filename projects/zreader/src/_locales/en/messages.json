@@ -27,13 +27,78 @@
     "message": "This page can't be modified"
   },
   "stateOn": {
-    "message": "Theme applied"
+    "message": "Using default settings"
+  },
+  "stateProfile": {
+    "message": "Custom profile active"
+  },
+  "stateProfileParent": {
+    "message": "Using profile for $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
   },
   "stateOff": {
     "message": "Extension turned off"
   },
   "stateExcluded": {
     "message": "Excluded: showing the original design"
+  },
+  "scopeGlobal": {
+    "message": "Default"
+  },
+  "scopeSite": {
+    "message": "This site"
+  },
+  "createProfile": {
+    "message": "Create profile"
+  },
+  "editingProfile": {
+    "message": "Editing profile"
+  },
+  "deleteProfile": {
+    "message": "Delete"
+  },
+  "profileCreated": {
+    "message": "Profile created for $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileDeleted": {
+    "message": "Profile deleted: using default settings"
+  },
+  "profileResetDone": {
+    "message": "Profile matched to default settings"
+  },
+  "siteProfiles": {
+    "message": "Site profiles"
+  },
+  "addProfile": {
+    "message": "Add site profile"
+  },
+  "editProfile": {
+    "message": "Edit profile for $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeProfile": {
+    "message": "Delete profile for $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "noProfiles": {
+    "message": "No site profiles yet: all sites use the default settings."
   },
   "include": {
     "message": "Include"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# abre un navegador de pruebas con la extension cargada (se recarga al recompilar)
-# uso: scripts/linux/run.sh [firefox|chrome]
+# abre un navegador de pruebas con la extensión cargada (se recarga al recompilar)
+# uso: scripts/zreader/linux/run.sh [firefox|chrome]
 # para chrome puede indicarse el ejecutable con la variable CHROME_PATH
 source "$(dirname "$0")/_common.sh"
 TARGET="${1:-firefox}"

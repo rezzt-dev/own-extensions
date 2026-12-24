@@ -88,7 +88,10 @@ export class Engine {
   private loaded = document.readyState === 'complete';
   private onReady: (() => void) | null = null;
 
-  constructor(private readonly settings: Settings) {
+  constructor(
+    private readonly settings: Settings,
+    private readonly isSubframe = false,
+  ) {
     this.ctx = {
       palette: new Palette(settings.background, settings.text),
       colors: settings.colorsEnabled,
@@ -107,7 +110,7 @@ export class Engine {
     this.onReady = onReady;
     const de = document.documentElement;
     ensureLayerOrder();
-    this.base.textContent = buildBase(this.settings, this.ctx.palette);
+    this.base.textContent = buildBase(this.settings, this.ctx.palette, location.hostname);
     de.append(this.base, this.inline);
     this.observer = new MutationObserver((recs) => this.onMutations(recs));
     this.observe(document);
@@ -161,7 +164,7 @@ export class Engine {
   // durante la carga inicial, mientras se descargan hojas externas, se fuerza la paleta
   // en toda la pagina para que no se vea ningun fotograma con los colores originales
   private updateHold(): void {
-    const on = this.holding > 0 && !this.stopped && this.ctx.colors;
+    const on = this.holding > 0 && !this.stopped && this.ctx.colors && !this.isSubframe;
     if (on && !this.hold.isConnected) {
       this.hold.textContent = buildHold(this.ctx.palette);
       if (this.base.isConnected) this.base.before(this.hold);

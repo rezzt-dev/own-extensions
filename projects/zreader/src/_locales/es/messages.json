@@ -27,13 +27,78 @@
     "message": "Esta página no se puede modificar"
   },
   "stateOn": {
-    "message": "Tema aplicado"
+    "message": "Usando configuración por defecto"
+  },
+  "stateProfile": {
+    "message": "Perfil propio activo"
+  },
+  "stateProfileParent": {
+    "message": "Usando el perfil de $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
   },
   "stateOff": {
     "message": "Extensión desactivada"
   },
   "stateExcluded": {
     "message": "Excluido: se muestra el diseño original"
+  },
+  "scopeGlobal": {
+    "message": "Global"
+  },
+  "scopeSite": {
+    "message": "Este sitio"
+  },
+  "createProfile": {
+    "message": "Crear perfil"
+  },
+  "editingProfile": {
+    "message": "Editando perfil"
+  },
+  "deleteProfile": {
+    "message": "Eliminar"
+  },
+  "profileCreated": {
+    "message": "Perfil creado para $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileDeleted": {
+    "message": "Perfil eliminado: usará los ajustes por defecto"
+  },
+  "profileResetDone": {
+    "message": "Perfil igualado a los ajustes globales"
+  },
+  "siteProfiles": {
+    "message": "Perfiles por web"
+  },
+  "addProfile": {
+    "message": "Añadir perfil de sitio"
+  },
+  "editProfile": {
+    "message": "Editar perfil de $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeProfile": {
+    "message": "Eliminar perfil de $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "noProfiles": {
+    "message": "Ningún perfil creado: todas las webs usan los ajustes globales."
   },
   "include": {
     "message": "Incluir"

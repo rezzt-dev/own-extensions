@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# abre un navegador de pruebas (perfil temporal) con la extension cargada en linkedin; se recarga al recompilar
+# abre un navegador de pruebas con la extensión cargada (se recarga al recompilar)
 # uso: scripts/linkedin-fullwidth/linux/run.sh [firefox|chrome]
 # para chrome puede indicarse el ejecutable con la variable CHROME_PATH
 source "$(dirname "$0")/_common.sh"
 TARGET="${1:-firefox}"
-START_URL="https://www.linkedin.com/feed/"
 check_target "$TARGET"
 need_deps
+START_URL="https://www.linkedin.com/feed/"
 [ -f "dist/$TARGET/manifest.json" ] || node tools/build.mjs "$TARGET"
 if [ "$TARGET" = "chrome" ]; then
   if [ -n "${CHROME_PATH:-}" ]; then
