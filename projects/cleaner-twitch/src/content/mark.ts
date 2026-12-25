@@ -22,6 +22,8 @@ const HOME_TITLE_SEL = `${HEADING_SEL}, [class*="shelf" i] [class*="title" i], [
 
 const KEEP_HOME_RE =
   /canales en directo que (?:podr[ií]an gustarte|te podr[ií]an gustar)|live channels we think you.?ll like/i;
+// sin sesión iniciada la sección equivalente se titula de otra forma
+const KEEP_HOME_GUEST_RE = /^(?:en directo en twitch|live on twitch)$/i;
 const SIDE_HIDE_RE = /^(?:canales en directo|live channels|categor[ií]as recomendadas|recommended categories)\b/i;
 const FOLLOWED_RE = /^(?:canales que sigo|canales seguidos|followed channels)\b/i;
 const SHOW_MORE_RE = /^(?:mostrar|ver)\s+m[aá]s\b|^show\s+more\b/i;
@@ -29,7 +31,10 @@ const MAX_HOME_MORE = 4;
 const MAX_SIDE_MORE = 2;
 const SPONSOR_RE = /presentado por|patrocinado|sponsored by|sponsored|advertisement|publicidad/i;
 const PROMO_ATTR_RE = /prime-offers|prime-sub-upsell|promo-banner|sponsored|sponsor|channel-skin/i;
-const GOAL_TITLE_RE = /^(?:metas de\b|metas del canal\b|objetivo plus\b|stream goals?\b|channel goals?\b)/i;
+const GOAL_TITLE_RE = /^(?:metas? de\b|metas? del canal\b|.{1,40}['’]s? (?:stream |channel )?goals?$|objetivo plus\b|stream goals?\b|channel goals?\b)/i;
+// tarjetas y títulos de directos: su texto lo escribe el streamer y puede decir «subs» o «bits»
+const STREAM_TEXT_SEL =
+  '[data-ct-card], article, .shelf-card__impression-wrapper, [data-a-target="stream-title"], [data-a-target^="preview-card"]';
 const DONATE_RE = /suscrib|suscrip|subscribe|subscription|regalar|gift|bits|cheer|dona|donat|subs\b/i;
 const KEEP_CONTROL_RE = /seguir|siguiendo|follow|following|notific|compartir|share|guardar|save/i;
 
@@ -217,8 +222,37 @@ function clickShowMore(
   btn.setAttribute('data-ct-clicked', '');
   state.count = count;
   state.clicks++;
+  if (state === homeMore) dropNextFocus(scope);
   btn.click();
   return true;
+}
+
+// al cargar más, Twitch mueve el foco a la primera tarjeta nueva: le dibuja un marco y desplaza la
+// página. si la pulsación fue nuestra y el usuario no ha tocado nada, se deshacen las dos cosas
+function dropNextFocus(scope: Element): void {
+  const events = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+  const scrolls: [Element, number][] = [];
+  for (let p: Element | null = scope; p; p = parentOf(p)) {
+    if (p.scrollHeight > p.clientHeight) scrolls.push([p, p.scrollTop]);
+  }
+  const stop = () => {
+    window.clearTimeout(timer);
+    document.removeEventListener('focusin', onFocus, true);
+    for (const name of events) document.removeEventListener(name, stop, true);
+  };
+  const onFocus = (e: FocusEvent) => {
+    const el = e.target;
+    stop();
+    if (!(el instanceof HTMLElement) || !scope.contains(el)) return;
+    el.blur();
+    // el navegador desplaza la página después de este evento
+    requestAnimationFrame(() => {
+      for (const [box, top] of scrolls) box.scrollTop = top;
+    });
+  };
+  const timer = window.setTimeout(stop, 3000);
+  document.addEventListener('focusin', onFocus, true);
+  for (const name of events) document.addEventListener(name, stop, true);
 }
 
 const countLinks = (scope: Element) => scope.querySelectorAll('a[href]').length;
@@ -245,6 +279,10 @@ function markSideNav(): void {
     if (!SIDE_HIDE_RE.test(labelOf(h))) continue;
     addHide(sideContainer(h, nav), 'side');
   }
+  // si no queda ninguna sección visible (por ejemplo, sin sesión), el panel no reserva su hueco
+  const sections = Array.from(nav.querySelectorAll('.side-nav-section'));
+  nav.toggleAttribute('data-ct-empty', sections.length > 0 && sections.every((x) => !!x.closest('[data-ct-hide~="side"]')));
+
   // los canales seguidos se muestran todos, también los inactivos, sin tener que pulsar «Mostrar más»
   const followed = heads.find((h) => FOLLOWED_RE.test(labelOf(h)));
   if (followed) {
@@ -283,8 +321,11 @@ function hideSiblingsUp(keep: Element, main: Element): void {
 
 function markGrid(keep: Element): void {
   const cards = Array.from(keep.querySelectorAll<Element>(CARD_SEL));
-  if (cards.length < 3) return;
-  let grid: Element | null = cards[0];
+  if (!cards.length) return;
+  // la fila de tarjetas de Twitch; si cambia de nombre, el ancestro común de todas ellas
+  const tower = cards[0].closest('.tw-tower');
+  if (!tower && cards.length < 3) return;
+  let grid: Element | null = tower && keep.contains(tower) ? tower : cards[0];
   while (grid && !cards.every((c) => grid!.contains(c))) {
     const up: Element | null = parentOf(grid);
     if (!up || up === keep.parentElement) break;
@@ -314,26 +355,29 @@ function markHome(): void {
   const main = document.querySelector<HTMLElement>('main, [data-a-target="home-page"]');
   if (!main) return;
   const heads = Array.from(main.querySelectorAll<HTMLElement>(HOME_TITLE_SEL));
-  const title = heads.find((h) => KEEP_HOME_RE.test(labelOf(h)));
+  const title =
+    heads.find((h) => KEEP_HOME_RE.test(labelOf(h))) || heads.find((h) => KEEP_HOME_GUEST_RE.test(labelOf(h)));
   if (!title) return;
 
-  // el primer ancestro que contiene las tarjetas es la sección que se conserva
+  // el primer ancestro con alguna tarjeta es la sección que se conserva. no se exige un mínimo:
+  // con la sección a medio cargar se acabaría eligiendo el contenedor de todas las secciones
   let keep: Element = title;
   let node: Element | null = title;
   while (node) {
     const p: Element | null = parentOf(node);
     if (!p || p === main || p === document.body) break;
-    if (p.querySelectorAll(CARD_SEL).length >= 3) {
+    if (p.querySelector(CARD_SEL)) {
+      // la tarjeta es de otra sección: la nuestra aún no ha cargado las suyas
+      if (Array.from(p.querySelectorAll(HEADING_SEL)).some((h) => h !== title && !h.closest(CARD_SEL) && !h.closest('article'))) return;
       keep = p;
       break;
     }
     node = p;
   }
-  if (keep === title) {
-    let cur: Element | null = title;
-    while (cur && cur.parentElement && cur.parentElement !== main && cur.parentElement !== document.body) cur = cur.parentElement;
-    if (cur) keep = cur;
-  }
+  if (keep === title) return;
+
+  const previous = document.querySelector('[data-ct-keep]');
+  if (previous && previous !== keep) clearHome();
 
   keep.setAttribute('data-ct-keep', '');
   hideTitle(title, keep);
@@ -357,6 +401,14 @@ function markHome(): void {
       if (p.querySelectorAll(CARD_SEL).length >= 1) break;
     }
     if (box && box !== main && box !== keep && !box.contains(keep)) addHide(box, 'home');
+  }
+}
+
+// al salir de la portada se quitan sus marcas: Twitch no recarga la página y puede reutilizar nodos
+function clearHome(): void {
+  for (const el of Array.from(document.querySelectorAll('[data-ct-hide~="home"]'))) clearHide(el, 'home');
+  for (const name of ['data-ct-title', 'data-ct-keep', 'data-ct-grid', 'data-ct-gridwrap']) {
+    for (const el of Array.from(document.querySelectorAll(`[${name}]`))) el.removeAttribute(name);
   }
 }
 
@@ -443,7 +495,7 @@ function markDonations(): void {
   const scope = document.body;
   for (const el of Array.from(scope.querySelectorAll<HTMLElement>('a[href], button, [role="button"]'))) {
     if (el.closest('.top-nav, .side-nav')) continue;
-    if (inSkip(el)) continue;
+    if (inSkip(el) || el.closest(STREAM_TEXT_SEL)) continue;
     const label = labelOf(el);
     if (!label || label.length > 90 || !DONATE_RE.test(label)) continue;
     if (KEEP_CONTROL_RE.test(label)) continue;
@@ -467,11 +519,17 @@ function markGoals(): void {
     if (inSkip(h)) continue;
     const text = labelOf(h);
     if (text.length > 80 || !GOAL_TITLE_RE.test(text)) continue;
+    // en «Acerca de» las metas van en una columna propia: se oculta solo su bloque
+    const column = h.closest('.about-section__actions');
+    if (column) {
+      addHide(Array.from(column.children).find((c) => c.contains(h)) || null, 'goal');
+      continue;
+    }
     let box: Element = h;
     let node: Element | null = h;
     for (let i = 0; i < 6 && node; i++) {
       const p: Element | null = parentOf(node);
-      if (!p || p === scope || p === document.body) break;
+      if (!p || p === scope || p === document.body || p.querySelector('.about-section__panel')) break;
       box = p;
       if (p.querySelector('[role="progressbar"], progress, [class*="progress" i]')) break;
       node = p;
@@ -553,6 +611,7 @@ export class Marker {
     if (s.donations) markDonations();
     if (s.goals) markGoals();
     const path = location.pathname;
-    if (s.homeOnly && (path === '/' || path === '')) markHome();
+    if (path !== '/' && path !== '') clearHome();
+    else if (s.homeOnly) markHome();
   }
 }

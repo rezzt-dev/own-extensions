@@ -1,6 +1,6 @@
 # cleaner-twitch
 
-> **Versión `0.1.4`, sin publicar / unreleased.** Selectores revisados el 2026-12-22 contra el CSS servido por Twitch, sin navegador; pendiente de probar en vivo: ver [Estado](#estado). / Selectors checked on 2026-12-22 against Twitch's served CSS, without a browser; live test pending: see [Status](#status).
+> **Versión `0.1.7`, sin publicar / unreleased.** Comprobada el 2026-12-25 en Chromium con Twitch real sin sesión; pendiente con sesión iniciada y en Firefox: ver [Estado](#estado). / Checked on 2026-12-25 in Chromium against live Twitch, signed out; signed-in and Firefox tests pending: see [Status](#status).
 
 ## CASTELLANO
 
@@ -17,6 +17,7 @@ Extensión para Chrome y Firefox que **limpia Twitch**: quita los menús y boton
 | Banners patrocinados, promociones y tarjetas patrocinadas | Toda la web | Banners patrocinados |
 | Suscribirse, regalar una suscripción, comprar bits y los avisos de descuento de subs y bits | Página del canal | Botones de suscripción y bits |
 | Metas del streamer y «objetivo plus» | Página del canal | Metas del streamer |
+| Huecos y desajustes de la página del canal: «Acerca de» alineado con el avatar y a todo el ancho, etiqueta «En directo» del ancho del avatar y botones en el mismo borde | Página del canal | Proporciones del canal |
 | Línea de separación entre cada mensaje | Chat | Separadores del chat |
 | Avisos y eventos del chat: suscripciones, regalos, raids, anuncios, tren del hype y banners de eventos | Chat | Eventos y avisos del chat |
 | Avatares redondos; pasan a cuadrados con las esquinas redondeadas | Toda la web | Avatares cuadrados |
@@ -31,6 +32,7 @@ Extensión para Chrome y Firefox que **limpia Twitch**: quita los menús y boton
 src/
 ├── content/
 │   ├── twitch.css  estilos y selectores de Twitch; los aplica el navegador desde el manifiesto
+│   ├── light-base.css  variables oscuras de Twitch para las cuentas con tema claro
 │   ├── mark.ts     marca con data-ct-* lo que depende del texto o de la estructura
 │   └── index.ts    escribe data-ct en <html> con las piezas activas (≈1 kB)
 ├── rules.json      reglas estáticas de declarativeNetRequest que bloquean telemetría y anuncios
@@ -48,7 +50,7 @@ src/
 - **Tarjetas de directos:** `mark.ts` marca cada tarjeta con `data-ct-card` a partir del enlace del canal (`preview-card-channel-link`); dentro de ella se ocultan la categoría (`preview-card-game-link` y enlaces a `/directory/game/` o `/directory/category/`) y las etiquetas (`tw-tag` y sus contenedores).
 - **Chat:** cada línea de mensaje recibe un borde inferior y un pequeño margen; los avisos del sistema (`user-notice-line`), el tren del hype, los banners de eventos (`community-highlight`) y los anuncios se ocultan.
 - **Avatares y miniaturas:** las imágenes de perfil (incluidas las de `jtv_user_pictures`, `profile_image-` y `user-default-pictures`) y sus envoltorios pasan de círculo a cuadrado con `border-radius: 7px`; las miniaturas de los directos (`previews-ttv`, tarjetas de vista previa y elementos `thumbnail`) llevan `border-radius: 8px`.
-- **Tema oscuro:** se redefine la paleta de Twitch (`#080808`, `#0d0d0d`, `#101010`, `#181818`, texto `#eeeeee`/`#929292` y bordes de tinta al 10 %) con `!important`, y también las variables `--zrbg--*`, `--zrfg--*` y `--zrbd--*` que crea `zreader`, para que ambos temas coincidan. No se toca la fuente, ni las miniaturas, ni los badges, ni el reproductor.
+- **Tema oscuro:** se redefine la paleta de Twitch (`#080808`, `#0d0d0d`, `#101010`, `#181818`, texto `#eeeeee`/`#c4c4c4`/`#929292` y bordes de tinta al 10 %) con `!important`, y también las variables `--zrbg--*`, `--zrfg--*` y `--zrbd--*` que crea `zreader`, para que ambos temas coincidan. No se toca la fuente, ni las miniaturas, ni los badges, ni el reproductor.
 - **Rendimiento:** un único `MutationObserver` sobre `<html>`, como mucho una pasada por fotograma, sin `setInterval`; ignora los cambios del chat, del reproductor y de los avisos flotantes. Además, el interruptor de rendimiento quita el `backdrop-filter` de la cabecera, acorta transiciones y usa `content-visibility: auto` en las tarjetas.
 - **Red:** `rules.json` es una hoja de reglas estáticas de `declarativeNetRequest`. Bloquea la telemetría de Twitch (`spade.twitch.tv`, `countess.twitch.tv`, `client-event-reporter.twitch.tv`) y los dominios de anuncios y analítica (`amazon-adsystem.com`, `doubleclick.net`, `googlesyndication.com`). No bloquea los dominios de vídeo (`ttvnw.net`, `usher.ttvnw.net`, `playlist.ttvnw.net`, `hls.ttvnw.net`). Los anuncios insertados dentro del propio vídeo no se pueden quitar solo con bloqueo de red. El popup activa o apaga la hoja con `updateEnabledRulesets`.
 - **Sin sondeos ni fondo:** no hay página de fondo, ni `setInterval`, y la extensión no hace peticiones de red propias. Los selectores están aislados por pieza en un único fichero (`twitch.css`) con la fecha de comprobación.
@@ -94,7 +96,7 @@ Desde esta carpeta también sirven `npm run build`, `npm run dev`, `npm run type
 
 ### Estado
 
-- Selectores escritos y revisados el 2026-12-22 contra el CSS servido por Twitch y atributos conocidos de su interfaz, sin navegador. `TODO(owner)`: probar en un perfil temporal en inicio, canal y chat, con y sin `zreader`, y anotar la fecha en [`src/content/twitch.css`](src/content/twitch.css).
+- Comprobada el 2026-12-25 en Chromium con Twitch real, sin sesión y con los temas claro y oscuro de Twitch: portada, directorio, canal en directo y canal desconectado, entre 1150 y 1900 px de ancho. `TODO(owner)`: probar con sesión iniciada (canales seguidos, notificaciones), en Firefox y junto a `zreader`, y anotar la fecha en [`src/content/twitch.css`](src/content/twitch.css).
 - Twitch cambia los nombres de sus elementos a menudo: si algo no se oculta, el bloque afectado está aislado en `twitch.css` o en su función de `mark.ts`.
 - `package-lock.json` se crea con el primer `setup`; las versiones de desarrollo son las mismas que en `zreader` y `cleaner-youtube`.
 
@@ -115,6 +117,7 @@ A Chrome and Firefox extension that **cleans up Twitch**: it removes the extra m
 | Sponsored banners, promotions and sponsored cards | Whole site | Sponsored banners |
 | Subscribe, gift a subscription, buy Bits and the subs and Bits discount notices | Channel page | Subscription and Bits buttons |
 | Streamer goals and “Plus goal” | Channel page | Streamer goals |
+| Gaps and misalignments on the channel page: “About” aligned with the avatar and at full width, “Live” label as wide as the avatar and buttons on the same edge | Channel page | Channel proportions |
 | Separator line between each message | Chat | Chat dividers |
 | Chat notices and events: subscriptions, gifts, raids, announcements, hype train and event banners | Chat | Chat events and notices |
 | Round avatars; they become squares with rounded corners | Whole site | Square avatars |
@@ -129,6 +132,7 @@ A Chrome and Firefox extension that **cleans up Twitch**: it removes the extra m
 src/
 ├── content/
 │   ├── twitch.css  Twitch styles and selectors; applied by the browser from the manifest
+│   ├── light-base.css  Twitch's dark variables for accounts on the light theme
 │   ├── mark.ts     marks elements that depend on text or structure with data-ct-*
 │   └── index.ts    writes data-ct on <html> with the active parts (≈1 kB)
 ├── rules.json      declarativeNetRequest static rules that block telemetry and ads
@@ -146,7 +150,7 @@ src/
 - **Stream cards:** `mark.ts` marks each card with `data-ct-card` from its channel link (`preview-card-channel-link`); inside it, the category (`preview-card-game-link` and links to `/directory/game/` or `/directory/category/`) and tags (`tw-tag` and their containers) are hidden.
 - **Chat:** every message line gets a bottom border and a small margin; system notices (`user-notice-line`), the hype train, event banners (`community-highlight`) and announcements are hidden.
 - **Avatars and thumbnails:** profile images (including `jtv_user_pictures`, `profile_image-` and `user-default-pictures`) and their wrappers go from circular to square with `border-radius: 7px`; stream thumbnails (`previews-ttv`, preview cards and `thumbnail` elements) use `border-radius: 8px`.
-- **Dark theme:** Twitch's palette (`#080808`, `#0d0d0d`, `#101010`, `#181818`, text `#eeeeee`/`#929292` and 10 % ink borders) is overridden with `!important`, along with the `--zrbg--*`, `--zrfg--*` and `--zrbd--*` variables created by `zreader`, so both themes match. Font, thumbnails, badges and the player are not touched.
+- **Dark theme:** Twitch's palette (`#080808`, `#0d0d0d`, `#101010`, `#181818`, text `#eeeeee`/`#c4c4c4`/`#929292` and 10 % ink borders) is overridden with `!important`, along with the `--zrbg--*`, `--zrfg--*` and `--zrbd--*` variables created by `zreader`, so both themes match. Font, thumbnails, badges and the player are not touched.
 - **Performance:** a single `MutationObserver` on `<html>`, at most one pass per frame, no `setInterval`; it ignores chat, player and tooltip changes. In addition, the performance switch removes the header `backdrop-filter`, shortens transitions and uses `content-visibility: auto` on cards.
 - **Network:** `rules.json` is a `declarativeNetRequest` static ruleset. It blocks Twitch telemetry (`spade.twitch.tv`, `countess.twitch.tv`, `client-event-reporter.twitch.tv`) and the ads and analytics domains (`amazon-adsystem.com`, `doubleclick.net`, `googlesyndication.com`). It does not block the video domains (`ttvnw.net`, `usher.ttvnw.net`, `playlist.ttvnw.net`, `hls.ttvnw.net`). Ads stitched into the video stream cannot be removed by network blocking alone. The popup enables or disables the ruleset with `updateEnabledRulesets`.
 - **No polling, no background:** no background page, no `setInterval`, and the extension makes no network requests of its own. Selectors are isolated per feature in one file (`twitch.css`) with the check date.
@@ -176,6 +180,6 @@ Requirements: Node.js 20 or later. The scripts live in [`scripts/cleaner-twitch/
 
 ### Status
 
-- Selectors written and reviewed on 2026-12-22 against Twitch's served CSS and known interface attributes, without a browser. `TODO(owner)`: test in a temporary profile on the home page, a channel and the chat, with and without `zreader`, and record the date in [`src/content/twitch.css`](src/content/twitch.css).
+- Checked on 2026-12-25 in Chromium against live Twitch, signed out and with Twitch's light and dark themes: home page, directory, live channel and offline channel, between 1150 and 1900 px wide. `TODO(owner)`: test signed in (followed channels, notifications), on Firefox and next to `zreader`, and record the date in [`src/content/twitch.css`](src/content/twitch.css).
 - Twitch changes its element names often: if something is not hidden, the affected block is isolated in `twitch.css` or in its `mark.ts` function.
 - `package-lock.json` is created by the first `setup`; the development versions are the same as in `zreader` and `cleaner-youtube`.

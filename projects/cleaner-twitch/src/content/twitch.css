@@ -2,7 +2,7 @@
  * cleaner-twitch · estilos de www.twitch.tv que el navegador aplica desde el manifiesto (sin javascript)
  *
  * content.js escribe en <html> data-ct con las piezas activas (topbar, side, home, promos,
- * donations, goals, chat-lines, chat-clean, avatar, dark, perf) y marca con data-ct-* los
+ * donations, goals, layout, chat-lines, chat-clean, avatar, dark, perf) y marca con data-ct-* los
  * elementos que dependen del texto o de la estructura de Twitch (portada, panel lateral,
  * barra superior, banners, donaciones y metas). todo va bajo ese atributo: con la extensión
  * apagada, Twitch se ve exactamente igual.
@@ -13,10 +13,12 @@
  * que su tema y este no se pisen. no se cambia la fuente ni se recolorean miniaturas, badges
  * ni el reproductor.
  *
- * los selectores se revisaron el 2026-12-22 contra el css servido por Twitch y atributos
- * conocidos, sin navegador; pendiente de comprobar en vivo y anotar la fecha (TODO(owner)).
+ * comprobado el 2026-12-25 en Chromium con Twitch real sin sesión (portada, directorio, canal en
+ * directo y desconectado); pendiente con sesión iniciada y en Firefox (TODO(owner)).
  * Twitch cambia estos nombres a menudo: cada bloque está aislado por pieza.
  */
+
+@import './light-base.css';
 
 /* ---------- barra superior: siguiendo, explorar, más, iconos y promociones ---------- */
 
@@ -55,6 +57,16 @@
   display: none !important;
 }
 
+/* sin secciones visibles el panel no deja una columna vacía */
+:root[data-ct~='side'] .side-nav[data-ct-empty] {
+  display: none !important;
+}
+
+/* el primer título visible no se mete debajo de la flecha de plegar */
+:root[data-ct~='side'] .side-nav--expanded .side-nav-header {
+  padding-right: 28px !important;
+}
+
 /* ---------- tarjetas de directos: sin categoría ni etiquetas ---------- */
 
 :root[data-ct~='cardmeta'] [data-ct-card] :is(
@@ -73,7 +85,12 @@
   a[href*='/directory/category/']
 ),
 :root[data-ct~='cardmeta'] [data-ct-card] :is(p, div, span):has(> a[data-a-target='preview-card-game-link']:only-child),
-:root[data-ct~='cardmeta'] [data-ct-card] :is(div, p):has(> .tw-tag) {
+:root[data-ct~='cardmeta'] [data-ct-card] :is(div, p):has(.tw-tag):not(:has(a[data-a-target='preview-card-channel-link'], img, video)) {
+  display: none !important;
+}
+
+/* categoría y etiquetas van detrás del enlace del canal; Twitch reserva su alto antes de cargarlas */
+:root[data-ct~='cardmeta'] [data-ct-grid] a[data-a-target='preview-card-channel-link'] ~ div {
   display: none !important;
 }
 
@@ -111,6 +128,11 @@
   margin-right: 0 !important;
 }
 
+/* las tarjetas ya se separan con la rejilla: se quita el margen inferior propio de la fila */
+:root[data-ct~='home'] [data-ct-grid] div:has(> div > article) {
+  padding-bottom: 8px !important;
+}
+
 /* ---------- banners patrocinados y promociones ---------- */
 
 :root[data-ct~='promos'] :is(
@@ -143,7 +165,8 @@
   a[href*='/bits?'],
   .prime-offers,
   .prime-offers__pill,
-  [data-test-selector='prime-sub-upsell']
+  [data-test-selector='prime-sub-upsell'],
+  .chat-room__content > div:has([class*='bitsLeaderboard' i]):not(:has(.chat-scrollable-area__message-container, .chat-input))
 ) {
   display: none !important;
 }
@@ -159,6 +182,84 @@
   [class*='stream-goal' i]
 ) {
   display: none !important;
+}
+
+/* ---------- canal: proporciones y alineación ---------- */
+
+/* «acerca de» empieza donde el avatar y ocupa el ancho del canal, no 1200 px centrados */
+:root[data-ct~='layout'] .about-section {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+:root[data-ct~='layout'] .about-section__panel {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+/* la columna de metas no reserva su hueco si todo su contenido está oculto */
+:root[data-ct~='layout'][data-ct~='goals']
+  .about-section
+  > div:has(> .about-section__actions > [data-ct-hide~='goal']):not(:has(> .about-section__actions > :not([data-ct-hide~='goal']))) {
+  display: none !important;
+}
+
+/* la etiqueta «en directo» mide lo mismo que el avatar cuadrado y sigue su esquina */
+:root[data-ct~='layout'][data-ct~='avatar'] #live-channel-stream-information .tw-avatar + div:has(.tw-channel-status-text-indicator) {
+  inset: auto 0 0 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+:root[data-ct~='layout'][data-ct~='avatar']
+  #live-channel-stream-information
+  .tw-avatar
+  + div
+  :is(div:has(.tw-channel-status-text-indicator), .tw-channel-status-text-indicator) {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 0 7px 7px !important;
+}
+
+:root[data-ct~='layout'][data-ct~='avatar'] #live-channel-stream-information .tw-avatar + div .tw-channel-status-text-indicator {
+  overflow: hidden !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+:root[data-ct~='layout'][data-ct~='avatar'] #live-channel-stream-information .tw-avatar + div .tw-channel-status-text-indicator * {
+  font-size: 10px !important;
+  line-height: 16px !important;
+  letter-spacing: 0 !important;
+}
+
+/* sin los botones de suscripción, seguir y notificaciones llegan al mismo borde que la fila inferior */
+:root[data-ct~='layout'][data-ct~='donations']
+  [data-target='channel-header-right']
+  > div:has(> div > [data-ct-hide~='donation']):not(:has(> div > :not([data-ct-hide~='donation']))) {
+  display: none !important;
+}
+
+:root[data-ct~='layout'] .metadata-layout__support > [class*='metadata-layout__secondary-button-spacing']:not(:has(button, a)) {
+  display: none !important;
+}
+
+/* espectadores, tiempo, compartir y más opciones en una sola línea aunque el título sea largo */
+@media (min-width: 1100px) {
+  :root[data-ct~='layout']
+    #live-channel-stream-information
+    div:has([data-a-target='stream-title'])
+    + div:has([data-a-target='animated-channel-viewers-count']) {
+    flex: none !important;
+  }
+
+  :root[data-ct~='layout'] #live-channel-stream-information div:has(> div > button[data-a-target='share-button']) {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+  }
 }
 
 /* ---------- chat: separador entre mensajes ---------- */
@@ -209,6 +310,11 @@
   border-radius: 7px !important;
 }
 
+/* aros que recortan el avatar en círculo en la cabecera del canal desconectado */
+:root[data-ct~='avatar'] [class*='halo' i]:has(.tw-avatar) {
+  border-radius: 9px !important;
+}
+
 /* ---------- miniaturas de los directos con las esquinas redondeadas ---------- */
 
 :root[data-ct~='thumbs'] :is(
@@ -243,8 +349,8 @@
   --ct-input: #0c0c0c;
   --ct-row: #0c0c0c;
   --ct-text: #eeeeee;
-  --ct-text-2: #929292;
-  --ct-text-3: #585858;
+  --ct-text-2: #c4c4c4;
+  --ct-text-3: #929292;
   --ct-border: rgb(238 238 238 / 0.1);
   --ct-border-strong: rgb(238 238 238 / 0.2);
 
@@ -259,12 +365,14 @@
   --color-background-button-secondary-default: #181818 !important;
   --color-background-button-secondary-hover: #222222 !important;
   --color-text-base: #eeeeee !important;
-  --color-text-alt: #929292 !important;
-  --color-text-alt-2: #585858 !important;
+  --color-text-alt: #c4c4c4 !important;
+  --color-text-alt-2: #929292 !important;
   --color-text-overlay: #eeeeee !important;
-  --color-text-overlay-alt: #929292 !important;
+  --color-text-overlay-alt: #c4c4c4 !important;
   --color-border-base: rgb(238 238 238 / 0.1) !important;
   --color-border-alt: rgb(238 238 238 / 0.2) !important;
+  --color-border-input: rgb(238 238 238 / 0.2) !important;
+  --color-border-input-hover: rgb(238 238 238 / 0.4) !important;
   --color-fill-base: #0d0d0d !important;
 
   /* variables adaptadas que genera zreader al procesar las hojas de Twitch */
@@ -278,12 +386,14 @@
   --zrbg--color-background-button-secondary-default: #181818 !important;
   --zrbg--color-background-button-secondary-hover: #222222 !important;
   --zrfg--color-text-base: #eeeeee !important;
-  --zrfg--color-text-alt: #929292 !important;
-  --zrfg--color-text-alt-2: #585858 !important;
+  --zrfg--color-text-alt: #c4c4c4 !important;
+  --zrfg--color-text-alt-2: #929292 !important;
   --zrfg--color-text-overlay: #eeeeee !important;
-  --zrfg--color-text-overlay-alt: #929292 !important;
+  --zrfg--color-text-overlay-alt: #c4c4c4 !important;
   --zrbd--color-border-base: rgb(238 238 238 / 0.1) !important;
   --zrbd--color-border-alt: rgb(238 238 238 / 0.2) !important;
+  --zrbd--color-border-input: rgb(238 238 238 / 0.2) !important;
+  --zrbd--color-border-input-hover: rgb(238 238 238 / 0.4) !important;
   --zrbg--color-fill-base: #0d0d0d !important;
 }
 
@@ -327,6 +437,11 @@
   border-color: var(--ct-border) !important;
 }
 
+/* el marco del cuadro del chat es una sombra interior del contenedor: el editor no debe taparla */
+:root[data-ct~='dark'] .chat-wysiwyg-input-box :is(.chat-input, [data-a-target='chat-input'], [contenteditable='true']) {
+  background-color: transparent !important;
+}
+
 :root[data-ct~='dark'] :is(.modal__content, [role='dialog'], [data-a-target='modal']) {
   background-color: var(--ct-panel) !important;
   border-color: var(--ct-border) !important;
@@ -353,7 +468,7 @@
 
 :root[data-ct~='perf'] :is([data-ct-grid] > *, [data-a-target='preview-card'], .tw-media-card) {
   content-visibility: auto;
-  contain-intrinsic-size: auto 320px;
+  contain-intrinsic-block-size: auto 320px;
 }
 
 :root[data-ct~='perf'] :is(.top-nav *, .side-nav *, [data-ct-grid] > *) {

@@ -14,6 +14,8 @@ export interface Settings {
   donations: boolean;
   /** oculta las metas del streamer y el objetivo plus */
   goals: boolean;
+  /** ajusta anchos, alineación y etiqueta de directo de la página del canal */
+  channelLayout: boolean;
   /** pone una línea de separación entre los mensajes del chat */
   chatDividers: boolean;
   /** oculta avisos y banners de eventos del chat (tren del hype, suscripciones, raids…) */
@@ -39,6 +41,7 @@ export const DEFAULTS: Readonly<Settings> = Object.freeze({
   promos: true,
   donations: true,
   goals: true,
+  channelLayout: true,
   chatDividers: true,
   chatEvents: true,
   squareAvatars: true,
@@ -63,6 +66,7 @@ export function sanitize(raw: unknown): Settings {
     promos: bool(r.promos, DEFAULTS.promos),
     donations: bool(r.donations, DEFAULTS.donations),
     goals: bool(r.goals, DEFAULTS.goals),
+    channelLayout: bool(r.channelLayout, DEFAULTS.channelLayout),
     chatDividers: bool(r.chatDividers, DEFAULTS.chatDividers),
     chatEvents: bool(r.chatEvents, DEFAULTS.chatEvents),
     squareAvatars: bool(r.squareAvatars, DEFAULTS.squareAvatars),
@@ -98,6 +102,7 @@ export function tokensFor(s: Settings): string {
   if (s.promos) out.push('promos');
   if (s.donations) out.push('donations');
   if (s.goals) out.push('goals');
+  if (s.channelLayout) out.push('layout');
   if (s.chatDividers) out.push('chat-lines');
   if (s.chatEvents) out.push('chat-clean');
   if (s.squareAvatars) out.push('avatar');

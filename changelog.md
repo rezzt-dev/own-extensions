@@ -5,6 +5,7 @@
 ### CASTELLANO
 
 #### NUEVO
+- añadir a `cleaner-twitch` el ajuste «proporciones del canal», activado por defecto: «acerca de» ocupa todo el ancho alineado con el avatar, la etiqueta «en directo» mide lo mismo que el avatar, los botones y contadores comparten borde y, en pantallas anchas, los datos del directo se mantienen en una linea
 - añadir a `zreader` perfiles por web: cada dominio puede tener sus propios ajustes de tema (fondo, texto, fuente, contraste, seleccion, barra de desplazamiento y demas), que se crean, editan, eliminan o igualan a los globales desde el popup y se heredan al dominio padre mas especifico; los sitios sin perfil usan la configuracion global
 - añadir al popup de `zreader` el selector de ambito (global o este sitio), la lista de perfiles con muestra de color, el aviso de perfil propio activo y la indicacion de cuando se usa el perfil de un dominio padre
 - subir la version de `zreader` a `0.2.3` por los perfiles por web y la compatibilidad con marcos superpuestos
@@ -46,6 +47,9 @@
 - añadir `release.sh` y `release.bat` en `scripts/<nombre>/{linux,windows}/` que encadenan `typecheck`, `lint:firefox`, `package` y `sign:firefox`; el de `zreader` sube antes la version si la actual ya esta publicada
 
 #### CORREGIDO
+- corregir en `cleaner-twitch` la portada: ya no se encoge ni se desplaza sola al cargar mas canales, las filas tienen la misma altura, tambien funciona sin sesion iniciada y sus marcas se retiran al navegar a otra pagina
+- corregir en `cleaner-twitch` el tema oscuro: textos secundarios legibles, bordes de los campos sin cortes y compatibilidad con el tema claro de twitch
+- corregir en `cleaner-twitch` las metas del canal que no se ocultaban, el avatar recortado de los canales desconectados, el hueco del panel lateral vacio, el primer titulo del panel tapado por la flecha de plegar y los directos ocultos por llevar «subs» o «bits» en el titulo
 - corregir en `zreader` los iframes superpuestos de extensiones de Twitch (`*.ext-twitch.tv`): no se inyecta el estilo de respaldo ni el tema en marcos transparentes y se fuerza fondo transparente y esquema de color normal en los iframes de superposicion, para no tapar el video con capas negras o grises; en subframes el fallback solo se aplica tras conocer los ajustes
 - corregir en `cleaner-twitch` el tema oscuro para que las variables se apliquen tambien en `.tw-root--theme-dark`, rellene el fondo de la barra superior con `--zrbg--color-fill-base` y aplique el fondo al `body` en lugar de a `html`
 - corregir el diseño de los niveles intermedios de ancho de `simple-twitter`: la cronología crece de forma proporcional entre los 600 px por defecto y el ancho disponible, el conjunto queda centrado y el panel derecho conserva su anchura a su lado en lugar de estirarse y dejar huecos
@@ -59,6 +63,8 @@
 - corregir `simple-twitter` para que aplique los cambios: el script de contenido espera a que exista `<html>` en `document_start` antes de escribir `data-st` y refuerza los selectores de la barra lateral, el panel derecho, las pestañas y el ancho completo
 
 #### CAMBIOS
+- subir la version de `cleaner-twitch` a `0.1.7` y ocultar tambien la tabla de mayores donantes del chat con el ajuste de suscripcion y bits
+- actualizar `readme.md`, `agents.md` y el readme de `cleaner-twitch` con la version `0.1.7`, el ajuste nuevo y el estado de las pruebas
 - añadir `scripts/check-env.mjs` para cargar y validar las variables de `projects/.env` sin sobrescribir el entorno ni imprimir valores, y usarlo en `scripts/release.mjs`, `scripts/sign-chrome.mjs`, `scripts/release-all.sh`, `scripts/sign-all.sh` y en los scripts `release` y `sign-firefox` de cada extension
 - normalizar los scripts de linux y windows de todas las extensiones: mensajes en castellano con sus tildes, `set -euo pipefail` en bash, `chcp 65001` y saltos de linea CRLF en windows, comprobacion de la version de node y de que `esbuild`, `typescript` y `web-ext` estan instalados, lectura de la version con node y ejecucion de `build` en las release
 - corregir la deteccion de ejecucion principal de `scripts/bump-version.mjs` y `scripts/check-env.mjs` para que las rutas de windows no distingan mayusculas
@@ -92,6 +98,7 @@
 ### ENGLISH
 
 #### ADDED
+- add the “channel proportions” setting to `cleaner-twitch`, on by default: “about” takes the full width aligned with the avatar, the “live” label is as wide as the avatar, buttons and counters share the same edge and, on wide screens, the stream details stay on one line
 - add per-site profiles to `zreader`: each domain can have its own theme settings (background, text, font, contrast, selection, scrollbar and the rest), which can be created, edited, deleted or matched to the global ones from the popup and are inherited by the most specific parent domain; sites without a profile use the global settings
 - add to the `zreader` popup a scope selector (global or this site), the profile list with a color swatch, the active custom profile notice and an indication when a parent domain profile is used
 - raise the `zreader` version to `0.2.3` for the per-site profiles and the overlay frame compatibility
@@ -133,6 +140,9 @@
 - add `release.sh` and `release.bat` under `scripts/<name>/{linux,windows}/` chaining `typecheck`, `lint:firefox`, `package` and `sign:firefox`; the `zreader` one first raises the version if the current one is already published
 
 #### FIXED
+- fix the `cleaner-twitch` home page: it no longer shrinks or scrolls by itself when loading more channels, rows have the same height, it also works signed out and its marks are removed when navigating to another page
+- fix the `cleaner-twitch` dark theme: readable secondary text, unbroken input borders and support for twitch's light theme
+- fix in `cleaner-twitch` the channel goals that were not hidden, the clipped avatar on offline channels, the gap left by an empty side panel, the first panel heading covered by the collapse arrow, and streams hidden for having “subs” or “bits” in their title
 - fix in `zreader` the overlay iframes of Twitch extensions (`*.ext-twitch.tv`): the fallback style and the theme are not injected into transparent frames, and transparent background and normal color scheme are forced on the overlay iframes so they do not cover the video with black or grey layers; in subframes the fallback is only applied once the settings are known
 - fix in `cleaner-twitch` the dark theme so the variables also apply to `.tw-root--theme-dark`, fill the top bar background with `--zrbg--color-fill-base` and apply the background to `body` instead of `html`
 - fix the intermediate width levels of `simple-twitter`: the timeline grows proportionally between the default 600 px and the available width, the whole layout stays centered and the right panel keeps its width next to it instead of stretching and leaving gaps
@@ -146,6 +156,8 @@
 - fix `simple-twitter` so the changes apply: the content script waits for `<html>` to exist at `document_start` before writing `data-st`, and the sidebar, right panel, tab and full-width selectors are stronger
 
 #### CHANGED
+- raise the version of `cleaner-twitch` to `0.1.7` and also hide the top gifters board in the chat with the subscription and bits setting
+- update `readme.md`, `agents.md` and the `cleaner-twitch` readme with version `0.1.7`, the new setting and the testing status
 - add `scripts/check-env.mjs` to load and validate the variables from `projects/.env` without overriding the environment or printing values, and use it in `scripts/release.mjs`, `scripts/sign-chrome.mjs`, `scripts/release-all.sh`, `scripts/sign-all.sh` and in the `release` and `sign-firefox` scripts of every extension
 - normalize the Linux and Windows scripts of every extension: Spanish messages with their accents, `set -euo pipefail` in bash, `chcp 65001` and CRLF line endings on Windows, checks for the Node version and for `esbuild`, `typescript` and `web-ext` being installed, version reading through Node and running `build` in the releases
 - fix the main-script detection in `scripts/bump-version.mjs` and `scripts/check-env.mjs` so Windows paths are matched case-insensitively

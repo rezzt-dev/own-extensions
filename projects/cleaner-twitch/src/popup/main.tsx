@@ -135,7 +135,7 @@ function App() {
   };
 
   const off = !s.enabled;
-  const activeCount = [
+  const parts = [
     s.topBar,
     s.sidebar,
     s.cardMeta,
@@ -143,6 +143,7 @@ function App() {
     s.promos,
     s.donations,
     s.goals,
+    s.channelLayout,
     s.chatDividers,
     s.chatEvents,
     s.squareAvatars,
@@ -150,7 +151,8 @@ function App() {
     s.darkTheme,
     s.optimize,
     s.blockNetwork,
-  ].filter(Boolean).length;
+  ];
+  const activeCount = parts.filter(Boolean).length;
   const groupCount = (values: boolean[]) => `${values.filter(Boolean).length}/${values.length}`;
 
   return (
@@ -219,13 +221,16 @@ function App() {
 
         <Group
           title={t('channelChat')}
-          aside={<span class="count mono">{groupCount([s.donations, s.goals, s.chatDividers, s.chatEvents])}</span>}
+          aside={<span class="count mono">{groupCount([s.donations, s.goals, s.channelLayout, s.chatDividers, s.chatEvents])}</span>}
         >
           <Row label={t('donations')} id="donations">
             <Switch id="donations" checked={s.donations} onChange={(v) => update({ donations: v })} />
           </Row>
           <Row label={t('goals')} id="goals">
             <Switch id="goals" checked={s.goals} onChange={(v) => update({ goals: v })} />
+          </Row>
+          <Row label={t('channelLayout')} id="layout">
+            <Switch id="layout" checked={s.channelLayout} onChange={(v) => update({ channelLayout: v })} />
           </Row>
           <Row label={t('chatDividers')} id="chat-lines">
             <Switch id="chat-lines" checked={s.chatDividers} onChange={(v) => update({ chatDividers: v })} />
@@ -265,7 +270,7 @@ function App() {
           {confirmReset ? t('resetConfirm') : t('reset')}
         </button>
         <p class="status" role="status" aria-live="polite">
-          {status || (onSite ? `${activeCount}/14` : '')}
+          {status || (onSite ? `${activeCount}/${parts.length}` : '')}
         </p>
       </footer>
     </main>
