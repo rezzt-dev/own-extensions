@@ -185,6 +185,7 @@ function App() {
     s.flatBackground,
     s.squareAvatars,
     s.channelVideos,
+    s.shorts,
     s.blockTracking,
   ].filter(Boolean).length + 1;
 
@@ -231,7 +232,7 @@ function App() {
       </section>
 
       <div class={off ? 'dim' : ''}>
-        <Group title={t('interface')} aside={<span class="count mono">{`${activeCount}/11`}</span>}>
+        <Group title={t('interface')} aside={<span class="count mono">{`${activeCount}/12`}</span>}>
           <Row label={t('columns')} id="cols">
             <Segmented<Columns>
               id="cols"
@@ -254,6 +255,9 @@ function App() {
           </Row>
           <Row label={t('recommendedFilters')} id="filters">
             <Switch id="filters" checked={s.recommendedFilters} onChange={(v) => update({ recommendedFilters: v })} />
+          </Row>
+          <Row label={t('shorts')} id="shorts">
+            <Switch id="shorts" checked={s.shorts} onChange={(v) => update({ shorts: v })} />
           </Row>
           <Row label={t('squareAvatars')} id="avatar">
             <Switch id="avatar" checked={s.squareAvatars} onChange={(v) => update({ squareAvatars: v })} />

@@ -2,7 +2,7 @@
  * cleaner-youtube · estilos de www.youtube.com que el navegador aplica desde el manifiesto (sin javascript)
  *
  * content.js escribe en <html> data-cy con las piezas activas (sidebar, voice, create, notif, filters,
- * actions, flat, avatar; chvideos solo lo lee navigate.js) y el numero de columnas (cols2, cols3 o cols4). todo va bajo ese atributo: con la extension apagada, youtube se ve exactamente igual.
+ * actions, flat, avatar, shorts; chvideos solo lo lee navigate.js) y el numero de columnas (cols2, cols3 o cols4). todo va bajo ese atributo: con la extension apagada, youtube se ve exactamente igual.
  *
  * compatibilidad con zreader: esta hoja no la ve zreader (no esta en document.styleSheets de la pagina).
  * aqui solo se ocultan elementos, se cambia la esquina de los avatares y se quita el fondo que depende del video; el fondo plano usa la variable
@@ -119,6 +119,30 @@
 :root[data-cy~='filters'] #frosted-glass.with-chipbar {
   height: var(--ytd-toolbar-height) !important;
   min-height: var(--ytd-toolbar-height) !important;
+}
+
+/* ---------- shorts ----------
+ * se oculta la seccion entera, no solo sus tarjetas, para que no quede la cabecera ni el hueco.
+ * el reproductor (/shorts/<id>) no se toca: un enlace directo sigue funcionando. */
+
+:root[data-cy~='shorts'] :is(
+  /* portada y suscripciones */
+  ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts], ytm-shorts-lockup-view-model),
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model, a[href^='/shorts/']),
+  /* portada de los canales, historial y recomendados del video */
+  ytd-item-section-renderer:has(> #contents > ytd-reel-shelf-renderer:only-child),
+  ytd-reel-shelf-renderer,
+  /* busqueda */
+  grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+  ytd-video-renderer:has(a[href^='/shorts/']),
+  /* pestaña de los canales */
+  yt-tab-shape[tab-title='Shorts'],
+  /* menu lateral, si se muestra */
+  ytd-guide-entry-renderer:has(a[title='Shorts']),
+  ytd-mini-guide-entry-renderer:has(a[title='Shorts'])
+) {
+  display: none !important;
 }
 
 /* ---------- botones a la derecha de like y dislike ---------- */

@@ -1,6 +1,6 @@
 # cleaner-youtube
 
-> **Versión `0.1.8`, sin publicar / unreleased.** Selectores comprobados el 2026-12-21 sin navegador; pendiente de probar en vivo: ver [Estado](#estado). / Selectors checked on 2026-12-21 without a browser; live test pending: see [Status](#status).
+> **Versión `0.1.9`, sin publicar / unreleased.** Selectores comprobados el 2026-12-21 sin navegador; pendiente de probar en vivo: ver [Estado](#estado). / Selectors checked on 2026-12-21 without a browser; live test pending: see [Status](#status).
 
 ## CASTELLANO
 
@@ -17,6 +17,7 @@ Extensión para Chrome y Firefox que **limpia YouTube** en el inicio y en la pá
 | Lista de filtros (chips) de recomendados | Sí | Sí | Filtros de recomendados |
 | Botones a la derecha de like y dislike (compartir, guardar, más…) | — | Sí | Botones junto a like |
 | Fondo dependiente del vídeo | — | Sí | Fondo plano |
+| Shorts: secciones, pestaña de los canales, resultados de búsqueda y recomendados | Sí | Sí | Shorts |
 | Avatares redondos; pasan a cuadrados con las esquinas redondeadas | Sí | Sí | Avatares cuadrados |
 | Portada de los canales; se abren directamente en la pestaña Vídeos | Sí | Sí | Abrir canales en Vídeos |
 | Columnas de la portada (3 por defecto; 2, 3 o 4) | Sí | — | Columnas |
@@ -40,6 +41,7 @@ src/
 - **CSS estático:** el navegador aplica `youtube.css` en `document_start`. `index.ts` escribe `data-cy` en `<html>` con los ajustes activos y no observa el DOM, porque las reglas no dependen de la ruta y YouTube navega sin recargar.
 - **Todo bajo atributo:** cada regla empieza por `:root[data-cy~=...]`. Con la extensión apagada o un interruptor desactivado, YouTube se ve exactamente igual que sin ella.
 - **Barra lateral:** además de ocultar la guía y el botón, pone a cero las variables de ancho de YouTube (`--ytd-guide-width`, `--ytd-mini-guide-width`, `--app-drawer-width`) y quita el margen de `ytd-page-manager`, para que el contenido ocupe todo el ancho.
+- **Shorts:** se oculta la sección entera, con su cabecera, en la portada, los canales, la búsqueda, las suscripciones y los recomendados, además de la pestaña Shorts de los canales. El reproductor (`/shorts/<id>`) no se toca: un enlace directo sigue funcionando.
 - **Avatares:** las fotos de canal y de usuario, sus envoltorios y el aro de «en directo» pasan de círculo a cuadrado con `border-radius: 7px`, igual que en `cleaner-twitch` y `simple-twitter`. Se reconocen por la URL (`-c-k-c0x`), así que no cambian banners, emojis ni insignias. El chat de los directos se carga en un iframe: una segunda entrada del manifiesto aplica allí la misma hoja (`https://www.youtube.com/live_chat*`, `all_frames`).
 - **Canales en Vídeos:** `navigate.ts` escucha el evento `yt-navigate` de YouTube y cambia el destino antes de que cargue, sin recargar la página ni añadir pasos al historial. Se ejecuta en el contexto de la página (`world: MAIN`) porque ahí está ese evento; no usa las API de la extensión. Si la portada del canal se abre directamente (URL o pestaña nueva), `index.ts` la sustituye por `/videos`. La pestaña Inicio (`/featured`) se puede seguir abriendo, y los canales sin pestaña Vídeos muestran Inicio.
 - **Red:** `rules.json` es una hoja de reglas estáticas de `declarativeNetRequest`. Bloquea `youtubei/v1/log_event`, las métricas `api/stats` (`qoe`, `atr`, `ads`, `playback`, `delayplay`), `ptracking`, `pagead`, `get_midroll_info`, `csi_204`, `generate_204`, `error_204`, `play.google.com/log` y los dominios de anuncios y analítica (`doubleclick.net`, `googlesyndication.com`, `google-analytics.com`, `googletagmanager.com`). No bloquea `api/stats/watchtime`, que YouTube usa para el historial y para reanudar el vídeo. El popup activa o apaga la hoja con `updateEnabledRulesets`.
@@ -85,6 +87,7 @@ Desde esta carpeta también sirven `npm run build`, `npm run dev`, `npm run type
 ### Estado
 
 - Selectores escritos y revisados el 2026-12-21 contra la estructura conocida de YouTube, sin navegador. `TODO(owner)`: probar en un perfil temporal en inicio y en un vídeo, con y sin `zreader`, y anotar la fecha en [`src/content/youtube.css`](src/content/youtube.css).
+- Shorts comprobados el 2026-12-25 en Firefox, sin sesión: portada, canal, búsqueda y recomendados del vídeo. `TODO(owner)`: probar con sesión (suscripciones e historial) y en Chrome.
 - Avatares comprobados el 2026-12-25 en Firefox, en un perfil temporal sin sesión: vídeo, comentarios, búsqueda, canal y chat de un directo. `TODO(owner)`: probar con sesión, en Chrome y con `zreader`.
 - Apertura de canales en Vídeos comprobada el 2026-12-25 en Firefox sin sesión: desde un vídeo, desde la búsqueda, por URL y con el botón Atrás. `TODO(owner)`: probar con sesión y en Chrome.
 - YouTube cambia los nombres de sus elementos a menudo: si algo no se oculta, el selector afectado está aislado en `youtube.css`.
@@ -107,6 +110,7 @@ A Chrome and Firefox extension that **cleans up YouTube** on the home page and o
 | Recommended chips filter bar | Yes | Yes | Recommended filters |
 | Buttons to the right of like and dislike (share, save, more…) | — | Yes | Buttons next to like |
 | Video-dependent background | — | Yes | Flat background |
+| Shorts: sections, channel tab, search results and related videos | Yes | Yes | Shorts |
 | Round avatars; they become squares with rounded corners | Yes | Yes | Square avatars |
 | Channel home tab; channels open directly on the Videos tab | Yes | Yes | Open channels on Videos |
 | Home page columns (3 by default; 2, 3 or 4) | Yes | — | Columns |
@@ -130,6 +134,7 @@ src/
 - **Static CSS:** the browser applies `youtube.css` at `document_start`. `index.ts` writes `data-cy` on `<html>` with the active settings and does not observe the DOM, because the rules do not depend on the route and YouTube navigates without reloading.
 - **Everything behind an attribute:** every rule starts with `:root[data-cy~=...]`. With the extension off or a switch disabled, YouTube looks exactly as it does without it.
 - **Sidebar:** besides hiding the guide and the button, it zeroes YouTube's width variables (`--ytd-guide-width`, `--ytd-mini-guide-width`, `--app-drawer-width`) and removes the `ytd-page-manager` margin, so the content uses the full width.
+- **Shorts:** the whole section is hidden, header included, on the home page, channels, search, subscriptions and related videos, as well as the Shorts tab on channels. The player (`/shorts/<id>`) is not touched: a direct link still works.
 - **Avatars:** channel and user pictures, their wrappers and the “live” ring go from circular to square with `border-radius: 7px`, same as in `cleaner-twitch` and `simple-twitter`. They are recognised by their URL (`-c-k-c0x`), so banners, emojis and badges do not change. Live chat loads in an iframe: a second manifest entry applies the same stylesheet there (`https://www.youtube.com/live_chat*`, `all_frames`).
 - **Channels on Videos:** `navigate.ts` listens to YouTube's `yt-navigate` event and changes the target before it loads, without reloading the page or adding history steps. It runs in the page context (`world: MAIN`) because that is where the event lives; it uses no extension APIs. If a channel home page is opened directly (URL or new tab), `index.ts` replaces it with `/videos`. The Home tab (`/featured`) can still be opened, and channels without a Videos tab show Home.
 - **Network:** `rules.json` is a `declarativeNetRequest` static ruleset. It blocks `youtubei/v1/log_event`, the `api/stats` metrics (`qoe`, `atr`, `ads`, `playback`, `delayplay`), `ptracking`, `pagead`, `get_midroll_info`, `csi_204`, `generate_204`, `error_204`, `play.google.com/log` and the ads and analytics domains (`doubleclick.net`, `googlesyndication.com`, `google-analytics.com`, `googletagmanager.com`). It does not block `api/stats/watchtime`, which YouTube uses for watch history and resuming videos. The popup enables or disables the ruleset with `updateEnabledRulesets`.
@@ -159,6 +164,7 @@ Requirements: Node.js 20 or later. The scripts live in [`scripts/cleaner-youtube
 ### Status
 
 - Selectors written and reviewed on 2026-12-21 against YouTube's known structure, without a browser. `TODO(owner)`: test in a temporary profile on the home page and on a video, with and without `zreader`, and record the date in [`src/content/youtube.css`](src/content/youtube.css).
+- Shorts checked on 2026-12-25 in Firefox, signed out: home page, channel, search and related videos. `TODO(owner)`: test signed in (subscriptions and history) and in Chrome.
 - Avatars checked on 2026-12-25 in Firefox, in a temporary signed-out profile: video, comments, search, channel and the chat of a live stream. `TODO(owner)`: test signed in, in Chrome and with `zreader`.
 - Opening channels on Videos checked on 2026-12-25 in Firefox, signed out: from a video, from search, by URL and with the Back button. `TODO(owner)`: test signed in and in Chrome.
 - YouTube changes its element names often: if something is not hidden, the affected selector is isolated in `youtube.css`.
