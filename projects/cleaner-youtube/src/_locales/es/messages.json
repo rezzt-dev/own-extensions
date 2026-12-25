@@ -27,7 +27,7 @@
     "message": "Abre YouTube para ver su estado"
   },
   "stateOn": {
-    "message": "Limpieza aplicada ($COUNT$ de 9)",
+    "message": "Limpieza aplicada ($COUNT$ de 11)",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -70,6 +70,12 @@
   },
   "recommendedFilters": {
     "message": "Filtros de recomendados"
+  },
+  "squareAvatars": {
+    "message": "Avatares cuadrados"
+  },
+  "channelVideos": {
+    "message": "Abrir canales en Vídeos"
   },
   "videoPage": {
     "message": "Página del vídeo"

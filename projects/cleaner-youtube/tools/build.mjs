@@ -15,6 +15,8 @@ const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 
 // unico origen donde trabaja la extension (ver README, seccion de permisos)
 const YOUTUBE = 'https://www.youtube.com/*';
+// el chat de los directos se carga en un iframe
+const LIVE_CHAT = 'https://www.youtube.com/live_chat*';
 // dominios de anuncios y analitica que bloquea la hoja de reglas estaticas `rules.json`
 const TRACKING = [
   'https://*.doubleclick.net/*',
@@ -52,6 +54,20 @@ function manifest(target) {
         js: ['content.js'],
         run_at: 'document_start',
       },
+      // cambia el destino de los enlaces a canales dentro del evento de navegacion de youtube
+      {
+        matches: [YOUTUBE],
+        js: ['navigate.js'],
+        run_at: 'document_start',
+        world: 'MAIN',
+      },
+      {
+        matches: [LIVE_CHAT],
+        css: ['youtube.css'],
+        js: ['content.js'],
+        run_at: 'document_start',
+        all_frames: true,
+      },
     ],
   };
   if (target === 'chrome') {
@@ -86,6 +102,7 @@ async function build(target) {
   const options = {
     entryPoints: {
       content: path.join(root, 'src/content/index.ts'),
+      navigate: path.join(root, 'src/content/navigate.ts'),
       youtube: path.join(root, 'src/content/youtube.css'),
       popup: path.join(root, 'src/popup/main.tsx'),
     },

@@ -2,10 +2,10 @@
  * cleaner-youtube · estilos de www.youtube.com que el navegador aplica desde el manifiesto (sin javascript)
  *
  * content.js escribe en <html> data-cy con las piezas activas (sidebar, voice, create, notif, filters,
- * actions, flat) y el numero de columnas (cols2, cols3 o cols4). todo va bajo ese atributo: con la extension apagada, youtube se ve exactamente igual.
+ * actions, flat, avatar; chvideos solo lo lee navigate.js) y el numero de columnas (cols2, cols3 o cols4). todo va bajo ese atributo: con la extension apagada, youtube se ve exactamente igual.
  *
  * compatibilidad con zreader: esta hoja no la ve zreader (no esta en document.styleSheets de la pagina).
- * aqui solo se ocultan elementos y se quita el fondo que depende del video; el fondo plano usa la variable
+ * aqui solo se ocultan elementos, se cambia la esquina de los avatares y se quita el fondo que depende del video; el fondo plano usa la variable
  * propia de youtube (--yt-spec-base-background), asi que respeta el tema claro, el oscuro y zreader.
  * ningun color, fuente ni control de youtube se pinta a mano.
  *
@@ -160,4 +160,36 @@
 ) {
   background-color: var(--yt-spec-base-background, #0f0f0f) !important;
   background-image: none !important;
+}
+
+/* ---------- avatares cuadrados con esquinas redondeadas (mismo radio que cleaner-twitch y simple-twitter) ----------
+ * yt3.ggpht.com y yt3.googleusercontent.com sirven tambien banners, emojis e imagenes de publicaciones:
+ * solo los avatares llevan «-c-k-c0x» en la url. clases revisadas el 2026-12-25 en el css servido por youtube. */
+
+:root[data-cy~='avatar'] :is(
+  img[src*='-c-k-c0x'],
+  .ytSpecAvatarShapeImage,
+  .ytAvatarStackViewModelTextContainer,
+  #author-photo,
+  yt-img-shadow#avatar
+),
+:root[data-cy~='avatar'] :is(yt-img-shadow, div, span, a, button, figure):has(> img[src*='-c-k-c0x']:only-child) {
+  border-radius: 7px !important;
+}
+
+/* bordes y aro de «en directo» que rodean el avatar */
+:root[data-cy~='avatar'] :is(
+  .ytSpecAvatarShapeLiveRing,
+  .ytSpecAvatarShapeBackgroundBorder,
+  .ytSpecAvatarShapeBackgroundBorderThin,
+  .ytSpecAvatarShapeOnSelectBorder,
+  .ytSpecAvatarShapeStoriesUnwatched,
+  .ytSpecAvatarShapeStoriesWatched,
+  .ytSpecAvatarShapeWhiteBorder
+) {
+  border-radius: 9px !important;
+}
+
+:root[data-cy~='avatar'] .ytSpecAvatarShapeLiveRing::after {
+  border-radius: 11px !important;
 }

@@ -19,6 +19,10 @@ export interface Settings {
   videoButtons: boolean;
   /** fondo plano en la pagina del video, sin el color que saca del video */
   flatBackground: boolean;
+  /** avatares cuadrados con las esquinas redondeadas en lugar de redondos */
+  squareAvatars: boolean;
+  /** abrir los canales en la pestaña videos en lugar de en inicio */
+  channelVideos: boolean;
   /** bloqueo de telemetria, anuncios y peticiones de red sobrantes de youtube */
   blockTracking: boolean;
 }
@@ -33,6 +37,8 @@ export const DEFAULTS: Readonly<Settings> = Object.freeze({
   recommendedFilters: true,
   videoButtons: true,
   flatBackground: true,
+  squareAvatars: true,
+  channelVideos: true,
   blockTracking: true,
 });
 
@@ -54,6 +60,8 @@ export function sanitize(raw: unknown): Settings {
     recommendedFilters: bool(r.recommendedFilters, DEFAULTS.recommendedFilters),
     videoButtons: bool(r.videoButtons, DEFAULTS.videoButtons),
     flatBackground: bool(r.flatBackground, DEFAULTS.flatBackground),
+    squareAvatars: bool(r.squareAvatars, DEFAULTS.squareAvatars),
+    channelVideos: bool(r.channelVideos, DEFAULTS.channelVideos),
     blockTracking: bool(r.blockTracking, DEFAULTS.blockTracking),
   };
 }
@@ -78,6 +86,8 @@ export function tokensFor(s: Settings): string {
   if (s.recommendedFilters) out.push('filters');
   if (s.videoButtons) out.push('actions');
   if (s.flatBackground) out.push('flat');
+  if (s.squareAvatars) out.push('avatar');
+  if (s.channelVideos) out.push('chvideos');
   out.push(`cols${s.columns}`);
   return out.join(' ');
 }

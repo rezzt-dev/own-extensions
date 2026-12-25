@@ -27,7 +27,7 @@
     "message": "Open YouTube to see its status"
   },
   "stateOn": {
-    "message": "Cleanup applied ($COUNT$ of 9)",
+    "message": "Cleanup applied ($COUNT$ of 11)",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -70,6 +70,12 @@
   },
   "recommendedFilters": {
     "message": "Recommended filters"
+  },
+  "squareAvatars": {
+    "message": "Square avatars"
+  },
+  "channelVideos": {
+    "message": "Open channels on Videos"
   },
   "videoPage": {
     "message": "Video page"

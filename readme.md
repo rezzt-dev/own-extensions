@@ -34,7 +34,7 @@ Sustituyen a extensiones de terceros más pesadas o con más permisos de los nec
 | [**github-suite**](projects/github-suite/readme.md) | `0.1.2` | GitHub a ancho completo, iconos de ficheros y carpetas, y tamaño, descarga y copia de cada fichero. | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
 | [**linkedin-fullwidth**](projects/linkedin-fullwidth/readme.md) | `0.1.2` | Todo LinkedIn a ancho completo, con ajustes por sección. | Fullwidth messaging for LinkedIn |
 | [**claude-sidebar**](projects/claude-sidebar/readme.md) | `0.1.3` | claude.ai en la barra lateral, con barra propia, último chat, menú «Preguntar a Claude» y atajo de teclado. | Claude in Sidebar |
-| [**cleaner-youtube**](projects/cleaner-youtube/readme.md) | `0.1.6` | Quita la barra lateral, la búsqueda por voz, Crear, notificaciones, filtros y botones junto a like; fondo plano y bloqueo de telemetría y anuncios. | Extensiones para limpiar YouTube |
+| [**cleaner-youtube**](projects/cleaner-youtube/readme.md) | `0.1.8` | Quita la barra lateral, la búsqueda por voz, Crear, notificaciones, filtros y botones junto a like; fondo plano y bloqueo de telemetría y anuncios. | Extensiones para limpiar YouTube |
 | [**simple-twitter**](projects/simple-twitter/readme.md) | `0.2.3` | Elige qué elementos de la barra lateral de X se ven, limpia el panel derecho, deja «Para ti» y «Siguiendo», ajusta el ancho con un deslizante de 6 posiciones y separa navegación y cronología. | Extensiones para limpiar Twitter |
 | [**cleaner-twitch**](projects/cleaner-twitch/readme.md) | `0.1.7` | Limpia la barra superior, el panel lateral y el chat; canales recomendados en 3 columnas, avatares redondeados, tema oscuro y bloqueo de telemetría y anuncios. | Extensiones para limpiar Twitch |
 
@@ -87,7 +87,7 @@ Para crear los paquetes `.zip` usa `npm run package`. El resultado queda en `rel
 | [**github-suite**](projects/github-suite/readme.md) | `0.1.2` | Full-width GitHub, file and folder icons, and size, download and copy for each file. | Wide GitHub, Material Icons for GitHub, GitHub Folders, Enhanced GitHub |
 | [**linkedin-fullwidth**](projects/linkedin-fullwidth/readme.md) | `0.1.2` | All of LinkedIn at full width, with per-section settings. | Fullwidth messaging for LinkedIn |
 | [**claude-sidebar**](projects/claude-sidebar/readme.md) | `0.1.3` | claude.ai in the sidebar, with its own toolbar, last chat, “Ask Claude” menu and keyboard shortcut. | Claude in Sidebar |
-| [**cleaner-youtube**](projects/cleaner-youtube/readme.md) | `0.1.6` | Hides the sidebar, voice search, Create, notifications, filters and buttons next to like; flat background, blocks telemetry and ads. | YouTube cleanup extensions |
+| [**cleaner-youtube**](projects/cleaner-youtube/readme.md) | `0.1.8` | Hides the sidebar, voice search, Create, notifications, filters and buttons next to like; flat background, blocks telemetry and ads. | YouTube cleanup extensions |
 | [**simple-twitter**](projects/simple-twitter/readme.md) | `0.2.3` | Lets you choose which X sidebar items are shown, cleans up the right panel, leaves “For you” and “Following”, adjusts the width with a 6-position slider and separates navigation and timeline. | Twitter cleanup extensions |
 | [**cleaner-twitch**](projects/cleaner-twitch/readme.md) | `0.1.7` | Cleans up the top bar, side panel and chat; recommended channels in 3 columns, rounded avatars, dark theme, blocks telemetry and ads. | Twitch cleanup extensions |
 

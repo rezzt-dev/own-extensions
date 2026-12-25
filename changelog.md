@@ -5,6 +5,8 @@
 ### CASTELLANO
 
 #### NUEVO
+- añadir a `cleaner-youtube` (`0.1.8`) el ajuste «abrir canales en videos», activado por defecto, que abre los canales directamente en la pestaña de videos en lugar de la de inicio, sin recargar la pagina al entrar desde un enlace y manteniendo accesible la pestaña de inicio
+- añadir a `cleaner-youtube` (`0.1.7`) el ajuste «avatares cuadrados», activado por defecto, que muestra las imagenes de perfil de YouTube cuadradas con las esquinas redondeadas, tambien en el chat de los directos, igual que `cleaner-twitch` y `simple-twitter`
 - añadir a `simple-twitter` (`0.2.4`) el ajuste «avatares cuadrados», activado por defecto, que muestra las imagenes de perfil de X cuadradas con las esquinas redondeadas, igual que `cleaner-twitch`
 - añadir a `cleaner-twitch` el ajuste «proporciones del canal», activado por defecto: «acerca de» ocupa todo el ancho alineado con el avatar, la etiqueta «en directo» mide lo mismo que el avatar, los botones y contadores comparten borde y, en pantallas anchas, los datos del directo se mantienen en una linea
 - añadir a `zreader` perfiles por web: cada dominio puede tener sus propios ajustes de tema (fondo, texto, fuente, contraste, seleccion, barra de desplazamiento y demas), que se crean, editan, eliminan o igualan a los globales desde el popup y se heredan al dominio padre mas especifico; los sitios sin perfil usan la configuracion global
@@ -65,6 +67,7 @@
 - corregir `simple-twitter` para que aplique los cambios: el script de contenido espera a que exista `<html>` en `document_start` antes de escribir `data-st` y refuerza los selectores de la barra lateral, el panel derecho, las pestañas y el ancho completo
 
 #### CAMBIOS
+- subir `cleaner-youtube` a `0.1.8` y actualizar `agents.md`, `readme.md` y el readme de la extension
 - subir la version de `cleaner-twitch` a `0.1.7` y ocultar tambien la tabla de mayores donantes del chat con el ajuste de suscripcion y bits
 - actualizar `readme.md`, `agents.md` y el readme de `cleaner-twitch` con la version `0.1.7`, el ajuste nuevo y el estado de las pruebas
 - añadir `scripts/check-env.mjs` para cargar y validar las variables de `projects/.env` sin sobrescribir el entorno ni imprimir valores, y usarlo en `scripts/release.mjs`, `scripts/sign-chrome.mjs`, `scripts/release-all.sh`, `scripts/sign-all.sh` y en los scripts `release` y `sign-firefox` de cada extension
@@ -100,6 +103,8 @@
 ### ENGLISH
 
 #### ADDED
+- add to `cleaner-youtube` (`0.1.8`) the “open channels on Videos” setting, on by default, which opens channels directly on the Videos tab instead of Home, without reloading the page when coming from a link and keeping the Home tab accessible
+- add to `cleaner-youtube` (`0.1.7`) the “square avatars” setting, on by default, which shows YouTube profile pictures as squares with rounded corners, also in live chat, same as `cleaner-twitch` and `simple-twitter`
 - add the “square avatars” setting to `simple-twitter` (`0.2.4`), on by default, which shows X profile images as squares with rounded corners, same as `cleaner-twitch`
 - add the “channel proportions” setting to `cleaner-twitch`, on by default: “about” takes the full width aligned with the avatar, the “live” label is as wide as the avatar, buttons and counters share the same edge and, on wide screens, the stream details stay on one line
 - add per-site profiles to `zreader`: each domain can have its own theme settings (background, text, font, contrast, selection, scrollbar and the rest), which can be created, edited, deleted or matched to the global ones from the popup and are inherited by the most specific parent domain; sites without a profile use the global settings
@@ -160,6 +165,7 @@
 - fix `simple-twitter` so the changes apply: the content script waits for `<html>` to exist at `document_start` before writing `data-st`, and the sidebar, right panel, tab and full-width selectors are stronger
 
 #### CHANGED
+- raise `cleaner-youtube` to `0.1.8` and update `agents.md`, `readme.md` and the extension readme
 - raise the version of `cleaner-twitch` to `0.1.7` and also hide the top gifters board in the chat with the subscription and bits setting
 - update `readme.md`, `agents.md` and the `cleaner-twitch` readme with version `0.1.7`, the new setting and the testing status
 - add `scripts/check-env.mjs` to load and validate the variables from `projects/.env` without overriding the environment or printing values, and use it in `scripts/release.mjs`, `scripts/sign-chrome.mjs`, `scripts/release-all.sh`, `scripts/sign-all.sh` and in the `release` and `sign-firefox` scripts of every extension
