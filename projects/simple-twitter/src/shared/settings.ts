@@ -52,6 +52,8 @@ export interface Settings {
   hideExtraTabs: boolean;
   /** oculta los botones flotantes de la esquina inferior derecha (Grok y chat) */
   hideFloatingButtons: boolean;
+  /** avatares cuadrados con las esquinas redondeadas en lugar de redondos */
+  squareAvatars: boolean;
 }
 
 export const DEFAULTS: Readonly<Settings> = Object.freeze({
@@ -63,6 +65,7 @@ export const DEFAULTS: Readonly<Settings> = Object.freeze({
   hideRightSidebar: true,
   hideExtraTabs: true,
   hideFloatingButtons: true,
+  squareAvatars: true,
 });
 
 export const STORAGE_KEY = 'settings';
@@ -80,6 +83,7 @@ type RawSettings = {
   hideRightSidebar?: unknown;
   hideExtraTabs?: unknown;
   hideFloatingButtons?: unknown;
+  squareAvatars?: unknown;
 };
 
 const width = (raw: RawSettings): number => {
@@ -116,6 +120,7 @@ export function sanitize(raw: unknown): Settings {
     hideRightSidebar: bool(r.hideRightSidebar, DEFAULTS.hideRightSidebar),
     hideExtraTabs: bool(r.hideExtraTabs, DEFAULTS.hideExtraTabs),
     hideFloatingButtons: bool(r.hideFloatingButtons, DEFAULTS.hideFloatingButtons),
+    squareAvatars: bool(r.squareAvatars, DEFAULTS.squareAvatars),
   };
 }
 
@@ -140,5 +145,6 @@ export function tokensFor(s: Settings): string {
   if (s.hideRightSidebar) out.push('rightoff');
   if (s.hideExtraTabs) out.push('tabs');
   if (s.hideFloatingButtons) out.push('float');
+  if (s.squareAvatars) out.push('avatar');
   return out.join(' ');
 }

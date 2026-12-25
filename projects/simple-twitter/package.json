@@ -1,6 +1,6 @@
 {
   "name": "simple-twitter",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": true,
   "description": "Limpia X (Twitter): oculta elementos sobrantes de la barra lateral y el panel derecho, deja solo «Para ti» y «Siguiendo» y ajusta el ancho de la interfaz.",
   "type": "module",

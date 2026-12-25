@@ -1,5 +1,5 @@
 import { formatColor, hslToRgb, parseColor, rgbToHsl } from './color';
-import type { Kind, Palette } from './theme';
+import { VEIL_ALPHA, type Kind, type Palette } from './theme';
 
 type PropKind = Kind | 'font';
 
@@ -151,13 +151,30 @@ function rewriteVars(v: string, kind: Kind): string {
   }
 }
 
-export function transformValue(value: string, kind: Kind, ctx: Ctx): string {
+// color-mix(in oklab, var(--x-white) 10%, transparent): asi compila tailwind v4 border-white/10
+const WHITE_MIX_RE = /(color-mix\(\s*in [\w -]+,\s*)(var\(\s*--[\w-]*white\s*\)|white|#fff(?:fff)?)(\s+([\d.]+)%\s*,\s*transparent\s*\))/gi;
+// una variable solo se trata como velo si contiene un unico color, no una sombra o un degradado
+const LONE_COLOR_RE = /^\s*(?:#[0-9a-f]{3,8}|(?:rgba?|hsla?)\([^()]*\)|color-mix\((?:[^()]|\([^()]*\))*\))\s*$/i;
+
+/** Adapta los colores de un valor. Con `veils`, los blancos translucidos aclaran en vez de oscurecer. */
+export function transformValue(value: string, kind: Kind, ctx: Ctx, veils = false): string {
   if (KEYWORD_RE.test(value)) return value;
   const hasUrl = value.includes('url(');
-  const key = `${kind}${hasUrl ? ctx.base : ''}\u0000${value}`;
+  veils = veils && kind !== 'fg' && !value.includes('gradient(');
+  const key = `${kind}${veils ? '+' : ''}${hasUrl ? ctx.base : ''}\u0000${value}`;
   const hit = ctx.cache.get(key);
   if (hit !== undefined) return hit;
-  let out = value.includes('var(') ? rewriteVars(value, kind) : value;
+  // los velos se resuelven antes y se apartan para que no se vuelvan a adaptar como fondo o borde
+  const mixes: string[] = [];
+  let out = value;
+  if (veils && value.includes('color-mix(')) {
+    out = value.replace(WHITE_MIX_RE, (m, head: string, color: string, tail: string, pct: string) => {
+      if (+pct > VEIL_ALPHA * 100) return m;
+      mixes.push(head + transformValue(color, 'fg', ctx) + tail);
+      return `\u0001${mixes.length - 1}\u0001`;
+    });
+  }
+  if (out.includes('var(')) out = rewriteVars(out, kind);
   out = out.replace(TOKEN_RE, (m) => {
     const c0 = m.charCodeAt(0);
     if (c0 === 34 || c0 === 39) return m;
@@ -167,8 +184,10 @@ export function transformValue(value: string, kind: Kind, ctx: Ctx): string {
       return absolutize(m, ctx.base);
     }
     const c = parseColor(m);
-    return c ? ctx.palette.css(c, kind) : m;
+    if (!c) return m;
+    return (veils && ctx.palette.veil(c)) || ctx.palette.css(c, kind);
   });
+  if (mixes.length) out = out.replace(/\u0001(\d+)\u0001/g, (_, i: string) => mixes[+i]);
   if (ctx.cache.size > 20000) ctx.cache.clear();
   ctx.cache.set(key, out);
   return out;
@@ -257,8 +276,9 @@ function customProp(name: string, value: string, imp: string, ctx: Ctx): string 
   if (!value || !/[#(a-z]/i.test(value)) return tripleVariants(value, ctx, imp, name) ?? '';
   let out = '';
   let changed = value.includes('var(');
+  const veils = LONE_COLOR_RE.test(value);
   for (const k of KINDS) {
-    const t = transformValue(value, k, ctx);
+    const t = transformValue(value, k, ctx, veils);
     if (t !== value) changed = true;
     out += `--zr${k}${name}:${t}${imp};`;
   }
@@ -328,7 +348,7 @@ function declOut(decl: string, ctx: Ctx, familyOf: (shorthand: string) => string
   const kind = PROPS[prop] ?? SHORTHANDS[prop];
   if (!kind || (kind === 'font' ? !ctx.font : !ctx.colors)) return all ? `${prop}:${value};` : '';
   ctx.touched = true;
-  if (kind !== 'font') return `${prop}:${transformValue(value, kind, ctx)}${imp};`;
+  if (kind !== 'font') return `${prop}:${transformValue(value, kind, ctx, !prop.endsWith('shadow'))}${imp};`;
   if (prop === 'font-family') return `font-family:${fontValue(value, ctx)}${imp};`;
   if (all) return `font:${value};`;
   // atajo font: solo se adapta la familia

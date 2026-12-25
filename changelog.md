@@ -5,6 +5,7 @@
 ### CASTELLANO
 
 #### NUEVO
+- añadir a `simple-twitter` (`0.2.4`) el ajuste «avatares cuadrados», activado por defecto, que muestra las imagenes de perfil de X cuadradas con las esquinas redondeadas, igual que `cleaner-twitch`
 - añadir a `cleaner-twitch` el ajuste «proporciones del canal», activado por defecto: «acerca de» ocupa todo el ancho alineado con el avatar, la etiqueta «en directo» mide lo mismo que el avatar, los botones y contadores comparten borde y, en pantallas anchas, los datos del directo se mantienen en una linea
 - añadir a `zreader` perfiles por web: cada dominio puede tener sus propios ajustes de tema (fondo, texto, fuente, contraste, seleccion, barra de desplazamiento y demas), que se crean, editan, eliminan o igualan a los globales desde el popup y se heredan al dominio padre mas especifico; los sitios sin perfil usan la configuracion global
 - añadir al popup de `zreader` el selector de ambito (global o este sitio), la lista de perfiles con muestra de color, el aviso de perfil propio activo y la indicacion de cuando se usa el perfil de un dominio padre
@@ -47,6 +48,7 @@
 - añadir `release.sh` y `release.bat` en `scripts/<nombre>/{linux,windows}/` que encadenan `typecheck`, `lint:firefox`, `package` y `sign:firefox`; el de `zreader` sube antes la version si la actual ya esta publicada
 
 #### CORREGIDO
+- corregir en `zreader` (`0.2.4`) los separadores, las lineas que unen los hilos y los fondos sutiles de las webs que ya son oscuras, como X: los blancos muy translucidos se oscurecian hasta desaparecer y ahora conservan su contraste
 - corregir en `cleaner-twitch` la portada: ya no se encoge ni se desplaza sola al cargar mas canales, las filas tienen la misma altura, tambien funciona sin sesion iniciada y sus marcas se retiran al navegar a otra pagina
 - corregir en `cleaner-twitch` el tema oscuro: textos secundarios legibles, bordes de los campos sin cortes y compatibilidad con el tema claro de twitch
 - corregir en `cleaner-twitch` las metas del canal que no se ocultaban, el avatar recortado de los canales desconectados, el hueco del panel lateral vacio, el primer titulo del panel tapado por la flecha de plegar y los directos ocultos por llevar «subs» o «bits» en el titulo
@@ -98,6 +100,7 @@
 ### ENGLISH
 
 #### ADDED
+- add the “square avatars” setting to `simple-twitter` (`0.2.4`), on by default, which shows X profile images as squares with rounded corners, same as `cleaner-twitch`
 - add the “channel proportions” setting to `cleaner-twitch`, on by default: “about” takes the full width aligned with the avatar, the “live” label is as wide as the avatar, buttons and counters share the same edge and, on wide screens, the stream details stay on one line
 - add per-site profiles to `zreader`: each domain can have its own theme settings (background, text, font, contrast, selection, scrollbar and the rest), which can be created, edited, deleted or matched to the global ones from the popup and are inherited by the most specific parent domain; sites without a profile use the global settings
 - add to the `zreader` popup a scope selector (global or this site), the profile list with a color swatch, the active custom profile notice and an indication when a parent domain profile is used
@@ -140,6 +143,7 @@
 - add `release.sh` and `release.bat` under `scripts/<name>/{linux,windows}/` chaining `typecheck`, `lint:firefox`, `package` and `sign:firefox`; the `zreader` one first raises the version if the current one is already published
 
 #### FIXED
+- fix in `zreader` (`0.2.4`) the separators, thread connector lines and subtle backgrounds of sites that are already dark, such as X: very translucent whites were darkened until they disappeared and now keep their contrast
 - fix the `cleaner-twitch` home page: it no longer shrinks or scrolls by itself when loading more channels, rows have the same height, it also works signed out and its marks are removed when navigating to another page
 - fix the `cleaner-twitch` dark theme: readable secondary text, unbroken input borders and support for twitch's light theme
 - fix in `cleaner-twitch` the channel goals that were not hidden, the clipped avatar on offline channels, the gap left by an empty side panel, the first panel heading covered by the collapse arrow, and streams hidden for having “subs” or “bits” in their title

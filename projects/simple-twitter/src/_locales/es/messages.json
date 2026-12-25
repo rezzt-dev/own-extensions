@@ -116,6 +116,9 @@
   "hideFloatingButtons": {
     "message": "Ocultar botones flotantes (Grok y chat)"
   },
+  "squareAvatars": {
+    "message": "Avatares cuadrados"
+  },
   "reset": {
     "message": "Restablecer"
   },

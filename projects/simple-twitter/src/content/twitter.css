@@ -2,7 +2,7 @@
  * simple-twitter · estilos de x.com y twitter.com que el navegador aplica desde el manifiesto (sin javascript)
  *
  * content.js escribe en <html> data-st con las piezas activas (wide, w1..w4, navoff, feedoff,
- * nh-home..nh-more, rightoff, tabs, float). wide activa el diseño de ancho completo y w1..w4 le
+ * nh-home..nh-more, rightoff, tabs, float, avatar). wide activa el diseño de ancho completo y w1..w4 le
  * ponen un tope de anchura creciente para los cuatro pasos intermedios; el nivel 0 no lleva wide y
  * deja el ancho de X. cada nh-* oculta su elemento de la barra lateral izquierda.
  * mark.ts marca los elementos de la web nueva de x (sin data-testid) con atributos data-st-*; los
@@ -259,4 +259,27 @@
   [data-st-hide-tab]
 ) {
   display: none !important;
+}
+
+/* ---------- avatares cuadrados con esquinas redondeadas (mismo radio que cleaner-twitch) ----------
+ * web nueva: .x-avatar recorta la imagen; web clásica: UserAvatar-Container-*. las reglas solo tocan
+ * la imagen y sus envoltorios directos, no los botones en forma de píldora que llevan avatar y texto.
+ * clases de la web nueva revisadas el 2026-12-25 en el css servido por x.com. */
+
+:root[data-st~='avatar'] :is(
+  img[src*='profile_images/'],
+  .x-avatar,
+  .x-avatar *,
+  [data-testid^='UserAvatar-Container'],
+  [data-testid^='UserAvatar-Container'] :is(div, a, img)
+),
+:root[data-st~='avatar'] :is(div, span, a, button, figure):has(> :is(img[src*='profile_images/'], .x-avatar):only-child),
+:root[data-st~='avatar'] .rounded-full[class*='ring-']:has(.x-avatar, img[src*='profile_images/']) {
+  border-radius: 7px !important;
+}
+
+/* grupos de caras: X recorta cada avatar con una máscara circular */
+:root[data-st~='avatar'] [class*='facepile-face-size'][class*='mask-image']:has(.x-avatar, img[src*='profile_images/']) {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }

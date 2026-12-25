@@ -13,6 +13,8 @@ const FG_SPAN = 0.22;
 const MIN_CONTRAST = 4.5;
 const BD_BASE = 0.05;
 const BD_SPAN = 0.22;
+/** opacidad maxima de un color claro para tratarlo como velo y no como superficie */
+export const VEIL_ALPHA = 0.35;
 
 /**
  * Convierte colores pensados para un fondo claro en su equivalente oscuro.
@@ -72,6 +74,18 @@ export class Palette {
 
   css(c: RGBA, kind: Kind): string {
     return formatColor(this.map(c, kind));
+  }
+
+  /**
+   * Velos: grises claros muy translucidos (#fff3) que las webs oscuras usan para separadores, lineas
+   * y estados hover. No son superficies claras sino una forma de aclarar lo que hay debajo; si se
+   * oscurecen como un fondo blanco, desaparecen. Se tiñen con el color de texto y conservan su alfa.
+   */
+  veil(c: RGBA): string | null {
+    if (c.a <= 0 || c.a > VEIL_ALPHA) return null;
+    const { l } = rgbToHsl(c);
+    const chroma = (Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b)) / 255;
+    return l > 0.7 && chroma < 0.06 ? this.css(c, 'fg') : null;
   }
 }
 

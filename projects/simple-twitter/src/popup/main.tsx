@@ -174,6 +174,7 @@ function App() {
     s.hideRightSidebar,
     s.hideExtraTabs,
     s.hideFloatingButtons,
+    s.squareAvatars,
   ].filter(Boolean).length;
   const widthText = (v: number) => (v <= WIDTH_MIN ? t('widthDefault') : v >= WIDTH_MAX ? t('widthFull') : `${v}/${WIDTH_MAX}`);
 
@@ -221,7 +222,7 @@ function App() {
       </section>
 
       <div class={off ? 'dim' : ''}>
-        <Group title={t('design')} aside={<span class="count mono">{`${[s.width > WIDTH_MIN, s.showNav, s.showFeed].filter(Boolean).length}/3`}</span>}>
+        <Group title={t('design')} aside={<span class="count mono">{`${[s.width > WIDTH_MIN, s.showNav, s.showFeed, s.squareAvatars].filter(Boolean).length}/4`}</span>}>
           <Row label={t('width')} id="width">
             <div class="range-wrap">
               <div class="range">
@@ -251,6 +252,9 @@ function App() {
           </Row>
           <Row label={t('showFeed')} id="feed">
             <Switch id="feed" checked={s.showFeed} onChange={(v) => update({ showFeed: v })} />
+          </Row>
+          <Row label={t('squareAvatars')} id="avatars">
+            <Switch id="avatars" checked={s.squareAvatars} onChange={(v) => update({ squareAvatars: v })} />
           </Row>
         </Group>
 
@@ -294,7 +298,7 @@ function App() {
           {confirmReset ? t('resetConfirm') : t('reset')}
         </button>
         <p class="status" role="status" aria-live="polite">
-          {status || (onSite ? `${activeCount}/7` : '')}
+          {status || (onSite ? `${activeCount}/8` : '')}
         </p>
       </footer>
     </main>

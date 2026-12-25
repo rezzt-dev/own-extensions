@@ -1,6 +1,6 @@
 {
   "name": "zreader",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": true,
   "description": "Tema oscuro ligero para Chrome y Firefox: colores y fuente.",
   "type": "module",

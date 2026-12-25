@@ -1,6 +1,6 @@
 # simple-twitter
 
-> **Versión `0.2.3`, sin publicar / unreleased.** Comprobada el 2026-12-22 en Chromium sobre `https://x.com/X` sin sesión; pendiente probar con sesión y con `zreader`: ver [Estado](#estado). / Checked on 2026-12-22 in Chromium on `https://x.com/X` logged out; logged-in and `zreader` tests pending: see [Status](#status).
+> **Versión `0.2.4`, sin publicar / unreleased.** Comprobada el 2026-12-22 en Chromium sobre `https://x.com/X` sin sesión; pendiente probar con sesión y con `zreader`: ver [Estado](#estado). / Checked on 2026-12-22 in Chromium on `https://x.com/X` logged out; logged-in and `zreader` tests pending: see [Status](#status).
 
 ## CASTELLANO
 
@@ -14,6 +14,7 @@ Extensión para Chrome y Firefox que **limpia X (Twitter)** y ajusta el ancho de
 | Panel lateral derecho completo (tendencias, a quién seguir, pie…) | Ocultar panel derecho | Activado |
 | Pestañas «NBA» y «+» de la cabecera de inicio (solo quedan «Para ti» y «Siguiendo») | Quitar pestañas sobrantes | Activado |
 | Botones flotantes de la esquina inferior derecha (Grok y chat) | Ocultar botones flotantes | Activado |
+| Avatares redondos; pasan a cuadrados con las esquinas redondeadas | Avatares cuadrados | Activado |
 | Ancho de la interfaz, del ancho por defecto de X al ancho completo con 4 pasos intermedios | Deslizante de ancho (0 a 5) | Ancho completo (5) |
 | Mostrar la barra de navegación izquierda | Mostrar navegación | Activado |
 | Mostrar la cronología central | Mostrar cronología | Activado |
@@ -42,7 +43,7 @@ src/
 
 ### Compatibilidad con zreader
 
-- `twitter.css` no lo ve `zreader` (no está en `document.styleSheets` de la página) y no pinta colores, fuentes ni controles de X: solo oculta elementos y ajusta la maquetación (anchos, flex, alineación).
+- `twitter.css` no lo ve `zreader` (no está en `document.styleSheets` de la página) y no pinta colores, fuentes ni controles de X: solo oculta elementos, ajusta la maquetación (anchos, flex, alineación) y cambia la forma de los avatares.
 - El popup usa la misma paleta Better Dark Dev, tipografías, interruptores, deslizante y botones que el de `zreader` ([`.docs/tema-diseno-estilo-enki.md`](../../.docs/tema-diseno-estilo-enki.md)).
 
 ### Permisos
@@ -95,6 +96,7 @@ A Chrome and Firefox extension that **cleans up X (Twitter)** and adjusts the in
 | Whole right sidebar (trends, who to follow, footer…) | Hide right panel | On |
 | “NBA” and “+” tabs in the home header (only “For you” and “Following” remain) | Remove extra tabs | On |
 | Floating buttons in the bottom-right corner (Grok and chat) | Hide floating buttons | On |
+| Round avatars; they become squares with rounded corners | Square avatars | On |
 | Interface width, from X's default width to full width with 4 intermediate steps | Width slider (0 to 5) | Full width (5) |
 | Show the left navigation sidebar | Show navigation | On |
 | Show the central timeline | Show timeline | On |
@@ -122,7 +124,7 @@ src/
 
 ### Compatibility with zreader
 
-- `twitter.css` is not visible to `zreader` (it is not in the page's `document.styleSheets`) and paints no X colors, fonts or controls: it only hides elements and adjusts the layout (widths, flex, alignment).
+- `twitter.css` is not visible to `zreader` (it is not in the page's `document.styleSheets`) and paints no X colors, fonts or controls: it only hides elements, adjusts the layout (widths, flex, alignment) and changes the avatar shape.
 - The popup uses the same Better Dark Dev palette, typefaces, switches, slider and buttons as the `zreader` popup ([`.docs/tema-diseno-estilo-enki.md`](../../.docs/tema-diseno-estilo-enki.md)).
 
 ### Permissions
